@@ -2,23 +2,29 @@ import SwiftUI
 
 // MARK: - Buttons
 
-/// Capsule primary button style: accent fill, dark label, 50pt tall.
+/// Capsule primary button style: opaque accent fill, dark label, at least 50pt tall.
+/// Disabled is a solid muted fill (never translucent) so content behind a pinned bar can't show through.
 struct GLPrimaryButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.glRow)
-            .foregroundStyle(Color.glTextOnAccent)
+            .multilineTextAlignment(.center)
+            .foregroundStyle(isEnabled ? Color.glTextOnAccent : Color.glButtonLabelDisabled)
             .frame(maxWidth: .infinity)
             .frame(minHeight: GL.buttonHeight)
-            .background(Color.glButtonFill, in: Capsule())
-            .opacity(isEnabled ? (configuration.isPressed ? 0.8 : 1) : 0.45)
+            .background {
+                Capsule().fill(isEnabled ? Color.glButtonFill : Color.glButtonFillDisabled)
+                if configuration.isPressed && isEnabled {
+                    Capsule().fill(Color.black.opacity(0.1))
+                }
+            }
             .scaleEffect(configuration.isPressed ? 0.98 : 1)
-            .animation(.snappy(duration: 0.15), value: configuration.isPressed)
+            .glAnimation(.snappy(duration: 0.15), value: configuration.isPressed)
     }
 }
 
-/// Full-width capsule call-to-action. `PrimaryButton("Save set") { ... }`. Use `.disabled(_:)` to dim.
+/// Full-width capsule call-to-action. `PrimaryButton("Save set") { ... }`. Use `.disabled(_:)` for the opaque muted state.
 struct PrimaryButton: View {
     let title: String
     var systemImage: String?
@@ -58,8 +64,9 @@ struct TextLinkButton: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 15, weight: weight))
+                .font(.glLinkLabel(weight))
                 .foregroundStyle(Color.glLink)
+                .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: alignment)
                 .contentShape(Rectangle())
         }
@@ -80,7 +87,7 @@ struct AppleSignInButton: View {
                 Image(systemName: "apple.logo")
                 Text(title).fontWeight(.semibold)
             }
-            .font(.system(size: 17))
+            .font(.glRow)
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity, minHeight: GL.buttonHeight - 6)
             .background(Color.glInk, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -101,7 +108,7 @@ struct IconTile: View {
     var body: some View {
         Image(systemName: systemName)
             .font(.system(size: size * 0.5, weight: .medium))
-            .foregroundStyle(Color.glAccent)
+            .foregroundStyle(Color.glAccentIcon)
             .frame(width: size, height: size)
             .background(Color.glAccentSoft, in: RoundedRectangle(cornerRadius: GL.tileRadius, style: .continuous))
             .accessibilityHidden(true)
@@ -178,23 +185,50 @@ struct FormRow<Trailing: View>: View {
         }
     }
 
-    private var rowBody: some View {
-        HStack(spacing: GL.s12) {
-            if let icon { IconTile(icon) }
-            VStack(alignment: .leading, spacing: 2) {
-                Text(label).font(.glRow).foregroundStyle(labelColor)
-                if let sublabel {
-                    Text(sublabel).font(.glRowSub).foregroundStyle(Color.glTextSecondary)
-                }
-            }
-            Spacer(minLength: GL.s8)
-            trailing
-            if showsChevron {
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.glTextSecondary.opacity(0.6))
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var labelBlock: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(label).font(.glRow).foregroundStyle(labelColor)
+            if let sublabel {
+                Text(sublabel).font(.glRowSub).foregroundStyle(Color.glTextSecondary)
             }
         }
+    }
+
+    private var chevron: some View {
+        Image(systemName: "chevron.right")
+            .font(.system(size: 13, weight: .semibold))
+            .foregroundStyle(Color.glTextSecondary.opacity(0.75))
+            .accessibilityHidden(true)
+    }
+
+    @ViewBuilder private var rowContent: some View {
+        if typeSize.isAccessibilitySize {
+            // Accessibility sizes: label on top, value / control underneath, nothing squeezed.
+            VStack(alignment: .leading, spacing: GL.s8) {
+                HStack(spacing: GL.s12) {
+                    if let icon { IconTile(icon) }
+                    labelBlock
+                    Spacer(minLength: GL.s8)
+                    if showsChevron { chevron }
+                }
+                trailing
+                    .padding(.leading, icon == nil ? 0 : GL.iconTile + GL.s12)
+            }
+        } else {
+            HStack(spacing: GL.s12) {
+                if let icon { IconTile(icon) }
+                labelBlock
+                Spacer(minLength: GL.s8)
+                trailing
+                if showsChevron { chevron }
+            }
+        }
+    }
+
+    private var rowBody: some View {
+        rowContent
         .padding(.horizontal, GL.s12)
         .padding(.vertical, GL.s8)
         .frame(minHeight: GL.rowMinHeight)
@@ -264,9 +298,9 @@ struct FormRowTextField: View {
         FormRow(icon: icon, label: label) {
             Group {
                 if isSecure {
-                    SecureField(prompt, text: $text)
+                    SecureField(label, text: $text, prompt: Text(prompt).foregroundStyle(Color.glPlaceholder))
                 } else {
-                    TextField(prompt, text: $text)
+                    TextField(label, text: $text, prompt: Text(prompt).foregroundStyle(Color.glPlaceholder))
                         .keyboardType(keyboard)
                         .textInputAutocapitalization(capitalization)
                         .autocorrectionDisabled(keyboard == .emailAddress)
@@ -313,16 +347,18 @@ struct LabeledField: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(title).font(.glFootnote).foregroundStyle(Color.glTextSecondary).padding(.leading, 4)
+                .accessibilityHidden(true) // the field itself is labelled with the same text
             Group {
-                if isSecure { SecureField(prompt, text: $text) }
+                if isSecure { SecureField(title, text: $text, prompt: Text(prompt).foregroundStyle(Color.glPlaceholder)) }
                 else {
-                    TextField(prompt, text: $text)
+                    TextField(title, text: $text, prompt: Text(prompt).foregroundStyle(Color.glPlaceholder))
                         .keyboardType(keyboard)
                         .textInputAutocapitalization(capitalization)
                         .autocorrectionDisabled(keyboard == .emailAddress)
                 }
             }
             .font(.glRow)
+            .foregroundStyle(Color.glTextPrimary)
             .padding(.horizontal, GL.s16)
             .frame(minHeight: 46)
             .glCardBackground(radius: 14)
@@ -332,7 +368,7 @@ struct LabeledField: View {
 
 // MARK: - Stats
 
-/// White tile with icon, small label and big number. Use 2 or 3 in an `HStack(spacing: 8)`.
+/// White tile with icon, small label and big number. Put 2 or 3 in a `StatTileRow { }`.
 struct StatTile: View {
     let icon: String
     let label: String
@@ -347,6 +383,19 @@ struct StatTile: View {
         .padding(GL.s12)
         .glCardBackground(radius: 16)
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// Horizontal row of `StatTile`s that stacks vertically at accessibility text sizes so nothing clips.
+struct StatTileRow<Content: View>: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @ViewBuilder var content: Content
+    var body: some View {
+        if typeSize.isAccessibilitySize {
+            VStack(spacing: 8) { content }
+        } else {
+            HStack(spacing: 8) { content }
+        }
     }
 }
 
@@ -377,7 +426,8 @@ struct EmptyState: View {
             Image(systemName: symbol)
                 .symbolVariant(.none) // tab content inherits `.fill`; the design uses outline
                 .font(.system(size: 44, weight: .light))
-                .foregroundStyle(Color.glAccent)
+                .foregroundStyle(Color.glAccentIcon)
+                .accessibilityHidden(true)
                 .padding(.bottom, GL.s4)
             Text(title).font(.glEmptyTitle).foregroundStyle(Color.glTextPrimary)
             Text(message)
@@ -415,14 +465,14 @@ struct ChecklistRow: View {
         HStack(spacing: GL.s12) {
             Group {
                 if isDone {
-                    Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.glAccent)
+                    Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.glAccentIcon)
                 } else {
-                    Image(systemName: "circle").foregroundStyle(Color.glAccent)
+                    Image(systemName: "circle").foregroundStyle(Color.glAccentIcon)
                 }
             }
             .font(.system(size: 22))
             VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.system(size: 15, weight: .medium))
+                Text(title).font(.subheadline.weight(.medium))
                     .foregroundStyle(isDone ? Color.glTextSecondary : Color.glTextPrimary)
                     .strikethrough(isDone, color: Color.glTextSecondary)
                 if let subtitle {
@@ -433,7 +483,7 @@ struct ChecklistRow: View {
             if action != nil && !isDone {
                 Image(systemName: "chevron.right")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.glTextSecondary.opacity(0.6))
+                    .foregroundStyle(Color.glTextSecondary.opacity(0.75))
             }
         }
         .padding(.horizontal, GL.s12)
@@ -442,6 +492,7 @@ struct ChecklistRow: View {
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityValue(isDone ? "Done" : "Not done")
+        .accessibilityAddTraits(isDone ? .isSelected : [])
     }
 }
 
@@ -451,10 +502,10 @@ struct GLProgressBar: View {
     var body: some View {
         GeometryReader { geo in
             ZStack(alignment: .leading) {
-                Capsule().fill(Color.black.opacity(0.07))
-                Capsule().fill(Color.glAccent)
+                Capsule().fill(Color.black.opacity(0.1))
+                Capsule().fill(Color.glAccentIcon)
                     .frame(width: max(0, min(1, value)) * geo.size.width)
-                    .animation(.smooth, value: value)
+                    .glAnimation(.smooth, value: value)
             }
         }
         .frame(height: 4)
@@ -471,6 +522,8 @@ struct SegmentedPills<Option: Hashable>: View {
     let options: [Option]
     let title: (Option) -> String
     @Namespace private var thumb
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     init(selection: Binding<Option>, options: [Option], title: @escaping (Option) -> String) {
         self._selection = selection
@@ -478,35 +531,47 @@ struct SegmentedPills<Option: Hashable>: View {
         self.title = title
     }
 
+    private var stacked: Bool { typeSize.isAccessibilitySize }
+
     var body: some View {
-        HStack(spacing: 0) {
-            ForEach(options, id: \.self) { option in
-                let selected = option == selection
-                Button {
-                    withAnimation(.snappy(duration: 0.25)) { selection = option }
-                    GLHaptics.tap()
-                } label: {
-                    Text(title(option))
-                        .font(.system(size: 14, weight: selected ? .semibold : .regular))
-                        .foregroundStyle(Color.glTextPrimary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                        .frame(maxWidth: .infinity, minHeight: 32)
-                        .background {
-                            if selected {
-                                Capsule().fill(Color.white)
-                                    .shadow(color: .black.opacity(0.12), radius: 3, y: 1)
-                                    .matchedGeometryEffect(id: "thumb", in: thumb)
-                            }
-                        }
-                        .contentShape(Capsule())
-                }
-                .buttonStyle(.plain)
-                .accessibilityAddTraits(selected ? .isSelected : [])
+        let pills = ForEach(options, id: \.self) { option in pill(option) }
+        Group {
+            if stacked {
+                VStack(spacing: 0) { pills }
+                    .padding(2)
+                    .background(Color(hex: 0x767680, opacity: 0.14), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            } else {
+                HStack(spacing: 0) { pills }
+                    .padding(2)
+                    .background(Color(hex: 0x767680, opacity: 0.14), in: Capsule())
             }
         }
-        .padding(2)
-        .background(Color(hex: 0x767680, opacity: 0.14), in: Capsule())
+        .accessibilityElement(children: .contain)
+    }
+
+    private func pill(_ option: Option) -> some View {
+        let selected = option == selection
+        return Button {
+            withAnimation(reduceMotion ? nil : .snappy(duration: 0.25)) { selection = option }
+            GLHaptics.tap()
+        } label: {
+            Text(title(option))
+                .font(.subheadline.weight(selected ? .semibold : .regular))
+                .foregroundStyle(Color.glTextPrimary)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity, minHeight: 40)
+                .padding(.horizontal, 4)
+                .background {
+                    if selected {
+                        Capsule().fill(Color.white)
+                            .shadow(color: .black.opacity(0.12), radius: 3, y: 1)
+                            .matchedGeometryEffect(id: "thumb", in: thumb)
+                    }
+                }
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
 
@@ -528,7 +593,7 @@ struct SegmentedPills<Option: Hashable>: View {
             ) {
                 VStack(spacing: GL.s16) {
                     CarDiagramCard(status: "Rotation due for Set 1 · 12 runs", highlighted: [.rl], onStatusTap: {})
-                    HStack(spacing: 8) {
+                    StatTileRow {
                         StatTile(icon: "flag", label: "Race Laps", value: "5")
                         StatTile(icon: "arrow.triangle.2.circlepath", label: "Laps", value: "13")
                         StatTile(icon: "arrow.clockwise", label: "Last Rotated", value: "Dec 5")

@@ -62,11 +62,10 @@ struct SignInView: View {
                 NavigationLink {
                     CreateAccountView()
                 } label: {
-                    HStack(spacing: 4) {
-                        Text("New here?").foregroundStyle(Color.glTextSecondary)
-                        Text("Create account").foregroundStyle(Color.glLink).fontWeight(.semibold)
-                    }
-                    .font(.system(size: 15))
+                    Text("New here? \(Text("Create account").foregroundStyle(Color.glLink).fontWeight(.semibold))")
+                        .foregroundStyle(Color.glTextSecondary)
+                        .multilineTextAlignment(.center)
+                    .font(.glSubtitle)
                     .frame(maxWidth: .infinity, minHeight: 44)
                     .contentShape(Rectangle())
                 }

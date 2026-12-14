@@ -2,15 +2,17 @@ import SwiftUI
 
 // MARK: - HeaderWash
 
-/// The 300pt peach gradient with soft blurred blobs that sits behind every screen's header.
-/// Normally you don't use this directly; `GLScreen` draws it for you.
+/// The peach gradient with soft blurred blobs that sits behind every screen's header.
+/// `GLScreen` sizes it from the measured header block; standalone callers get the 300pt default.
 struct HeaderWash: View {
+    var height: CGFloat = GL.headerWashHeight
+
     var body: some View {
         ZStack(alignment: .top) {
             LinearGradient(
                 stops: [
-                    .init(color: Color(hex: 0xF4B98E), location: 0),
-                    .init(color: Color(hex: 0xF7D5BC), location: 0.55),
+                    .init(color: .glWashTop, location: 0),
+                    .init(color: .glWashMid, location: 0.55),
                     .init(color: .glBGGrouped, location: 1)
                 ],
                 startPoint: .top, endPoint: .bottom
@@ -32,9 +34,21 @@ struct HeaderWash: View {
                 .blur(radius: 44)
                 .offset(x: 90, y: -70)
         }
-        .frame(height: GL.headerWashHeight)
+        .frame(height: height)
         .frame(maxWidth: .infinity)
         .clipped()
+        // Fade the whole wash (gradient and blobs) into the page so the blobs never
+        // end on a hard clipped edge when the wash is sized to a short header.
+        .mask(
+            LinearGradient(
+                stops: [
+                    .init(color: .black, location: 0),
+                    .init(color: .black, location: 0.55),
+                    .init(color: .clear, location: 1)
+                ],
+                startPoint: .top, endPoint: .bottom
+            )
+        )
         .accessibilityHidden(true)
         .allowsHitTesting(false)
     }
@@ -44,6 +58,7 @@ struct HeaderWash: View {
 
 /// 44pt circular Liquid Glass button with an SF Symbol.
 struct GLCircleButton: View {
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
     let systemName: String
     var accessibilityLabel: String = ""
     let action: () -> Void
@@ -63,8 +78,22 @@ struct GLCircleButton: View {
                 .contentShape(Circle())
         }
         .buttonStyle(.plain)
-        .glassEffect(.regular.interactive(), in: .circle)
+        .modifier(CircleBackground(reduceTransparency: reduceTransparency))
         .accessibilityLabel(accessibilityLabel.isEmpty ? Text(systemName) : Text(accessibilityLabel))
+    }
+}
+
+/// Liquid Glass circle, or a solid white circle with a hairline when Reduce Transparency is on.
+private struct CircleBackground: ViewModifier {
+    let reduceTransparency: Bool
+    @ViewBuilder func body(content: Content) -> some View {
+        if reduceTransparency {
+            content
+                .background(Color.white, in: Circle())
+                .overlay(Circle().strokeBorder(Color.glBorderStrong, lineWidth: 1))
+        } else {
+            content.glassEffect(.regular.interactive(), in: .circle)
+        }
     }
 }
 
@@ -95,10 +124,11 @@ struct GLHeaderTextButton: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 17, weight: .semibold))
-                .foregroundStyle(Color.glLink)
-                .frame(minHeight: GL.circleButton)
+                .font(.glRowStrong)
+                .foregroundStyle(Color.glLinkOnWash)
+                .frame(minWidth: GL.circleButton, minHeight: GL.circleButton)
                 .padding(.horizontal, 4)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(!isEnabled)
@@ -121,6 +151,49 @@ struct TabHeaderButtons: View {
     }
 }
 
+// MARK: - Keyboard awareness
+
+private struct GLKeyboardVisibleKey: EnvironmentKey { static let defaultValue = false }
+
+extension EnvironmentValues {
+    /// True while the software keyboard is up. Set by `GLScreen` for its content and bottom bar.
+    var glKeyboardVisible: Bool {
+        get { self[GLKeyboardVisibleKey.self] }
+        set { self[GLKeyboardVisibleKey.self] = newValue }
+    }
+}
+
+/// When a secondary bottom-bar action disappears: with any keyboard, or only at accessibility text sizes.
+enum GLKeyboardCollapse { case always, accessibilitySizes }
+
+private struct CollapseWithKeyboard: ViewModifier {
+    @Environment(\.glKeyboardVisible) private var keyboardVisible
+    @Environment(\.dynamicTypeSize) private var typeSize
+    let mode: GLKeyboardCollapse
+    @ViewBuilder func body(content: Content) -> some View {
+        if keyboardVisible && (mode == .always || typeSize.isAccessibilitySize) {
+            EmptyView()
+        } else {
+            content
+        }
+    }
+}
+
+extension View {
+    /// Hides a secondary bottom-bar action (e.g. "Not now") while the keyboard is visible, to save room.
+    func glCollapsesWithKeyboard(_ mode: GLKeyboardCollapse = .always) -> some View {
+        modifier(CollapseWithKeyboard(mode: mode))
+    }
+}
+
+private extension VerticalAlignment {
+    private enum TitleMid: AlignmentID {
+        static func defaultValue(in d: ViewDimensions) -> CGFloat { d[.top] }
+    }
+    /// Centre of the large title's first line (used to centre the trailing header buttons on it).
+    static let glTitleMid = VerticalAlignment(TitleMid.self)
+}
+
 // MARK: - GLScreen
 
 /// Standard screen container: grouped background, peach header wash, large title + subtitle, optional
@@ -133,6 +206,11 @@ struct TabHeaderButtons: View {
 /// }
 /// ```
 /// The navigation bar is hidden; use `GLBackButton()` / `GLCloseButton()` as `leading:` for pushed screens and sheets.
+///
+/// Header layout: with only `trailing:` (tab roots) the title shares a row with the trailing buttons; with a
+/// `leading:` item (sheets, pushed screens) a compact 44pt control row sits above the title. The peach wash is
+/// sized from the measured header block (min 200pt) and fades out 40pt below the subtitle.
+/// The bottom bar has an opaque `glBGGrouped` background (with a short top fade) so scrolling content never shows through.
 struct GLScreen<Leading: View, Trailing: View, BottomBar: View, Content: View>: View {
     let title: String
     let subtitle: String?
@@ -145,6 +223,13 @@ struct GLScreen<Leading: View, Trailing: View, BottomBar: View, Content: View>: 
     private let hasLeading: Bool
     private let hasTrailing: Bool
     private let hasBottom: Bool
+
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .largeTitle) private var titleLineHeight: CGFloat = 41
+    @State private var headerHeight: CGFloat = 0
+    @State private var topInset: CGFloat = 0
+    @State private var keyboardVisible = false
 
     init(
         title: String,
@@ -167,12 +252,18 @@ struct GLScreen<Leading: View, Trailing: View, BottomBar: View, Content: View>: 
         self.hasBottom = BottomBar.self != EmptyView.self
     }
 
+    /// Wash covers the status bar + header block + 40pt tail, never less than 200pt.
+    private var washHeight: CGFloat {
+        max(GL.headerWashMinHeight, topInset + headerHeight + GL.headerWashTail)
+    }
+
     var body: some View {
         ZStack(alignment: .top) {
             Color.glBGGrouped.ignoresSafeArea()
-            HeaderWash().ignoresSafeArea(edges: .top)
+            HeaderWash(height: washHeight).ignoresSafeArea(edges: .top)
             Group {
-                if scrolls {
+                // Fixed layouts still scroll at accessibility sizes so nothing clips.
+                if scrolls || typeSize.isAccessibilitySize {
                     ScrollView {
                         column
                     }
@@ -183,53 +274,114 @@ struct GLScreen<Leading: View, Trailing: View, BottomBar: View, Content: View>: 
                         .frame(maxHeight: .infinity, alignment: .top)
                 }
             }
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            if hasBottom {
-                bottomBar
-                    .padding(.horizontal, GL.pad)
-                    .padding(.top, GL.s8)
-                    .padding(.bottom, GL.s8)
+            // The inset sits on the scrolling content itself, so its content inset always clears the bar.
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if hasBottom { bottomInset }
             }
+        }
+        .environment(\.glKeyboardVisible, keyboardVisible)
+        .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.top } action: { topInset = $0 }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillShowNotification)) { _ in
+            setKeyboard(true)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIResponder.keyboardWillHideNotification)) { _ in
+            setKeyboard(false)
         }
         .toolbar(.hidden, for: .navigationBar)
     }
 
+    private func setKeyboard(_ visible: Bool) {
+        if reduceMotion { keyboardVisible = visible } else { withAnimation(.smooth(duration: 0.25)) { keyboardVisible = visible } }
+    }
+
+    /// Pinned bottom area: opaque background that runs into the home-indicator area, with a 16pt fade on top.
+    private var bottomInset: some View {
+        bottomBar
+            .padding(.horizontal, GL.pad)
+            .padding(.top, GL.s8)
+            .padding(.bottom, GL.s8)
+            .frame(maxWidth: .infinity)
+            .background(alignment: .top) {
+                ZStack(alignment: .top) {
+                    Color.glBGGrouped.ignoresSafeArea(edges: .bottom)
+                    LinearGradient(colors: [Color.glBGGrouped.opacity(0), Color.glBGGrouped],
+                                   startPoint: .top, endPoint: .bottom)
+                        .frame(height: 16)
+                        .offset(y: -16)
+                        .allowsHitTesting(false)
+                }
+            }
+    }
+
     private var column: some View {
         VStack(alignment: .leading, spacing: 0) {
-            if hasLeading || hasTrailing {
-                HStack(spacing: 8) {
+            header
+                .padding(.horizontal, GL.pad)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
+
+            content
+                .padding(.horizontal, GL.pad)
+                .padding(.top, GL.s16)
+                .padding(.bottom, GL.s16)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    // MARK: Header
+
+    private var titleBlock: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(title)
+                .font(.glLargeTitle)
+                .tracking(-0.4)
+                .foregroundStyle(Color.glTextPrimary)
+                .fixedSize(horizontal: false, vertical: true)   // wrap, never truncate
+                .accessibilityAddTraits(.isHeader)
+            if let subtitle, !subtitle.isEmpty {
+                Text(subtitle)
+                    .font(.glSubtitle)
+                    .foregroundStyle(Color.glTextSecondaryOnWash)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    @ViewBuilder private var header: some View {
+        if hasTrailing && !hasLeading {
+            // Tab root: title on the same row as the trailing buttons.
+            if typeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: GL.s4) {
+                    trailing.fixedSize().frame(maxWidth: .infinity, alignment: .trailing)
+                    titleBlock
+                }
+                .padding(.top, GL.s8)
+            } else {
+                HStack(alignment: .glTitleMid, spacing: GL.s12) {
+                    titleBlock
+                        .layoutPriority(1)
+                        .alignmentGuide(.glTitleMid) { _ in titleLineHeight / 2 }
+                    Spacer(minLength: 0)
+                    trailing
+                        .fixedSize()
+                        .alignmentGuide(.glTitleMid) { d in d.height / 2 }
+                }
+                .padding(.top, GL.s8)
+            }
+        } else if hasLeading || hasTrailing {
+            // Sheet / pushed screen: compact 44pt control row, title 4pt below.
+            VStack(alignment: .leading, spacing: GL.s4) {
+                HStack(spacing: GL.s8) {
                     leading
                     Spacer(minLength: 0)
                     trailing
                 }
                 .frame(minHeight: GL.circleButton)
-                .padding(.horizontal, GL.pad)
-                .padding(.top, GL.s8)
-            } else {
-                Color.clear.frame(height: GL.s24)
+                titleBlock
             }
-            VStack(alignment: .leading, spacing: 4) {
-                Text(title)
-                    .font(.glLargeTitle)
-                    .tracking(-0.4)
-                    .foregroundStyle(Color.glTextPrimary)
-                    .accessibilityAddTraits(.isHeader)
-                if let subtitle, !subtitle.isEmpty {
-                    Text(subtitle)
-                        .font(.glSubtitle)
-                        .foregroundStyle(Color.glTextSecondary)
-                }
-            }
-            .padding(.horizontal, GL.pad)
-            .padding(.top, GL.s12)
-            .padding(.bottom, GL.s16)
-
-            content
-                .padding(.horizontal, GL.pad)
-                .padding(.bottom, GL.s16)
+            .padding(.top, 6)
+        } else {
+            titleBlock.padding(.top, GL.s24)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

@@ -4,6 +4,7 @@ struct EventsView: View {
     @Environment(AppStore.self) private var store
     @Environment(Router.self) private var router
     @State private var showImport = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         GLScreen(
@@ -59,7 +60,7 @@ struct EventsView: View {
         VStack(spacing: GL.s8) {
             ForEach(events) { event in
                 EventCard(event: event) {
-                    withAnimation { store.deleteEvent(id: event.id) }
+                    withAnimation(reduceMotion ? nil : .default) { store.deleteEvent(id: event.id) }
                 }
             }
         }
@@ -71,6 +72,7 @@ private struct EventCard: View {
     let event: RaceEvent
     let onDelete: () -> Void
     @State private var offset: CGFloat = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private let revealWidth: CGFloat = 88
 
     private var runsThatDay: Int {
@@ -87,9 +89,9 @@ private struct EventCard: View {
                     .foregroundStyle(.white)
                     .frame(width: revealWidth)
                     .frame(maxHeight: .infinity)
-                    .background(Color.red, in: RoundedRectangle(cornerRadius: GL.cardRadius, style: .continuous))
+                    .background(Color.glDanger, in: RoundedRectangle(cornerRadius: GL.cardRadius, style: .continuous))
             }
-            .accessibilityLabel("Delete \(event.name)")
+            .accessibilityHidden(true) // VoiceOver uses the "Delete" custom action on the card instead
             .opacity(offset < 0 ? 1 : 0)
 
             card
@@ -101,7 +103,7 @@ private struct EventCard: View {
                             offset = max(-revealWidth - 12, min(0, v.translation.width))
                         }
                         .onEnded { v in
-                            withAnimation(.snappy) {
+                            withAnimation(reduceMotion ? nil : .snappy) {
                                 offset = v.translation.width < -revealWidth / 2 ? -revealWidth - 8 : 0
                             }
                         }
@@ -178,7 +180,8 @@ private struct ImportCalendarSheet: View {
                     FormRow(icon: "calendar", label: s.name, sublabel: s.detail) {
                         Image(systemName: "checkmark.circle.fill")
                             .font(.system(size: 22))
-                            .foregroundStyle(Color.glAccent)
+                            .foregroundStyle(Color.glAccentIcon)
+                            .accessibilityHidden(true)
                     }
                 }
             }

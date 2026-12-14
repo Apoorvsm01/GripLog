@@ -59,3 +59,11 @@ State (all directly bindable, all auto-persisted): `hasSeenOnboarding isSignedIn
 - Derived: `setupProgress` (`.doneCount`, `.label` "1 of 3", `.hasTireSet/.hasTeam/.hasEvent`), `statusLine`, `homeTitle`, `homeSubtitle`, `notifications`, `csvExport() -> String`, `csvExportFileURL() -> URL?` (for `ShareLink`).
 - `AppStore.preview`, `AppStore.previewEmpty`, `AppStore(persistence: nil)` for in-memory.
 - "Rotated" semantics: `rotate` sets `lastRotated = now`; runs-since-rotation counts runs dated after that.
+
+## Accessibility (WCAG 2.1 AA) additions
+- Tokens: `glTextSecondary #4A4E55`, `glTextSecondaryOnWash` (subtitles on the wash), `glLink #8A3208`, `glLinkOnWash` (header text buttons), `glAccentOnDark` (accent text on ink), `glAccentIcon` (accent glyphs/borders on light), `glPlaceholder`, `glDanger`, `glBorderStrong`, `glButtonFill` (opaque) / `glButtonFillDisabled` / `glButtonLabelDisabled`. Never use `glAccent` for small text.
+- `Contrast.swift`: `Contrast.contrastRatio(_:_:)`, `ContrastAudit.failures()` (asserted at DEBUG launch), `#Preview("Contrast audit")`. Add every new fg/bg token pair to `ContrastAudit.pairs`.
+- Fonts are Dynamic Type text styles; use `StatTileRow` (not `HStack`) for stat tiles; `FormRow`, `SegmentedPills` re-flow at accessibility sizes.
+- `GLScreen`: tab roots (only `trailing:`) put the title and buttons on one row; screens with `leading:` get a compact 44pt control row. The wash height follows the header. The bottom bar has an opaque background; hide secondary bar actions while typing with `.glCollapsesWithKeyboard()` (`.accessibilitySizes` to only do so at AX sizes). `@Environment(\.glKeyboardVisible)`.
+- `glAnimation(_:value:)` replaces `.animation` (skips on Reduce Motion); `GLAccessibility.announce("...")` posts a VoiceOver announcement.
+- `OnboardingView(onFinish:)`, `store.resetTips()` (Settings > Help).

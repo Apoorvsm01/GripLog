@@ -6,6 +6,7 @@ struct LogRunView: View {
     @Environment(AppStore.self) private var store
     @Environment(Router.self) private var router
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     @State private var eventChoice: String?
     @State private var driverChoice: String?
@@ -66,7 +67,7 @@ struct LogRunView: View {
                 noteField
             }
         }
-        .animation(.smooth, value: tracksRotations)
+        .glAnimation(.smooth, value: tracksRotations)
     }
 
     // MARK: Rows
@@ -100,14 +101,21 @@ struct LogRunView: View {
     }
 
     private func menuLabel(_ label: String, value: String) -> some View {
-        HStack(spacing: GL.s8) {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: GL.s4))
+            : AnyLayout(HStackLayout(spacing: GL.s8))
+        return layout {
             Text(label).font(.glRow).foregroundStyle(Color.glTextPrimary)
-            Spacer(minLength: GL.s8)
-            Text(value).font(.glValue).foregroundStyle(Color.glTextSecondary).lineLimit(1)
-            Image(systemName: "chevron.up.chevron.down")
-                .font(.system(size: 11, weight: .semibold))
-                .foregroundStyle(Color.glTextSecondary.opacity(0.6))
+            if !typeSize.isAccessibilitySize { Spacer(minLength: GL.s8) }
+            HStack(spacing: GL.s8) {
+                Text(value).font(.glValue).foregroundStyle(Color.glTextSecondary)
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(Color.glTextSecondary.opacity(0.75))
+                    .accessibilityHidden(true)
+            }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, GL.s12)
         .padding(.vertical, GL.s8)
         .frame(minHeight: GL.rowMinHeight)
@@ -122,16 +130,19 @@ struct LogRunView: View {
                 .monospacedDigit()
                 .contentTransition(.numericText(value: Double(laps)))
             HStack(spacing: 0) {
-                stepButton("minus", label: "Fewer laps", enabled: laps > 1) { laps = max(1, laps - 1) }
+                stepButton("minus", label: "Decrease laps", enabled: laps > 1) { laps = max(1, laps - 1) }
                 Rectangle().fill(Color.glDivider).frame(width: 1, height: 18)
-                stepButton("plus", label: "More laps", enabled: laps < 99) { laps = min(99, laps + 1) }
+                stepButton("plus", label: "Increase laps", enabled: laps < 99) { laps = min(99, laps + 1) }
             }
             .background(Color(hex: 0x767680, opacity: 0.12), in: Capsule())
         }
         .padding(.horizontal, GL.s12)
         .frame(minHeight: GL.rowMinHeight)
-        .animation(.snappy, value: laps)
-        .accessibilityElement(children: .contain)
+        .glAnimation(.snappy, value: laps)
+        // Exposed as one adjustable element ("Laps, 3") with increment / decrement.
+        .accessibilityRepresentation {
+            Stepper("Laps", value: $laps, in: 1...99)
+        }
     }
 
     private func stepButton(_ symbol: String, label: String, enabled: Bool, action: @escaping () -> Void) -> some View {
@@ -142,7 +153,7 @@ struct LogRunView: View {
             Image(systemName: symbol)
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(Color.glTextPrimary.opacity(enabled ? 1 : 0.3))
-                .frame(width: 46, height: 34)
+                .frame(width: 46, height: 44)
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -153,7 +164,9 @@ struct LogRunView: View {
     private var tiresCard: some View {
         VStack(alignment: .leading, spacing: GL.s12) {
             Text("Tires used").font(.glRow).foregroundStyle(Color.glTextPrimary)
-            HStack(spacing: 8) {
+                .accessibilityAddTraits(.isHeader)
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8),
+                                     count: typeSize.isAccessibilitySize ? 2 : 4), spacing: 8) {
                 ForEach(TirePosition.allCases) { p in
                     TireChip(position: p, isOn: tiresUsed.contains(p)) {
                         if tiresUsed.contains(p) { tiresUsed.remove(p) } else { tiresUsed.insert(p) }
@@ -168,8 +181,11 @@ struct LogRunView: View {
     }
 
     private var noteField: some View {
-        TextField("Add a note (optional)", text: $note, axis: .vertical)
+        TextField("Note", text: $note,
+                  prompt: Text("Add a note (optional)").foregroundStyle(Color.glPlaceholder),
+                  axis: .vertical)
             .font(.glRow)
+            .foregroundStyle(Color.glTextPrimary)
             .lineLimit(1...4)
             .padding(.horizontal, GL.s16)
             .padding(.vertical, 14)
@@ -201,19 +217,18 @@ private struct TireChip: View {
         Button(action: action) {
             HStack(spacing: 6) {
                 Capsule().fill(Color.glInk).frame(width: 6, height: 14)
-                Text(position.short).font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.glAccent)
+                Text(position.short).font(.footnote.weight(.semibold))
+                    .foregroundStyle(Color.glAccentIcon)
             }
-            .frame(maxWidth: .infinity, minHeight: 38)
+            .frame(maxWidth: .infinity, minHeight: 44)
             .background(isOn ? Color.glAccentSoft : Color.clear,
                         in: RoundedRectangle(cornerRadius: 10, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .strokeBorder(isOn ? Color.glAccent : Color.glDivider, lineWidth: isOn ? 1.5 : 1))
-            .opacity(isOn ? 1 : 0.7)
+                .strokeBorder(isOn ? Color.glAccentIcon : Color.glBorderStrong, lineWidth: isOn ? 2 : 1))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(position.name)
+        .accessibilityLabel("\(position.short), \(position.name.lowercased())")
         .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 }

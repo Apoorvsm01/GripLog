@@ -4,6 +4,7 @@ struct HomeView: View {
     @Environment(AppStore.self) private var store
     @Environment(Router.self) private var router
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var toast: ToastItem?
     @State private var pendingRunID: UUID?
 
@@ -38,7 +39,7 @@ struct HomeView: View {
         guard let id = pendingRunID, router.sheet == nil,
               let index = store.runs.firstIndex(where: { $0.id == id }) else { return }
         pendingRunID = nil
-        withAnimation(.smooth) {
+        withAnimation(reduceMotion ? nil : .smooth) {
             toast = ToastItem(message: "Run \(index + 1) saved", actionTitle: "Undo") {
                 store.undoRun(id: id)
             }
@@ -72,7 +73,7 @@ struct HomeView: View {
     }
 
     @ViewBuilder private var statTiles: some View {
-        HStack(spacing: 8) {
+        StatTileRow {
             StatTile(icon: "flag", label: "Race Laps", value: "\(store.raceLapsTotal)")
             StatTile(icon: "repeat", label: "Laps", value: "\(store.lapsTotal)")
             if hasRuns {
@@ -101,6 +102,7 @@ private struct FinishSetupCard: View {
         VStack(alignment: .leading, spacing: GL.s12) {
             HStack {
                 Text("Finish setup").font(.glRowStrong).foregroundStyle(Color.glTextPrimary)
+                    .accessibilityAddTraits(.isHeader)
                 Spacer()
                 Text(progress.label).font(.glCaption).foregroundStyle(Color.glTextSecondary)
             }

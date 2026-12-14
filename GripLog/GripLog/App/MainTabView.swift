@@ -4,6 +4,8 @@ import SwiftUI
 struct MainTabView: View {
     @Environment(AppStore.self) private var store
     @State private var router = Router()
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .body) private var tabBarClearance: CGFloat = 64
 
     var body: some View {
         TabView(selection: $router.selectedTab) {
@@ -20,7 +22,7 @@ struct MainTabView: View {
                 NavigationStack { TeamView() }
             }
         }
-        .tint(.glAccent)
+        .tint(.glAccentIcon) // darker accent: selected tab labels are small text (>= 4.5:1)
         .environment(router)
         .overlay(alignment: .bottom) { tabTip }
         .sheet(item: $router.sheet) { sheet in
@@ -58,13 +60,13 @@ struct MainTabView: View {
                 let limit = bubbleWidth / 2 - 28
                 CoachTooltip(title: tip.title, message: tip.message, arrowEdge: .bottom,
                              arrowOffset: max(-limit, min(limit, rawOffset))) {
-                    withAnimation(.smooth) { store.markTipSeen(tip.id) }
+                    withAnimation(reduceMotion ? nil : .smooth) { store.markTipSeen(tip.id) }
                 }
                 .frame(width: bubbleWidth)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
                 .padding(.bottom, 8)
             }
-            .safeAreaPadding(.bottom, 64) // clear the floating tab bar
+            .safeAreaPadding(.bottom, tabBarClearance) // clear the floating tab bar
             .transition(.opacity.combined(with: .scale(scale: 0.95, anchor: .bottom)))
             .id(tip.id)
         }

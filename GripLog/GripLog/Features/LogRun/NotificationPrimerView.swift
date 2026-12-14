@@ -25,8 +25,7 @@ struct NotificationPrimerView: View {
                 ReasonRow(symbol: "calendar", title: "Event day", message: "A reminder to log your runs")
             }
         }
-        // Dimmed look from the design: a scrim over the wash, behind the content.
-        .overlay { Color.black.opacity(0.22).ignoresSafeArea().allowsHitTesting(false) }
+        // No dimming scrim: it lowered text contrast below WCAG AA over the wash.
         .interactiveDismissDisabled()
     }
 

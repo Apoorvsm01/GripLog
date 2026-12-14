@@ -37,7 +37,7 @@ struct TireSetDetailView: View {
             VStack(alignment: .leading, spacing: GL.s16) {
                 CarDiagramCard(status: status(set), highlighted: due ? Set(TirePosition.allCases) : [])
 
-                HStack(spacing: 8) {
+                StatTileRow {
                     StatTile(icon: "flag", label: "Runs", value: "\(set.runCount)")
                     StatTile(icon: "stopwatch", label: "Laps", value: "\(setRuns.reduce(0) { $0 + $1.laps })")
                     if store.tracksRotations == true {
@@ -68,7 +68,7 @@ struct TireSetDetailView: View {
                 }
 
                 GroupedCard {
-                    FormRow(icon: "trash", label: "Delete set", labelColor: .red, action: { confirmDelete = true })
+                    FormRow(icon: "trash", label: "Delete set", labelColor: .glDanger, action: { confirmDelete = true })
                 }
             }
             .padding(.bottom, GL.s24)

@@ -36,9 +36,10 @@ struct CreateAccountView: View {
                 VStack(spacing: 12) {
                     PrimaryButton("Continue") { submit() }
                     Text("By continuing you agree to the Terms and Privacy Policy.")
-                        .font(.system(size: 12))
+                        .font(.glStatLabel)
                         .foregroundStyle(Color.glTextSecondary)
                         .multilineTextAlignment(.center)
+                        .glCollapsesWithKeyboard(.accessibilitySizes)
                 }
                 .padding(.bottom, 8)
             }
@@ -63,21 +64,25 @@ struct CreateAccountView: View {
 
                 if let problem {
                     Text(problem)
+                        .accessibilityLabel("Error: \(problem)")
                         .font(.glFootnote)
-                        .foregroundStyle(Color.red)
+                        .foregroundStyle(Color.glDanger)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.leading, 4)
                         .transition(.opacity)
                 }
             }
             .padding(.top, GL.s12)
-            .animation(.smooth, value: problem)
+            .glAnimation(.smooth, value: problem)
         }
         .scrollDismissesKeyboard(.interactively)
         .navigationDestination(isPresented: $showCarProfile) {
             CarProfileView(isEditing: false)
         }
         .sensoryFeedback(.success, trigger: tick)
+        .onChange(of: problem) { _, new in
+            if let new { GLAccessibility.announce(new) }
+        }
     }
 
     private func submit() {

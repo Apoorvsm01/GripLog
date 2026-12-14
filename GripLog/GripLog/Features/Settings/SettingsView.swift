@@ -5,6 +5,8 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var showCalendarAlert = false
     @State private var confirmSignOut = false
+    @State private var showOnboardingReplay = false
+    @State private var tipsReset = false
 
     private var version: String {
         let info = Bundle.main.infoDictionary
@@ -22,10 +24,11 @@ struct SettingsView: View {
                 } label: {
                     HStack(spacing: GL.s12) {
                         Text(store.profile.initial)
-                            .font(.system(size: 17, weight: .semibold))
+                            .font(.glRowStrong)
                             .foregroundStyle(.white)
                             .frame(width: 40, height: 40)
-                            .background(Color.glAccent, in: Circle())
+                            .background(Color.glAccentStrong, in: Circle())
+                            .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(store.profile.firstName).font(.glRowStrong).foregroundStyle(Color.glTextPrimary)
                             Text(store.profile.carSummary).font(.glRowSub).foregroundStyle(Color.glTextSecondary)
@@ -54,9 +57,14 @@ struct SettingsView: View {
                             HStack(spacing: 4) {
                                 Text("\(store.rotateEvery) runs").font(.glValue)
                                 Image(systemName: "chevron.up.chevron.down").font(.system(size: 12, weight: .semibold))
+                                    .accessibilityHidden(true)
                             }
                             .foregroundStyle(Color.glTextSecondary)
+                            .frame(minHeight: 44)
+                            .contentShape(Rectangle())
                         }
+                        .accessibilityLabel("Rotate every")
+                        .accessibilityValue("\(store.rotateEvery) runs")
                     }
                 }
 
@@ -80,12 +88,33 @@ struct SettingsView: View {
                     }
                 }
 
+                SectionCaption("Help")
+                    .padding(.top, GL.s4)
+                GroupedCard(dividerInset: 52) {
+                    FormRow(icon: "play.rectangle", label: "Replay onboarding",
+                            sublabel: "Walk through the intro again", showsChevron: true) {
+                        showOnboardingReplay = true
+                    }
+                    FormRow(icon: "lightbulb", label: "Show tips again",
+                            sublabel: "Bring back the coach marks",
+                            value: tipsReset ? "Reset" : "") {
+                        store.resetTips()
+                        tipsReset = true
+                        GLHaptics.success()
+                        GLAccessibility.announce("Tips reset. They will show again.")
+                    }
+                }
+
                 Text(version)
                     .font(.glFootnote)
                     .foregroundStyle(Color.glTextSecondary)
                     .frame(maxWidth: .infinity)
                     .padding(.top, GL.s8)
             }
+        }
+        .fullScreenCover(isPresented: $showOnboardingReplay) {
+            // Finishing (Get Started or Skip) only dismisses: no sign-out, no data change.
+            OnboardingView(onFinish: { showOnboardingReplay = false })
         }
         .alert(store.calendarConnected ? "Disconnect Calendar?" : "Connect Calendar?", isPresented: $showCalendarAlert) {
             Button("Cancel", role: .cancel) {}
@@ -121,7 +150,8 @@ struct SettingsView: View {
     private var chevron: some View {
         Image(systemName: "chevron.right")
             .font(.system(size: 13, weight: .semibold))
-            .foregroundStyle(Color.glTextSecondary.opacity(0.6))
+            .foregroundStyle(Color.glTextSecondary.opacity(0.75))
+            .accessibilityHidden(true)
     }
 }
 
@@ -147,4 +177,11 @@ private struct PrivacyView: View {
     NavigationStack { SettingsView() }
         .environment(AppStore.preview)
         .environment(Router())
+}
+
+#Preview("Settings AX3") {
+    NavigationStack { SettingsView() }
+        .environment(AppStore.preview)
+        .environment(Router())
+        .dynamicTypeSize(.accessibility3)
 }

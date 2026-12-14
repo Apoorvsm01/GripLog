@@ -30,6 +30,7 @@
 		82AF5B912711CFFF075F96D5 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 877F053AF7BF8345998AC491 /* RootView.swift */; };
 		85CCEA59EA723EAF82E03F30 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E351933DD013CF6C48FC7E6 /* Models.swift */; };
 		869836C79C83CF66BEEF022A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0AD0CB46A8862EA97BCE9ABB /* Assets.xcassets */; };
+		8A1E1BC9829B7BDDE19E3EBD /* Contrast.swift in Sources */ = {isa = PBXBuildFile; fileRef = C366725049240C9D958FB050 /* Contrast.swift */; };
 		8B10FA7DED485960A1F96A2A /* CarDiagramCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 795A82AD4A4AAB990B1A4A50 /* CarDiagramCard.swift */; };
 		9BC09C1FFA1092A4B4038D98 /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B73BD5BB2BDCE7163BF7251A /* SignInView.swift */; };
 		9FF6E134FD543FA880800B79 /* CreateAccountView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC472430D31B66F50E654C08 /* CreateAccountView.swift */; };
@@ -71,6 +72,7 @@
 		B89013EC1017B8AD179A8688 /* Toast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Toast.swift; sourceTree = "<group>"; };
 		B918228A8397C3BC8732E6BF /* AddEventView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddEventView.swift; sourceTree = "<group>"; };
 		BC691C688A54202A6CE2AF94 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		C366725049240C9D958FB050 /* Contrast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Contrast.swift; sourceTree = "<group>"; };
 		C37662C6A98E98B211AAE6F9 /* TeamView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamView.swift; sourceTree = "<group>"; };
 		CC472430D31B66F50E654C08 /* CreateAccountView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateAccountView.swift; sourceTree = "<group>"; };
 		D034735E4ABD8271F1DA956C /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -98,6 +100,7 @@
 			children = (
 				AA89606DBE7BFD2FA4E78140 /* CoachTooltip.swift */,
 				BC691C688A54202A6CE2AF94 /* Components.swift */,
+				C366725049240C9D958FB050 /* Contrast.swift */,
 				FCF5688E090FACB59A001BD6 /* HeaderWash.swift */,
 				021CB752C4AAC06C89776EC7 /* README.md */,
 				8725D169EC17C32891F7B9BE /* Theme.swift */,
@@ -331,6 +334,7 @@
 				DFFB72C46B6790ED7ED30588 /* CarSceneView.swift in Sources */,
 				3DBFB5FF68A1440EB75874E0 /* CoachTooltip.swift in Sources */,
 				44C40470949A253E3D1EEFDB /* Components.swift in Sources */,
+				8A1E1BC9829B7BDDE19E3EBD /* Contrast.swift in Sources */,
 				9FF6E134FD543FA880800B79 /* CreateAccountView.swift in Sources */,
 				C9A36F5C2C3010D405CAA073 /* EventsView.swift in Sources */,
 				339301BC8F76DBECF231CEC4 /* GripLogApp.swift in Sources */,
@@ -440,6 +444,7 @@
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Choose a photo for your driver profile.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -467,6 +472,7 @@
 				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "Choose a photo for your driver profile.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Light;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

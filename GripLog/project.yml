@@ -20,6 +20,7 @@ targets:
       INFOPLIST_KEY_UILaunchScreen_Generation: YES
       INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait"
       INFOPLIST_KEY_CFBundleDisplayName: GripLog
+      INFOPLIST_KEY_UIUserInterfaceStyle: Light
       INFOPLIST_KEY_NSCameraUsageDescription: "GripLog uses the camera to scan tire sidewall codes."
       INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "Choose a photo for your driver profile."
       INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: "Import race days from your calendar."

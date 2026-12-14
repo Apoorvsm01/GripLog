@@ -23,7 +23,7 @@ struct RootView: View {
                 MainTabView().transition(.opacity.combined(with: .scale(scale: 0.98)))
             }
         }
-        .animation(.smooth(duration: 0.4), value: stage)
+        .glAnimation(.smooth(duration: 0.4), value: stage)
     }
 }
 

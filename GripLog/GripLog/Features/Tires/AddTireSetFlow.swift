@@ -152,7 +152,7 @@ private struct TrackRotationsStep: View {
                 Spacer(minLength: GL.s8)
                 Image(systemName: "chevron.right")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundStyle(Color.glTextSecondary.opacity(0.6))
+                    .foregroundStyle(Color.glTextSecondary.opacity(0.75))
             }
             .padding(GL.s12)
             .frame(maxWidth: .infinity, alignment: .leading)

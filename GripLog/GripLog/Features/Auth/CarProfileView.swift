@@ -89,12 +89,13 @@ struct CarProfileView: View {
                         Image(systemName: "camera")
                             .font(.system(size: 20, weight: .regular))
                         Text("Add photo")
-                            .font(.system(size: 11, weight: .semibold))
+                            .font(.glMicro)
                     }
                     .foregroundStyle(Color.glLink)
                 }
             }
-            .frame(width: 100, height: 100)
+            .frame(minWidth: 100, minHeight: 100)
+            .fixedSize()
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
             .contentShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         }

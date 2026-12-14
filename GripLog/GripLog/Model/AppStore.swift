@@ -297,6 +297,8 @@ final class AppStore {
 
     func markTipSeen(_ id: String) { seenTips.insert(id) }
     func isTipSeen(_ id: String) -> Bool { seenTips.contains(id) }
+    /// Clears every seen coach tip so the tips appear again ("Show tips again" in Settings).
+    func resetTips() { seenTips.removeAll() }
 
     // MARK: Derived / display
 

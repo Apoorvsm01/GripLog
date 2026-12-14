@@ -23,32 +23,35 @@ struct ToastView: View {
                 .font(.system(size: 18))
                 .foregroundStyle(.white)
             Text(item.message)
-                .font(.system(size: 15))
+                .font(.glSubtitle)
                 .foregroundStyle(.white)
-                .lineLimit(2)
             Spacer(minLength: GL.s8)
             if let title = item.actionTitle {
                 Button {
                     item.action?()
                     onDismiss()
                 } label: {
-                    Text(title).font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.glAccent)
-                        .frame(minHeight: 44)
+                    Text(title).font(.glLinkLabel()).foregroundStyle(Color.glAccentOnDark)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
             }
         }
         .padding(.horizontal, GL.s16)
+        .padding(.vertical, GL.s8)
         .frame(minHeight: 48)
-        .background(Color.glInk.opacity(0.96), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .background(Color.glInk, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
         .shadow(color: .black.opacity(0.18), radius: 10, y: 4)
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
     }
 }
 
 private struct ToastModifier: ViewModifier {
     @Binding var item: ToastItem?
     var duration: Duration
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     func body(content: Content) -> some View {
         content
@@ -61,10 +64,15 @@ private struct ToastModifier: ViewModifier {
                         .id(current.id)
                 }
             }
-            .animation(.smooth, value: item?.id)
+            .glAnimation(.smooth, value: item?.id)
+            .onChange(of: item?.id) { _, new in
+                // WCAG 4.1.3: announce status messages without moving focus.
+                if new != nil, let message = item?.message { GLAccessibility.announce(message) }
+            }
             .task(id: item?.id) {
                 guard item != nil else { return }
-                try? await Task.sleep(for: duration)
+                // WCAG 2.2.1: give assistive-technology users more time to reach "Undo".
+                try? await Task.sleep(for: voiceOver ? .seconds(12) : duration)
                 if !Task.isCancelled { item = nil }
             }
     }

@@ -1,7 +1,14 @@
 import SwiftUI
 
-/// Three swipeable intro pages shown on first launch.
+/// Three swipeable intro pages shown on first launch (and replayable from Settings > Help).
+/// `onFinish` is called by "Get Started" / "Skip"; when nil (default) the store marks onboarding complete.
 struct OnboardingView: View {
+    var onFinish: (() -> Void)?
+
+    init(onFinish: (() -> Void)? = nil) {
+        self.onFinish = onFinish
+    }
+
     @Environment(AppStore.self) private var store
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -25,6 +32,10 @@ struct OnboardingView: View {
 
     private var isLast: Bool { page == pages.count - 1 }
 
+    private func finish() {
+        if let onFinish { onFinish() } else { store.completeOnboarding() }
+    }
+
     var body: some View {
         ZStack(alignment: .top) {
             Color.glBGGrouped.ignoresSafeArea()
@@ -46,12 +57,12 @@ struct OnboardingView: View {
                     .padding(.bottom, 24)
                 PrimaryButton(isLast ? "Get Started" : "Next") {
                     if isLast {
-                        store.completeOnboarding()
+                        finish()
                     } else {
-                        withAnimation(.smooth) { page += 1 }
+                        withAnimation(reduceMotion ? nil : .smooth) { page += 1 }
                     }
                 }
-                TextLinkButton("Skip") { store.completeOnboarding() }
+                TextLinkButton("Skip") { finish() }
                     .padding(.top, 8)
                     .opacity(isLast ? 0 : 1)
                     .disabled(isLast)
@@ -72,25 +83,31 @@ private struct OnboardingPage: View {
     let reduceMotion: Bool
 
     @State private var appeared = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
+        GeometryReader { geo in
+        ScrollView {
         VStack(spacing: 0) {
             Spacer(minLength: 0)
             Image(image)
                 .resizable()
                 .scaledToFit()
-                .frame(width: 330, height: 264)
+                .frame(width: typeSize.isAccessibilitySize ? 165 : 330,
+                       height: typeSize.isAccessibilitySize ? 132 : 264)
                 .accessibilityHidden(true)
                 .scaleEffect(appeared || reduceMotion ? 1 : 0.92)
                 .opacity(appeared || reduceMotion ? 1 : 0)
                 .offset(y: appeared || reduceMotion ? 0 : 12)
             Spacer().frame(height: 36)
             Text(title)
-                .font(.system(size: 32, weight: .bold))
+                .font(.glLargeTitle)
                 .foregroundStyle(Color.glTextPrimary)
                 .multilineTextAlignment(.center)
+                .padding(.horizontal, 16)
+                .accessibilityAddTraits(.isHeader)
             Text(message)
-                .font(.system(size: 17))
+                .font(.glRow)
                 .foregroundStyle(Color.glTextSecondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
@@ -99,7 +116,10 @@ private struct OnboardingPage: View {
             Spacer(minLength: 0)
             Spacer(minLength: 0)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .frame(maxWidth: .infinity, minHeight: geo.size.height)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        }
         .onAppear { if isActive { reveal() } }
         .onChange(of: isActive) { _, active in
             if active { reveal() } else { appeared = false }
@@ -120,12 +140,12 @@ private struct PageDots: View {
         HStack(spacing: 8) {
             ForEach(0..<count, id: \.self) { i in
                 Circle()
-                    .fill(i == current ? Color.glAccent : Color.glDivider)
+                    .fill(i == current ? Color.glAccentIcon : Color.glPageDotInactive)
                     .frame(width: 8, height: 8)
                     .scaleEffect(i == current ? 1.0 : 0.9)
             }
         }
-        .animation(.smooth(duration: 0.25), value: current)
+        .glAnimation(.smooth(duration: 0.25), value: current)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Page \(current + 1) of \(count)")
     }
@@ -134,5 +154,11 @@ private struct PageDots: View {
 #Preview {
     OnboardingView()
         .environment(AppStore.previewEmpty)
+        .environment(Router())
+}
+
+#Preview("Replay (onFinish)") {
+    OnboardingView(onFinish: {})
+        .environment(AppStore.preview)
         .environment(Router())
 }

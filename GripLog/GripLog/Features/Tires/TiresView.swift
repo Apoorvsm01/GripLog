@@ -88,25 +88,26 @@ private struct TireSetCard: View {
             VStack(alignment: .leading, spacing: 4) {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(set.name)
-                        .font(.system(size: 20, weight: .semibold))
+                        .font(.glEmptyTitle)
                         .foregroundStyle(dark ? Color.white : Color.glTextPrimary)
                     if dark {
                         Text("In use")
-                            .font(.system(size: 12, weight: .semibold))
-                            .foregroundStyle(Color.glAccent)
+                            .font(.glBadge)
+                            .foregroundStyle(Color.glAccentOnDark)
                     }
                 }
                 Text(set.detailLine)
-                    .font(.system(size: 14))
+                    .font(.subheadline)
                     .foregroundStyle(dark ? Color.white.opacity(0.75) : Color.glTextSecondary)
                 Text(statsLine)
-                    .font(.system(size: 14))
+                    .font(.subheadline)
                     .foregroundStyle(dark ? Color.white.opacity(0.75) : Color.glTextSecondary)
             }
             Spacer(minLength: 0)
             Image(systemName: "chevron.right")
                 .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(dark ? Color.white.opacity(0.6) : Color.glTextSecondary.opacity(0.6))
+                .foregroundStyle(dark ? Color.white.opacity(0.6) : Color.glTextSecondary.opacity(0.75))
+                .accessibilityHidden(true)
         }
         .padding(GL.pad)
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -22,20 +22,23 @@ struct CoachTooltip: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title).font(.glTipTitle).foregroundStyle(.white)
-            Text(message).font(.glTipMessage).foregroundStyle(.white.opacity(0.7))
+                .accessibilityAddTraits(.isHeader)
+            Text(message).font(.glTipMessage).foregroundStyle(.white.opacity(0.78))
                 .fixedSize(horizontal: false, vertical: true)
             HStack {
                 Spacer()
                 Button(action: onGotIt) {
-                    Text("Got it").font(.system(size: 15, weight: .semibold)).foregroundStyle(Color.glAccent)
-                        .padding(.leading, 12).padding(.vertical, 6)
+                    Text("Got it").font(.glLinkLabel()).foregroundStyle(Color.glAccentOnDark)
+                        .padding(.leading, 12)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
             }
         }
         .padding(.horizontal, GL.s16)
         .padding(.top, GL.s12)
-        .padding(.bottom, GL.s8)
+        .padding(.bottom, 0)
         .background(Color.glInk, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .overlay(alignment: arrowEdge == .top ? .top : .bottom) {
             GeometryReader { geo in
@@ -73,6 +76,7 @@ private struct Triangle: Shape {
 
 private struct CoachTipModifier: ViewModifier {
     @Environment(AppStore.self) private var store
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let id: String
     let title: String
     let message: String
@@ -92,7 +96,7 @@ private struct CoachTipModifier: ViewModifier {
                 ZStack {
                     if showing {
                         CoachTooltip(title: title, message: message, arrowEdge: arrowEdge, arrowOffset: arrowOffset) {
-                            withAnimation(.smooth) { store.markTipSeen(id) }
+                            withAnimation(reduceMotion ? nil : .smooth) { store.markTipSeen(id) }
                             onDismiss?()
                         }
                         .frame(width: width)
@@ -106,7 +110,7 @@ private struct CoachTipModifier: ViewModifier {
                 .zIndex(100)
             }
             .zIndex(showing ? 100 : 0)
-            .animation(.smooth, value: showing)
+            .glAnimation(.smooth, value: showing)
     }
 }
 
