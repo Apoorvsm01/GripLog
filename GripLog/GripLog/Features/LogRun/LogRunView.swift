@@ -35,7 +35,8 @@ struct LogRunView: View {
 
     private var subtitle: String {
         let setName = selectedSet?.name ?? "no set"
-        return "Saved to \(setName) · \(event)"
+        let hasEvent = eventChoice != nil || store.currentEvent != nil
+        return hasEvent ? "Saved to \(setName) · \(event)" : "Saved to \(setName)"
     }
 
     private var canSave: Bool { tracksRotations || !tiresUsed.isEmpty }

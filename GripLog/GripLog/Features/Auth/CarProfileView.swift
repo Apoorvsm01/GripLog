@@ -26,7 +26,6 @@ struct CarProfileView: View {
             leading: { GLBackButton() },
             bottomBar: {
                 PrimaryButton("Continue") { save() }
-                    .padding(.horizontal, GL.pad)
                     .padding(.bottom, 8)
             }
         ) {
@@ -49,7 +48,6 @@ struct CarProfileView: View {
                         .focused($focus, equals: .number)
                 }
             }
-            .padding(.horizontal, GL.pad)
             .padding(.top, GL.s4)
         }
         .scrollDismissesKeyboard(.interactively)
@@ -114,6 +112,7 @@ struct CarProfileView: View {
         p.raceNumber = number
         store.updateProfile(p)
         if isEditing {
+            store.hasConfirmedProfile = true
             dismiss()
         } else {
             store.finishSignUp()

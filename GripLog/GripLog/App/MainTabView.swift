@@ -35,6 +35,8 @@ struct MainTabView: View {
     /// Which tab-pointing tip to show on Home, in order: invite team → add event.
     private var pendingTabTip: (id: String, title: String, message: String, tabIndex: Int)? {
         guard router.selectedTab == .home, router.sheet == nil, store.isTipSeen(TipID.addSet) else { return nil }
+        // Never overlap Home's own "Log your first run" tip.
+        guard store.tireSets.isEmpty || store.isTipSeen(TipID.logRun) else { return nil }
         if !store.isTipSeen(TipID.inviteTeam) {
             return (TipID.inviteTeam, "Invite your team",
                     "Share a code so your drivers see the same tires and runs.", 3)

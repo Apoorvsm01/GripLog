@@ -31,7 +31,6 @@ struct RotateTiresView: View {
                     }
                 }
             }
-            .padding(.horizontal, GL.pad)
             .padding(.bottom, GL.s24)
         }
     }

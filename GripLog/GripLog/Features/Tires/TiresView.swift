@@ -42,7 +42,6 @@ struct TiresView: View {
                 message: "Add a set to log runs and see how each tire is wearing."
             )
             .padding(.top, 90)
-            .padding(.horizontal, GL.pad)
         }
     }
 
@@ -58,7 +57,6 @@ struct TiresView: View {
                 TextLinkButton("Add a set", weight: .regular) { router.present(.addTireSet) }
                     .padding(.top, GL.s8)
             }
-            .padding(.horizontal, GL.pad)
             .padding(.bottom, GL.s24)
         }
         .navigationDestination(for: UUID.self) { id in

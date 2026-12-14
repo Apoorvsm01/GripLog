@@ -375,6 +375,7 @@ struct EmptyState: View {
     var body: some View {
         VStack(spacing: GL.s8) {
             Image(systemName: symbol)
+                .symbolVariant(.none) // tab content inherits `.fill`; the design uses outline
                 .font(.system(size: 44, weight: .light))
                 .foregroundStyle(Color.glAccent)
                 .padding(.bottom, GL.s4)

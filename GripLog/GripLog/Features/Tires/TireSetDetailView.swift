@@ -71,7 +71,6 @@ struct TireSetDetailView: View {
                     FormRow(icon: "trash", label: "Delete set", labelColor: .red, action: { confirmDelete = true })
                 }
             }
-            .padding(.horizontal, GL.pad)
             .padding(.bottom, GL.s24)
         }
         .confirmationDialog("Delete \(set.name)?", isPresented: $confirmDelete, titleVisibility: .visible) {

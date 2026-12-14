@@ -40,7 +40,6 @@ struct CreateAccountView: View {
                         .foregroundStyle(Color.glTextSecondary)
                         .multilineTextAlignment(.center)
                 }
-                .padding(.horizontal, GL.pad)
                 .padding(.bottom, 8)
             }
         ) {
@@ -71,7 +70,6 @@ struct CreateAccountView: View {
                         .transition(.opacity)
                 }
             }
-            .padding(.horizontal, GL.pad)
             .padding(.top, GL.s12)
             .animation(.smooth, value: problem)
         }

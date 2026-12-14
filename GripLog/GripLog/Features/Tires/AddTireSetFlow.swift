@@ -33,7 +33,6 @@ struct AddTireSetFlow: View {
                     .foregroundStyle(Color.glTextSecondary)
                     .padding(.horizontal, GL.s4)
             }
-            .padding(.horizontal, GL.pad)
         }
         .navigationDestination(isPresented: $showDetails) {
             TireDetailsStep(
@@ -82,7 +81,6 @@ private struct TireDetailsStep: View {
                             showsChevron: true, action: { showScanner = true })
                 }
             }
-            .padding(.horizontal, GL.pad)
         }
         .sheet(isPresented: $showScanner) {
             SidewallScannerSheet {
@@ -140,7 +138,6 @@ private struct TrackRotationsStep: View {
                 choice(icon: "person.2", title: "No, just log runs",
                        subtitle: "Keep it simple: runs and tire sets only", value: false)
             }
-            .padding(.horizontal, GL.pad)
         }
     }
 

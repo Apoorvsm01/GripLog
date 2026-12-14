@@ -22,15 +22,14 @@ struct SignInView: View {
             bottomBar: {
                 PrimaryButton("Sign in") { signIn() }
                     .disabled(!canSignIn)
-                    .padding(.horizontal, GL.pad)
                     .padding(.bottom, 8)
             }
         ) {
             VStack(spacing: GL.s12) {
                 AppleSignInButton {
                     signInTick += 1
-                    // Existing profile has a car: sign in at once. Otherwise collect it first.
-                    if store.profile.carMake.isEmpty {
+                    // First Apple sign-in goes through "Your car" once (the sign-up path).
+                    if !store.hasConfirmedProfile {
                         showCarProfile = true
                     } else {
                         store.signInWithAppleDummy()
@@ -73,7 +72,6 @@ struct SignInView: View {
                 }
                 .buttonStyle(.plain)
             }
-            .padding(.horizontal, GL.pad)
         }
         .scrollDismissesKeyboard(.interactively)
         .navigationDestination(isPresented: $showCarProfile) {

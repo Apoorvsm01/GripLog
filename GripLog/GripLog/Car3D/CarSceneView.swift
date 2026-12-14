@@ -195,30 +195,80 @@ struct CarSceneView: UIViewRepresentable {
             scene.rootNode.addChildNode(rim)
         }
 
-        private static func bodyPath() -> UIBezierPath {
-            // Top-down silhouette: x across, y along the car (nose = +y). Slightly narrower nose and tail.
+        /// Builds a closed outline from the right-hand half (listed nose to tail) and mirrors it to the left.
+        /// Each element is (end point, control1, control2); `nil` controls mean a straight line.
+        private static func symmetricPath(
+            noseHalfWidth: CGFloat, noseY: CGFloat, tailHalfWidth: CGFloat, tailY: CGFloat,
+            right: [(end: CGPoint, c1: CGPoint?, c2: CGPoint?)]
+        ) -> UIBezierPath {
             let p = UIBezierPath()
-            p.move(to: CGPoint(x: -0.42, y: 1.92))
-            p.addLine(to: CGPoint(x: 0.42, y: 1.92))
-            p.addCurve(to: CGPoint(x: 0.80, y: 1.38), controlPoint1: CGPoint(x: 0.68, y: 1.92), controlPoint2: CGPoint(x: 0.78, y: 1.70))
-            p.addCurve(to: CGPoint(x: 0.88, y: 0.50), controlPoint1: CGPoint(x: 0.82, y: 1.10), controlPoint2: CGPoint(x: 0.88, y: 0.85))
-            p.addLine(to: CGPoint(x: 0.88, y: -0.70))
-            p.addCurve(to: CGPoint(x: 0.76, y: -1.50), controlPoint1: CGPoint(x: 0.88, y: -1.00), controlPoint2: CGPoint(x: 0.82, y: -1.25))
-            p.addCurve(to: CGPoint(x: 0.40, y: -1.92), controlPoint1: CGPoint(x: 0.70, y: -1.75), controlPoint2: CGPoint(x: 0.60, y: -1.92))
-            p.addLine(to: CGPoint(x: -0.40, y: -1.92))
-            p.addCurve(to: CGPoint(x: -0.76, y: -1.50), controlPoint1: CGPoint(x: -0.60, y: -1.92), controlPoint2: CGPoint(x: -0.70, y: -1.75))
-            p.addCurve(to: CGPoint(x: -0.88, y: -0.70), controlPoint1: CGPoint(x: -0.82, y: -1.25), controlPoint2: CGPoint(x: -0.88, y: -1.00))
-            p.addLine(to: CGPoint(x: -0.88, y: 0.50))
-            p.addCurve(to: CGPoint(x: -0.80, y: 1.38), controlPoint1: CGPoint(x: -0.88, y: 0.85), controlPoint2: CGPoint(x: -0.82, y: 1.10))
-            p.addCurve(to: CGPoint(x: -0.42, y: 1.92), controlPoint1: CGPoint(x: -0.78, y: 1.70), controlPoint2: CGPoint(x: -0.68, y: 1.92))
+            p.move(to: CGPoint(x: -noseHalfWidth, y: noseY))
+            p.addLine(to: CGPoint(x: noseHalfWidth, y: noseY))
+            for seg in right {
+                if let c1 = seg.c1, let c2 = seg.c2 { p.addCurve(to: seg.end, controlPoint1: c1, controlPoint2: c2) }
+                else { p.addLine(to: seg.end) }
+            }
+            p.addLine(to: CGPoint(x: -tailHalfWidth, y: tailY))
+            // Walk the right half back up, mirrored.
+            let rev = Array(right.enumerated().reversed())
+            for (i, seg) in rev {
+                let to = i == 0 ? CGPoint(x: noseHalfWidth, y: noseY) : right[i - 1].end
+                let m = CGPoint(x: -to.x, y: to.y)
+                if let c1 = seg.c1, let c2 = seg.c2 {
+                    p.addCurve(to: m, controlPoint1: CGPoint(x: -c2.x, y: c2.y), controlPoint2: CGPoint(x: -c1.x, y: c1.y))
+                } else {
+                    p.addLine(to: m)
+                }
+            }
             p.close()
             return p
         }
 
+        /// Top-down silhouette (x across, y along the car, nose = +y): a narrow rounded nose, front fenders,
+        /// a waist, wide rear haunches and a squarer tail.
+        private static func bodyPath() -> UIBezierPath {
+            func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x, y: y) }
+            return symmetricPath(
+                noseHalfWidth: 0.36, noseY: 1.92, tailHalfWidth: 0.50, tailY: -1.92,
+                right: [
+                    (pt(0.62, 1.55), pt(0.52, 1.92), pt(0.60, 1.78)),
+                    (pt(0.76, 0.90), pt(0.66, 1.30), pt(0.74, 1.08)),
+                    (pt(0.80, 0.10), pt(0.78, 0.70), pt(0.80, 0.40)),
+                    (pt(0.93, -0.90), pt(0.80, -0.30), pt(0.93, -0.55)),
+                    (pt(0.80, -1.55), pt(0.93, -1.20), pt(0.88, -1.40)),
+                    (pt(0.50, -1.92), pt(0.74, -1.75), pt(0.64, -1.92))
+                ])
+        }
+
+        /// Glasshouse outline: narrow at the windshield, widest mid-cabin, tapering to the rear window.
+        private static func cabinPath() -> UIBezierPath {
+            func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x, y: y) }
+            return symmetricPath(
+                noseHalfWidth: 0.38, noseY: 0.58, tailHalfWidth: 0.40, tailY: -1.0,
+                right: [
+                    (pt(0.58, 0.05), pt(0.52, 0.58), pt(0.58, 0.35)),
+                    (pt(0.58, -0.45), nil, nil),
+                    (pt(0.40, -1.0), pt(0.58, -0.80), pt(0.52, -1.0))
+                ])
+        }
+
+        /// Painted roof panel, inset so a band of glass remains at the front, back and sides.
+        private static func roofPath() -> UIBezierPath {
+            func pt(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: x, y: y) }
+            return symmetricPath(
+                noseHalfWidth: 0.30, noseY: 0.18, tailHalfWidth: 0.32, tailY: -0.62,
+                right: [
+                    (pt(0.44, -0.10), pt(0.40, 0.18), pt(0.44, 0.05)),
+                    (pt(0.44, -0.40), nil, nil),
+                    (pt(0.32, -0.62), pt(0.44, -0.55), pt(0.40, -0.62))
+                ])
+        }
+
         /// Extruded chamfered shape lying flat: path +y becomes world -z (the nose points to the top of the screen),
-        /// extrusion goes up (+y). `bottom` is the world height of the underside.
+        /// extrusion goes up (+y). The measured underside lands exactly on `bottom`; returns the node and the
+        /// measured world height of its top face.
         private func extrudedNode(path: UIBezierPath, depth: CGFloat, chamfer: CGFloat, bottom: Float,
-                                  material: SCNMaterial, order: Int) -> SCNNode {
+                                  material: SCNMaterial) -> (node: SCNNode, top: Float) {
             path.flatness = 0.01
             let shape = SCNShape(path: path, extrusionDepth: depth)
             shape.chamferRadius = chamfer
@@ -228,58 +278,82 @@ struct CarSceneView: UIViewRepresentable {
             let (minV, maxV) = node.boundingBox
             node.pivot = SCNMatrix4MakeTranslation(0, 0, (minV.z + maxV.z) / 2)
             node.eulerAngles = SCNVector3(-Float.pi / 2, 0, 0)
-            node.position = SCNVector3(0, bottom + Float(depth) / 2, 0)
-            node.renderingOrder = order
+            let height = maxV.z - minV.z
+            node.position = SCNVector3(0, bottom + height / 2, 0)
+            return (node, bottom + height)
+        }
+
+        private func pbr(_ color: UIColor, metal: CGFloat, rough: CGFloat) -> SCNMaterial {
+            let m = SCNMaterial()
+            m.lightingModel = .physicallyBased
+            m.diffuse.contents = color
+            m.metalness.contents = metal
+            m.roughness.contents = rough
+            return m
+        }
+
+        private func detailBox(_ w: CGFloat, _ h: CGFloat, _ l: CGFloat, chamfer: CGFloat = 0,
+                               material: SCNMaterial, at p: SCNVector3, yaw: Float = 0) -> SCNNode {
+            let box = SCNBox(width: w, height: h, length: l, chamferRadius: chamfer)
+            box.materials = [material]
+            let node = SCNNode(geometry: box)
+            node.position = p
+            node.eulerAngles = SCNVector3(0, yaw, 0)
             return node
         }
 
         private func buildBody() {
-            // Dark graphite, translucent, soft glossy finish (low roughness + environment reflections).
-            let paint = SCNMaterial()
-            paint.lightingModel = .physicallyBased
-            paint.diffuse.contents = UIColor(red: 0.20, green: 0.22, blue: 0.26, alpha: 1)
-            paint.metalness.contents = 0.45
-            paint.roughness.contents = 0.28
-            paint.transparency = 0.9
-            paint.isDoubleSided = false
+            let paint = pbr(UIColor(red: 0.20, green: 0.22, blue: 0.26, alpha: 1), metal: 0.45, rough: 0.28)
+            let roofPaint = pbr(UIColor(red: 0.26, green: 0.28, blue: 0.33, alpha: 1), metal: 0.5, rough: 0.25)
+            let glass = pbr(UIColor(red: 0.05, green: 0.09, blue: 0.14, alpha: 1), metal: 0.6, rough: 0.08)
+            let trim = pbr(UIColor(red: 0.07, green: 0.08, blue: 0.1, alpha: 1), metal: 0.2, rough: 0.6)
 
-            let glass = SCNMaterial()
-            glass.lightingModel = .physicallyBased
-            glass.diffuse.contents = UIColor(red: 0.12, green: 0.2, blue: 0.3, alpha: 1)
-            glass.metalness.contents = 0.7
-            glass.roughness.contents = 0.08
-            glass.transparency = 0.62
+            // Lower body (opaque: no transparency, so there is no sorting / z-fighting between layers).
+            let body = extrudedNode(path: Self.bodyPath(), depth: 0.44, chamfer: 0.1, bottom: 0.32, material: paint)
+            carRoot.addChildNode(body.node)
+            let deck = body.top
 
-            let roof = SCNMaterial()
-            roof.lightingModel = .physicallyBased
-            roof.diffuse.contents = UIColor(red: 0.16, green: 0.17, blue: 0.2, alpha: 1)
-            roof.metalness.contents = 0.5
-            roof.roughness.contents = 0.3
-            roof.transparency = 0.95
+            // Glasshouse sunk 0.03 into the body so the seam is hidden, then the painted roof panel on top.
+            let cabin = extrudedNode(path: Self.cabinPath(), depth: 0.2, chamfer: 0.07, bottom: deck - 0.03, material: glass)
+            carRoot.addChildNode(cabin.node)
+            let roof = extrudedNode(path: Self.roofPath(), depth: 0.05, chamfer: 0.025, bottom: cabin.top - 0.03,
+                                    material: roofPaint)
+            carRoot.addChildNode(roof.node)
 
-            // Lower body.
-            carRoot.addChildNode(extrudedNode(path: Self.bodyPath(), depth: 0.46, chamfer: 0.1,
-                                              bottom: 0.32, material: paint, order: 1))
-
-            // Glasshouse: rounded rect sitting a little behind centre, with a roof panel on top.
-            let cabin = UIBezierPath(roundedRect: CGRect(x: -0.58, y: -0.87, width: 1.16, height: 1.5), cornerRadius: 0.42)
-            carRoot.addChildNode(extrudedNode(path: cabin, depth: 0.26, chamfer: 0.08,
-                                              bottom: 0.76, material: glass, order: 2))
-            let roofPath = UIBezierPath(roundedRect: CGRect(x: -0.46, y: -0.62, width: 0.92, height: 0.78), cornerRadius: 0.3)
-            carRoot.addChildNode(extrudedNode(path: roofPath, depth: 0.05, chamfer: 0.03,
-                                              bottom: 1.0, material: roof, order: 3))
-
-            // Lights: warm headlights at the nose (-z), red tail lights at the rear (+z).
+            // Hood centre line and bonnet vents (thin dark inlays sitting 0.004 proud of the deck).
+            let inlayY = deck + 0.004
+            carRoot.addChildNode(detailBox(0.05, 0.008, 1.0, material: trim, at: SCNVector3(0, inlayY, -1.2)))
             for side: Float in [-1, 1] {
-                carRoot.addChildNode(lightPill(color: UIColor(red: 1, green: 0.93, blue: 0.75, alpha: 1),
-                                               at: SCNVector3(side * 0.52, 0.6, -1.9)))
-                carRoot.addChildNode(lightPill(color: UIColor(red: 0.95, green: 0.12, blue: 0.1, alpha: 1),
-                                               at: SCNVector3(side * 0.5, 0.6, 1.9)))
+                for k in 0..<3 {
+                    carRoot.addChildNode(detailBox(0.17, 0.008, 0.035, material: trim,
+                                                   at: SCNVector3(side * 0.30, inlayY, -0.95 - Float(k) * 0.11),
+                                                   yaw: side * 0.25))
+                }
+            }
+
+            // Side mirrors, just ahead of the A-pillar.
+            for side: Float in [-1, 1] {
+                carRoot.addChildNode(detailBox(0.17, 0.07, 0.11, chamfer: 0.03, material: paint,
+                                               at: SCNVector3(side * 0.82, deck + 0.03, -0.42), yaw: side * 0.3))
+            }
+
+            // Headlights (warm white) on the nose; tail-light strips (red) across the tail. All emissive.
+            let headColor = UIColor(red: 1, green: 0.93, blue: 0.75, alpha: 1)
+            let tailColor = UIColor(red: 0.95, green: 0.12, blue: 0.1, alpha: 1)
+            for side: Float in [-1, 1] {
+                carRoot.addChildNode(lightPill(color: headColor, size: SCNVector3(0.22, 0.014, 0.07),
+                                               at: SCNVector3(side * 0.31, deck + 0.004, -1.72), yaw: side * -0.3))
+                carRoot.addChildNode(lightPill(color: tailColor, size: SCNVector3(0.36, 0.014, 0.06),
+                                               at: SCNVector3(side * 0.30, deck + 0.004, 1.80), yaw: 0))
+                // Rear-face strip so the tail lights also read from the camera's slight rear tilt.
+                carRoot.addChildNode(lightPill(color: tailColor, size: SCNVector3(0.36, 0.07, 0.03),
+                                               at: SCNVector3(side * 0.30, 0.52, 1.93), yaw: 0))
             }
         }
 
-        private func lightPill(color: UIColor, at position: SCNVector3) -> SCNNode {
-            let box = SCNBox(width: 0.3, height: 0.08, length: 0.06, chamferRadius: 0.03)
+        private func lightPill(color: UIColor, size: SCNVector3, at position: SCNVector3, yaw: Float) -> SCNNode {
+            let box = SCNBox(width: CGFloat(size.x), height: CGFloat(size.y), length: CGFloat(size.z),
+                             chamferRadius: CGFloat(min(size.y, size.z)) * 0.3)
             let m = SCNMaterial()
             m.lightingModel = .constant
             m.diffuse.contents = color
@@ -287,19 +361,21 @@ struct CarSceneView: UIViewRepresentable {
             box.materials = [m]
             let node = SCNNode(geometry: box)
             node.position = position
-            node.renderingOrder = 4
+            node.eulerAngles = SCNVector3(0, yaw, 0)
             return node
         }
 
         private func buildTires() {
             let glowTexture = Self.glowImage()
+            let groove = UIColor(red: 0x2A / 255, green: 0x2D / 255, blue: 0x33 / 255, alpha: 1)
             for p in TirePosition.allCases {
                 let tire = SCNNode()
                 tire.position = Self.slot(p)
 
+                // Light grey tread (#E6E6EA) so the tires read as light pills against the dark body.
                 let rubberMaterial = SCNMaterial()
                 rubberMaterial.lightingModel = .physicallyBased
-                rubberMaterial.diffuse.contents = UIColor(white: 0.9, alpha: 1)
+                rubberMaterial.diffuse.contents = UIColor(red: 0xE6 / 255, green: 0xE6 / 255, blue: 0xEA / 255, alpha: 1)
                 rubberMaterial.roughness.contents = 0.85
                 rubberMaterial.metalness.contents = 0.0
                 rubberMaterial.emission.contents = Self.accent
@@ -313,6 +389,12 @@ struct CarSceneView: UIViewRepresentable {
                 rimMaterial.emission.contents = Self.accent
                 rimMaterial.emission.intensity = 0
 
+                let grooveMaterial = SCNMaterial()
+                grooveMaterial.lightingModel = .physicallyBased
+                grooveMaterial.diffuse.contents = groove
+                grooveMaterial.roughness.contents = 0.9
+                grooveMaterial.metalness.contents = 0.0
+
                 let tube = SCNTube(innerRadius: 0.3, outerRadius: 0.5, height: 0.42)
                 tube.radialSegmentCount = 28
                 tube.materials = [rubberMaterial]
@@ -324,6 +406,15 @@ struct CarSceneView: UIViewRepresentable {
                 wheel.eulerAngles = SCNVector3(0, 0, Float.pi / 2) // tube axis y -> x (rolls along the car)
                 wheel.addChildNode(SCNNode(geometry: tube))
                 wheel.addChildNode(SCNNode(geometry: rim))
+                // Thin dark tread grooves: two rings proud of the tread by 0.004.
+                for y: Float in [-0.09, 0.09] {
+                    let ring = SCNTube(innerRadius: 0.49, outerRadius: 0.504, height: 0.035)
+                    ring.radialSegmentCount = 28
+                    ring.materials = [grooveMaterial]
+                    let node = SCNNode(geometry: ring)
+                    node.position = SCNVector3(0, y, 0)
+                    wheel.addChildNode(node)
+                }
                 tire.addChildNode(wheel)
                 carRoot.addChildNode(tire)
 

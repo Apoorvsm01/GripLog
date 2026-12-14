@@ -10,6 +10,7 @@ final class AppStore {
     var isSignedIn = false
     var seenTips: Set<String> = []
     var askedNotifications = false
+    var hasConfirmedProfile = false
 
     // MARK: Data
     var profile = Profile.default
@@ -49,7 +50,8 @@ final class AppStore {
             askedNotifications: askedNotifications, profile: profile, tireSets: tireSets, runs: runs,
             events: events, teamName: teamName, teamCode: teamCode, teammates: teammates,
             notifications: notifications, tracksRotations: tracksRotations, rotateEvery: rotateEvery,
-            rotationReminders: rotationReminders, teammateLogs: teammateLogs, calendarConnected: calendarConnected
+            rotationReminders: rotationReminders, teammateLogs: teammateLogs, calendarConnected: calendarConnected,
+            hasConfirmedProfile: hasConfirmedProfile
         )
     }
 
@@ -59,6 +61,7 @@ final class AppStore {
         events = s.events; teamName = s.teamName; teamCode = s.teamCode; teammates = s.teammates
         notifications = s.notifications; tracksRotations = s.tracksRotations; rotateEvery = s.rotateEvery
         rotationReminders = s.rotationReminders; teammateLogs = s.teammateLogs; calendarConnected = s.calendarConnected
+        hasConfirmedProfile = s.hasConfirmedProfile
     }
 
     private func observeChanges() {
@@ -112,7 +115,7 @@ final class AppStore {
     }
 
     /// Completes sign-up and enters the main app.
-    func finishSignUp() { isSignedIn = true }
+    func finishSignUp() { hasConfirmedProfile = true; isSignedIn = true }
 
     func updateProfile(_ new: Profile) { profile = new }
 
@@ -306,7 +309,8 @@ final class AppStore {
 
     /// Home subtitle: "Welcome to GripLog" until set up, else "Detroit Autocross · Kevin".
     var homeSubtitle: String {
-        guard let event = currentEvent else { return "Welcome to GripLog" }
+        guard !tireSets.isEmpty else { return "Welcome to GripLog" }
+        guard let event = currentEvent else { return "\(teamName) · \(profile.firstName)" }
         return "\(event.name) · \(profile.firstName)"
     }
 
