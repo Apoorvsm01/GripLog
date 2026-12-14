@@ -1,16 +1,138 @@
 import SwiftUI
 
-/// STUB: replace the body, keep the type name and initializer.
+/// Three swipeable intro pages shown on first launch.
 struct OnboardingView: View {
+    @Environment(AppStore.self) private var store
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    @State private var page = 0
+
+    private struct Page: Identifiable {
+        let id: Int
+        let image: String
+        let title: String
+        let message: String
+    }
+
+    private let pages: [Page] = [
+        Page(id: 0, image: "SplashLogRuns", title: "Log runs in seconds.",
+             message: "Pick your tire set once, then log laps between heats with a couple of taps."),
+        Page(id: 1, image: "SplashRotate", title: "Know when to rotate.",
+             message: "See how many runs each set has done and get a nudge when a rotation is due."),
+        Page(id: 2, image: "SplashTeam", title: "Race as a team.",
+             message: "Share one set of tires with your drivers using a team code. Everyone sees the same log.")
+    ]
+
+    private var isLast: Bool { page == pages.count - 1 }
+
     var body: some View {
-        GLScreen(title: "Welcome to GripLog", subtitle: "Track tires, runs and rotations.") {
-            Text("TODO: OnboardingView").foregroundStyle(Color.glTextSecondary)
+        ZStack(alignment: .top) {
+            Color.glBGGrouped.ignoresSafeArea()
+            HeaderWash().ignoresSafeArea(edges: .top)
+
+            TabView(selection: $page) {
+                ForEach(pages) { p in
+                    OnboardingPage(image: p.image, title: p.title, message: p.message,
+                                   isActive: page == p.id, reduceMotion: reduceMotion)
+                        .tag(p.id)
+                }
+            }
+            .tabViewStyle(.page(indexDisplayMode: .never))
+            .ignoresSafeArea(edges: .top)
         }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 0) {
+                PageDots(count: pages.count, current: page)
+                    .padding(.bottom, 24)
+                PrimaryButton(isLast ? "Get Started" : "Next") {
+                    if isLast {
+                        store.completeOnboarding()
+                    } else {
+                        withAnimation(.smooth) { page += 1 }
+                    }
+                }
+                TextLinkButton("Skip") { store.completeOnboarding() }
+                    .padding(.top, 8)
+                    .opacity(isLast ? 0 : 1)
+                    .disabled(isLast)
+                    .accessibilityHidden(isLast)
+            }
+            .padding(.horizontal, 32)
+            .padding(.bottom, 12)
+        }
+        .sensoryFeedback(.selection, trigger: page)
+    }
+}
+
+private struct OnboardingPage: View {
+    let image: String
+    let title: String
+    let message: String
+    let isActive: Bool
+    let reduceMotion: Bool
+
+    @State private var appeared = false
+
+    var body: some View {
+        VStack(spacing: 0) {
+            Spacer(minLength: 0)
+            Image(image)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 330, height: 264)
+                .accessibilityHidden(true)
+                .scaleEffect(appeared || reduceMotion ? 1 : 0.92)
+                .opacity(appeared || reduceMotion ? 1 : 0)
+                .offset(y: appeared || reduceMotion ? 0 : 12)
+            Spacer().frame(height: 36)
+            Text(title)
+                .font(.system(size: 32, weight: .bold))
+                .foregroundStyle(Color.glTextPrimary)
+                .multilineTextAlignment(.center)
+            Text(message)
+                .font(.system(size: 17))
+                .foregroundStyle(Color.glTextSecondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 12)
+                .padding(.horizontal, 32)
+            Spacer(minLength: 0)
+            Spacer(minLength: 0)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .onAppear { if isActive { reveal() } }
+        .onChange(of: isActive) { _, active in
+            if active { reveal() } else { appeared = false }
+        }
+    }
+
+    private func reveal() {
+        guard !reduceMotion else { appeared = true; return }
+        withAnimation(.spring(response: 0.6, dampingFraction: 0.8).delay(0.05)) { appeared = true }
+    }
+}
+
+private struct PageDots: View {
+    let count: Int
+    let current: Int
+
+    var body: some View {
+        HStack(spacing: 8) {
+            ForEach(0..<count, id: \.self) { i in
+                Circle()
+                    .fill(i == current ? Color.glAccent : Color.glDivider)
+                    .frame(width: 8, height: 8)
+                    .scaleEffect(i == current ? 1.0 : 0.9)
+            }
+        }
+        .animation(.smooth(duration: 0.25), value: current)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Page \(current + 1) of \(count)")
     }
 }
 
 #Preview {
     OnboardingView()
-        .environment(AppStore.preview)
+        .environment(AppStore.previewEmpty)
         .environment(Router())
 }
