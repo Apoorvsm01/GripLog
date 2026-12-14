@@ -20,6 +20,7 @@ struct PersistedState: Codable {
     var teammateLogs = true
     var calendarConnected = false
     var hasConfirmedProfile = false
+    var showCarOnHome = false
 }
 
 extension PersistedState {
@@ -45,6 +46,7 @@ extension PersistedState {
         teammateLogs = try c.decodeIfPresent(Bool.self, forKey: .teammateLogs) ?? d.teammateLogs
         calendarConnected = try c.decodeIfPresent(Bool.self, forKey: .calendarConnected) ?? d.calendarConnected
         hasConfirmedProfile = try c.decodeIfPresent(Bool.self, forKey: .hasConfirmedProfile) ?? d.hasConfirmedProfile
+        showCarOnHome = try c.decodeIfPresent(Bool.self, forKey: .showCarOnHome) ?? d.showCarOnHome
     }
 }
 

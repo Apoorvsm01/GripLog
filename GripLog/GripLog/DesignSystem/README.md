@@ -25,7 +25,7 @@ All views read the store with `@Environment(AppStore.self) private var store` an
 - `FormRowTextField(icon:label:text: $s, prompt:isSecure:keyboard:capitalization:)`; `FormRowToggle(icon:label:isOn: $b)`; `LabeledField("Name", text: $s, isSecure:...)` (standalone white field with caption above).
 - `IconTile("flag")`; `StatTile(icon:label:value:)` (put 2–3 in `HStack(spacing: 8)`); `SectionCaption("CHANGES")`.
 - `EmptyState(symbol: "tire", title:, message:)`; `ChecklistRow(title:subtitle:isDone:action:)`; `GLProgressBar(value: 0...1)`.
-- `SegmentedPills(selection: $kind, options: RunKind.allCases) { $0.title }` (generic over Hashable).
+- `SegmentedPills(selection: $pattern, options: RotationPattern.allCases) { $0.title }` (generic over Hashable).
 - `.buttonStyle(GLPrimaryButtonStyle())`, `RowPressStyle` for custom tappable rows.
 
 ## CoachTooltip.swift
@@ -41,18 +41,18 @@ All views read the store with `@Environment(AppStore.self) private var store` an
 
 ## Router (App/Router.swift)
 - `router.selectedTab = .tires` (`AppTab`: home, tires, events, team).
-- `router.sheet = .addTireSet | .logRun | .notificationPrimer | .settings | .notifications | .rotate(UUID) | .addEvent | .inviteDrivers | .joinTeam | .editProfile`; `router.present(_)`, `router.dismissSheet()`.
+- `router.sheet = .addTireSet | .notificationPrimer | .settings | .notifications | .rotate(UUID) | .addEvent | .inviteDrivers | .joinTeam | .editProfile`; `router.present(_)`, `router.dismissSheet()`.
 - MainTabView wraps EVERY sheet in its own `NavigationStack`: feature views must NOT create their own `NavigationStack`; use `NavigationLink`/`.navigationDestination` to push. RootView likewise wraps `SignInView` in a stack. Dismiss with `@Environment(\.dismiss)`. Tab roots are inside a `NavigationStack` from MainTabView.
 - `SettingsView` pushes/presents sub-screens itself; `.editProfile` presents `CarProfileView(isEditing: true)`.
 
 ## Models (Model/Models.swift)
-`TirePosition (.short, .name)`, `RotationPattern (.title, .mapping)`, `RunKind (.title)`, `Profile (.firstName .initial .carSummary, Profile.default)`, `TireSet (.detailLine, positions)`, `Run`, `RaceEvent`, `Teammate (.status invited|joined)`, `AppNotification (.symbol, .timeText())`, `SetupProgress (.doneCount .label .fraction)`, `TipID`. All Codable, Identifiable (UUID).
+`TirePosition (.short, .name)`, `RotationPattern (.title, .mapping)`, `Profile (.firstName .initial .carSummary, Profile.default)`, `TireSet (.detailLine, positions)`, `Run`, `RaceEvent`, `Teammate (.status invited|joined)`, `AppNotification (.symbol, .timeText())`, `SetupProgress (.doneCount .label .fraction)`, `TipID`. All Codable, Identifiable (UUID).
 
 ## AppStore (Model/AppStore.swift) — `@Observable @MainActor`
-State (all directly bindable, all auto-persisted): `hasSeenOnboarding isSignedIn seenTips askedNotifications profile tireSets runs events teamName teamCode teammates notifications tracksRotations(Bool?) rotateEvery rotationReminders teammateLogs calendarConnected`.
+State (all directly bindable, all auto-persisted): `hasSeenOnboarding isSignedIn seenTips askedNotifications profile tireSets runs events teamName teamCode teammates notifications tracksRotations(Bool?) rotateEvery rotationReminders teammateLogs calendarConnected showCarOnHome`.
 - Auth/flow: `completeOnboarding()`, `signIn(email:) -> Bool` (non-empty email), `signInWithAppleDummy()` (signs in at once), `createAccount(name:email:)` (**does not sign in**), `finishSignUp()` (signs in; call at end of CarProfileView when not editing), `updateProfile(_:)`, `signOut()`, `resetAll()`.
 - Tire sets: `addTireSet(_:) -> TireSet` (first set auto in-use), `updateTireSet(_:)`, `deleteTireSet(id:)`, `setInUse(id:)`, `setTracksRotations(_:)`, `rotate(setID:pattern:)`, `tireSet(id:)`, `activeSet`.
-- Runs: `logRun(eventName:driver:setID:laps:kind:tiresUsed:note:date:) -> Run` (discardable), `undoRun(id:)`, `runs(for: set)`, `runsSinceRotation(for:)`, `isRotationDue(for:)`, `isActiveSetRotationDue`, `raceLapsTotal`, `lapsTotal`, `shouldShowNotificationPrimer` (true right after the first run, if not yet asked), `markAskedNotifications()`.
+- Runs: `logRun(eventName:driver:setID:laps:tiresUsed:note:date:) -> Run` (discardable), `undoRun(id:)`, `runs(for: set)`, `runsSinceRotation(for:)`, `isRotationDue(for:)`, `isActiveSetRotationDue`, `lapsTotal`, `shouldShowNotificationPrimer` (true right after the first run, if not yet asked), `markAskedNotifications()`.
 - Events: `addEvent(_:)`, `deleteEvent(id:)`, `importSampleEvents()`, `upcomingEvents`, `pastEvents`, `currentEvent`.
 - Team: `inviteTeammates(emails:)`, `joinTeam(code:) -> Bool` ("MST482" or any 6 alphanumerics), `createNewTeam(name:)`.
 - Tips: `markTipSeen(_:)`, `isTipSeen(_:)`.
@@ -73,4 +73,4 @@ State (all directly bindable, all auto-persisted): `hasSeenOnboarding isSignedIn
 - `CheckmarkShape` (use with `.trim`), `.glStaggeredEntrance(index:isActive:)` + `GLEntranceSession.shouldPlay("screen")` / `.glEntranceCompletes("screen")` (list entrance, first appearance per session), `.transition(.glRowInsertion)`.
 - `CoachBubble(isPresented:...)` is the animated bubble (grows from its arrow tip); `.coachTip(..., highlight: Capsule())` also draws the faint orange ring. `CoachTipGate` spaces tips ~0.45 s apart.
 - Tokens: `glTile #FCE7DB`, `glSuccess #1E7A55`, `glSuccessTint #E7F5EE` (all in `ContrastAudit.pairs`).
-- Log a run is a `.medium/.large` sheet; the "balanced pair" laps counter and `SaveCelebration` live in `LogRunView.swift`.
+- Home: `LapDock` (pinned Liquid Glass Log laps dock, `LapsCounter`, `SaveCelebration`) in `Features/Home/LapDock.swift`; `SetHeroCard` is the ink set card; the Finish setup row opens a medium checklist sheet. There is no Log a run sheet; switch to Home with `router.selectedTab = .home`.

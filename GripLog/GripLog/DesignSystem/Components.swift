@@ -540,7 +540,7 @@ struct GLProgressBar: View {
 // MARK: - Segmented pills
 
 /// Custom pill segmented control with a white sliding thumb on a grey track.
-/// `SegmentedPills(selection: $kind, options: RunKind.allCases) { $0.title }`
+/// `SegmentedPills(selection: $pattern, options: RotationPattern.allCases) { $0.title }`
 struct SegmentedPills<Option: Hashable>: View {
     @Binding var selection: Option
     let options: [Option]
@@ -605,7 +605,6 @@ struct SegmentedPills<Option: Hashable>: View {
     struct Gallery: View {
         @State private var text = "Falken"
         @State private var isOn = true
-        @State private var kind: RunKind = .race
         @State private var pattern: RotationPattern = .cross
         var body: some View {
             GLScreen(
@@ -618,11 +617,10 @@ struct SegmentedPills<Option: Hashable>: View {
                 VStack(spacing: GL.s16) {
                     CarDiagramCard(status: "Rotation due for Set 1 · 12 runs", highlighted: [.rl], onStatusTap: {})
                     StatTileRow {
-                        StatTile(icon: "flag", label: "Race Laps", value: "5")
+                        StatTile(icon: "flag", label: "Runs", value: "5")
                         StatTile(icon: "arrow.triangle.2.circlepath", label: "Laps", value: "13")
                         StatTile(icon: "arrow.clockwise", label: "Last Rotated", value: "Dec 5")
                     }
-                    SegmentedPills(selection: $kind, options: RunKind.allCases) { $0.title }
                     SegmentedPills(selection: $pattern, options: RotationPattern.allCases) { $0.title }
                     SectionCaption("Form rows")
                     GroupedCard {

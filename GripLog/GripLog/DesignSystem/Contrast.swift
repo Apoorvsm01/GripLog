@@ -59,6 +59,14 @@ enum ContrastAudit {
     private static let washBlob = Contrast.blend(Color(hex: 0xE9855A, opacity: 0.35),
                                                  over: Contrast.blend(Color(hex: 0xEE9A66, opacity: 0.55), over: .glWashTop))
     private static let pillOnInk = Contrast.blend(Color.glPill.opacity(0.92), over: .glInk)
+    /// Pessimistic Liquid Glass backdrop for the Log laps dock: white 55% over the grouped background.
+    private static let glassPessimistic = Contrast.blend(Color.white.opacity(0.55), over: .glBGGrouped)
+    /// Rotation chip: accent-on-dark at 16% over ink.
+    private static let chipOnInk = Contrast.blend(Color.glAccentOnDark.opacity(0.16), over: .glInk)
+    /// Mini stat tile on the set card: white 8% over ink.
+    private static let miniTileOnInk = Contrast.blend(Color.white.opacity(0.08), over: .glInk)
+    /// Setup ring track.
+    static let ringTrack = Color(hex: 0xECECF0)
     private static let teamPill = Contrast.blend(Color.black.opacity(0.12), over: .glTeamCardTop)
 
     static let pairs: [Pair] = [
@@ -130,6 +138,16 @@ enum ContrastAudit {
         Pair(name: "Laps plus glyph / button fill", fg: .glTextOnAccent, bg: .glButtonFill, minimum: 3),
         Pair(name: "Save check ink / save fill", fg: .glTextOnAccent, bg: .glButtonFill, minimum: 4.5),
         Pair(name: "White check / accent icon fill", fg: .white, bg: .glAccentIcon, minimum: 3),
+        Pair(name: "Setup ring progress / ring track", fg: .glAccentIcon, bg: ringTrack, minimum: 3),
+        // Log laps dock (glass) and tire set card
+        Pair(name: "Dock caption (secondary) / glass pessimistic", fg: .glTextSecondary, bg: glassPessimistic, minimum: 4.5),
+        Pair(name: "Dock event menu (link) / glass pessimistic", fg: .glLink, bg: glassPessimistic, minimum: 4.5),
+        Pair(name: "Set card secondary (white 75%) / ink", fg: .white.opacity(0.75), bg: .glInk, minimum: 4.5),
+        Pair(name: "In-use badge text / badge fill", fg: .glAccentOnDark, bg: .glPill, minimum: 4.5),
+        Pair(name: "Rotation chip text / chip over ink", fg: .glAccentOnDark, bg: chipOnInk, minimum: 4.5),
+        Pair(name: "White / mini stat tile", fg: .white, bg: miniTileOnInk, minimum: 4.5),
+        Pair(name: "White 75% / mini stat tile", fg: .white.opacity(0.75), bg: miniTileOnInk, minimum: 4.5),
+        Pair(name: "Latest bar (accent on dark) / ink", fg: .glAccentOnDark, bg: .glInk, minimum: 3),
         Pair(name: "Danger border / white", fg: .glDanger, bg: .glSurface, minimum: 3)
     ]
 

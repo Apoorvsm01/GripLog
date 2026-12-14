@@ -41,13 +41,6 @@ enum RotationPattern: String, CaseIterable, Codable, Hashable, Identifiable {
     }
 }
 
-/// Race (counts toward race laps) or practice.
-enum RunKind: String, Codable, CaseIterable, Hashable, Identifiable {
-    case race, practice
-    var id: String { rawValue }
-    var title: String { self == .race ? "Race" : "Practice" }
-}
-
 // MARK: - Entities
 
 struct Profile: Codable, Hashable {
@@ -99,7 +92,6 @@ struct Run: Codable, Hashable, Identifiable {
     var driver: String
     var setID: UUID?
     var laps: Int
-    var kind: RunKind = .race
     var tiresUsed: Set<TirePosition> = Set(TirePosition.allCases)
     var note: String = ""
 }

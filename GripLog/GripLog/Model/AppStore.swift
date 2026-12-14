@@ -29,6 +29,8 @@ final class AppStore {
     var rotationReminders = true
     var teammateLogs = true
     var calendarConnected = false
+    /// Show the 3D car card on Home (off by default; the car always shows on Rotate tires).
+    var showCarOnHome = false
 
     @ObservationIgnored private let persistence: Persistence?
     @ObservationIgnored private var saveTask: Task<Void, Never>?
@@ -51,7 +53,7 @@ final class AppStore {
             events: events, teamName: teamName, teamCode: teamCode, teammates: teammates,
             notifications: notifications, tracksRotations: tracksRotations, rotateEvery: rotateEvery,
             rotationReminders: rotationReminders, teammateLogs: teammateLogs, calendarConnected: calendarConnected,
-            hasConfirmedProfile: hasConfirmedProfile
+            hasConfirmedProfile: hasConfirmedProfile, showCarOnHome: showCarOnHome
         )
     }
 
@@ -61,7 +63,7 @@ final class AppStore {
         events = s.events; teamName = s.teamName; teamCode = s.teamCode; teammates = s.teammates
         notifications = s.notifications; tracksRotations = s.tracksRotations; rotateEvery = s.rotateEvery
         rotationReminders = s.rotationReminders; teammateLogs = s.teammateLogs; calendarConnected = s.calendarConnected
-        hasConfirmedProfile = s.hasConfirmedProfile
+        hasConfirmedProfile = s.hasConfirmedProfile; showCarOnHome = s.showCarOnHome
     }
 
     private func observeChanges() {
@@ -196,16 +198,15 @@ final class AppStore {
 
     var isActiveSetRotationDue: Bool { activeSet.map(isRotationDue(for:)) ?? false }
 
-    var raceLapsTotal: Int { runs.filter { $0.kind == .race }.reduce(0) { $0 + $1.laps } }
     var lapsTotal: Int { runs.reduce(0) { $0 + $1.laps } }
 
-    /// Logs a run (defaults: race, all four tires) and returns it so the caller can offer Undo.
+    /// Logs a run (default: all four tires) and returns it so the caller can offer Undo.
     @discardableResult
-    func logRun(eventName: String, driver: String, setID: UUID?, laps: Int, kind: RunKind = .race,
+    func logRun(eventName: String, driver: String, setID: UUID?, laps: Int,
                 tiresUsed: Set<TirePosition> = Set(TirePosition.allCases), note: String = "",
                 date: Date = .now) -> Run {
         let run = Run(date: date, eventName: eventName, driver: driver, setID: setID, laps: laps,
-                      kind: kind, tiresUsed: tiresUsed, note: note)
+                      tiresUsed: tiresUsed, note: note)
         runs.append(run)
         if let i = tireSets.firstIndex(where: { $0.id == setID }) { tireSets[i].runCount += 1 }
         return run
@@ -239,7 +240,7 @@ final class AppStore {
         let start = Calendar.current.startOfDay(for: .now)
         return events.filter { $0.date < start }.sorted { $0.date > $1.date }
     }
-    /// The event Home/Log-a-run attributes runs to: next upcoming, else the latest past one.
+    /// The event Home's Log laps dock attributes runs to: next upcoming, else the latest past one.
     var currentEvent: RaceEvent? { upcomingEvents.first ?? pastEvents.first }
 
     /// Adds three sample events (the "Import from Calendar" dummy). Skips ones already present by name.
@@ -306,8 +307,8 @@ final class AppStore {
         SetupProgress(hasTireSet: !tireSets.isEmpty, hasTeam: !teammates.isEmpty, hasEvent: !events.isEmpty)
     }
 
-    /// Home title: active set name once at least one run exists, else "Home".
-    var homeTitle: String { (activeSet != nil && !runs.isEmpty) ? (activeSet?.name ?? "Home") : "Home" }
+    /// Always "Home": the set name already heads the set card.
+    var homeTitle: String { "Home" }
 
     /// Home subtitle: "Welcome to GripLog" until set up, else "Detroit Autocross · Kevin".
     var homeSubtitle: String {
@@ -336,12 +337,12 @@ final class AppStore {
                 ? "\"" + s.replacingOccurrences(of: "\"", with: "\"\"") + "\"" : s
         }
         let iso = ISO8601DateFormatter()
-        var lines = ["Date,Event,Set,Driver,Laps,Kind,Tires,Note"]
+        var lines = ["Date,Event,Set,Driver,Laps,Tires,Note"]
         for r in runs.sorted(by: { $0.date < $1.date }) {
             let setName = tireSet(id: r.setID)?.name ?? ""
             let tires = TirePosition.allCases.filter { r.tiresUsed.contains($0) }.map(\.short).joined(separator: " ")
             lines.append([iso.string(from: r.date), r.eventName, setName, r.driver, String(r.laps),
-                          r.kind.rawValue, tires, r.note].map(esc).joined(separator: ","))
+                          tires, r.note].map(esc).joined(separator: ","))
         }
         return lines.joined(separator: "\n") + "\n"
     }
@@ -367,7 +368,10 @@ final class AppStore {
     }
 
     /// Fully populated in-memory store for `#Preview`.
-    static let preview: AppStore = {
+    static let preview: AppStore = makePreview()
+
+    /// A fresh populated in-memory store (use when a preview needs its own variant).
+    static func makePreview() -> AppStore {
         let s = AppStore(persistence: nil)
         s.hasSeenOnboarding = true; s.isSignedIn = true; s.tracksRotations = true; s.askedNotifications = true
         var set1 = TireSet(name: "Set 1", brand: "Falken", model: "RT660", size: "255/40R17", year: 2026, isInUse: true)
@@ -376,14 +380,14 @@ final class AppStore {
         s.addTireSet(set1); s.addTireSet(set2)
         s.importSampleEvents()
         s.inviteTeammates(emails: ["alex@mustangracing.com", "sam@mustangracing.com"])
-        for i in 0..<12 {
+        let laps = [4, 6, 3, 8, 5, 7, 6, 8, 2, 5, 7, 8]
+        for (i, n) in laps.enumerated() {
             let date = Calendar.current.date(byAdding: .day, value: -(15 - i), to: .now) ?? .now
-            s.logRun(eventName: "Detroit Autocross", driver: "Kevin", setID: set1.id, laps: i % 3 + 1,
-                     kind: i % 2 == 0 ? .race : .practice, date: date)
+            s.logRun(eventName: "Detroit Autocross", driver: "Kevin", setID: set1.id, laps: n, date: date)
         }
         s.seenTips = [TipID.addSet, TipID.inviteTeam, TipID.addEvent, TipID.logRun]
         return s
-    }()
+    }
 
     /// Signed-in store with nothing set up yet, for empty-state previews.
     static let previewEmpty: AppStore = {

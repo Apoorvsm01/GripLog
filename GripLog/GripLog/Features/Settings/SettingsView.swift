@@ -41,7 +41,14 @@ struct SettingsView: View {
                 }
                 .buttonStyle(.plain)
 
+                SectionCaption("Appearance")
+                    .padding(.top, GL.s4)
+                GroupedCard(dividerInset: 52) {
+                    FormRowToggle(icon: "car.side", label: "Show 3D car on Home", isOn: $store.showCarOnHome)
+                }
+
                 SectionCaption("Notifications")
+                    .padding(.top, GL.s4)
                 GroupedCard(dividerInset: 52) {
                     FormRowToggle(icon: "arrow.triangle.2.circlepath", label: "Track rotations",
                                   isOn: Binding(get: { store.tracksRotations ?? false },
@@ -176,6 +183,14 @@ private struct PrivacyView: View {
 #Preview {
     NavigationStack { SettingsView() }
         .environment(AppStore.preview)
+        .environment(Router())
+}
+
+#Preview("Settings, car toggle on") {
+    let store = AppStore.makePreview()
+    store.showCarOnHome = true
+    return NavigationStack { SettingsView() }
+        .environment(store)
         .environment(Router())
 }
 

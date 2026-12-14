@@ -5,18 +5,17 @@ enum AppTab: Hashable, CaseIterable {
     case home, tires, events, team
 }
 
-/// Global sheets presented by `MainTabView`. Set `router.sheet = .logRun` to present one.
+/// Global sheets presented by `MainTabView`. Set `router.sheet = .addTireSet` (for example) to present one.
 /// Each sheet's content is wrapped in its own `NavigationStack` by `MainTabView`, so feature views
 /// must NOT create their own stack (use `NavigationLink`/`navigationDestination` to push).
 enum AppSheet: Identifiable, Hashable {
-    case addTireSet, logRun, notificationPrimer, settings, notifications
+    case addTireSet, notificationPrimer, settings, notifications
     case rotate(UUID)
     case addEvent, inviteDrivers, joinTeam, editProfile
 
     var id: String {
         switch self {
         case .addTireSet: "addTireSet"
-        case .logRun: "logRun"
         case .notificationPrimer: "notificationPrimer"
         case .settings: "settings"
         case .notifications: "notifications"

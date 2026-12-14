@@ -21,9 +21,9 @@
 		5070F2466534FF1892A03051 /* Toast.swift in Sources */ = {isa = PBXBuildFile; fileRef = B89013EC1017B8AD179A8688 /* Toast.swift */; };
 		57083435F04E38621A76F45E /* HeaderWash.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCF5688E090FACB59A001BD6 /* HeaderWash.swift */; };
 		5ACD5A78468CEFB3B0122CC9 /* NotificationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 870E25AF12FC74AE2C379D93 /* NotificationsView.swift */; };
-		635F80E483A1CB3786F74D93 /* LogRunView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DA8354FB85EC7172A16E3AC /* LogRunView.swift */; };
 		68733BA94804C305DD41F32F /* TiresView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10BA118803FF5BB1D0E914D /* TiresView.swift */; };
 		6B370B4A460774191FDE3FBC /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 035B3E0CA79549576E2115B8 /* AppStore.swift */; };
+		6C2B6AB68D9A605B0A0D1AC7 /* SetHeroCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1782E0B050A02B918A23F42 /* SetHeroCard.swift */; };
 		71A755B5D2936FD4F7EE52C2 /* AddTireSetFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF0EB1DA1EC42B7B05E1C89C /* AddTireSetFlow.swift */; };
 		739239772CE477EE89723BE7 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 021CB752C4AAC06C89776EC7 /* README.md */; };
 		7DE9FA9C7C7027A485F2448E /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F157C7C7AE4AAC7C285466E2 /* MainTabView.swift */; };
@@ -40,6 +40,7 @@
 		C9A36F5C2C3010D405CAA073 /* EventsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D50F7DDB15FB5B9F996F4E3 /* EventsView.swift */; };
 		D5B8C2933A3046376EC1B8DF /* TeamView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C37662C6A98E98B211AAE6F9 /* TeamView.swift */; };
 		DFFB72C46B6790ED7ED30588 /* CarSceneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1902BC415FE007F77E08AA28 /* CarSceneView.swift */; };
+		E54AB49467D0C85D6453883C /* LapDock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BE9449CD63EAD8599D6A378 /* LapDock.swift */; };
 		EBD3E4A35284A0AA82B5998D /* TireSetDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11514739405B037090AB3373 /* TireSetDetailView.swift */; };
 		ECE3203B5F2161952F2D32BB /* Motion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DBA1698B85CE1E7D56C3186 /* Motion.swift */; };
 		EDAB7C5ADFB6196A9E7E3D9A /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8725D169EC17C32891F7B9BE /* Theme.swift */; };
@@ -49,10 +50,10 @@
 		021CB752C4AAC06C89776EC7 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		035B3E0CA79549576E2115B8 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
 		0AD0CB46A8862EA97BCE9ABB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		0DA8354FB85EC7172A16E3AC /* LogRunView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogRunView.swift; sourceTree = "<group>"; };
 		0DBA1698B85CE1E7D56C3186 /* Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motion.swift; sourceTree = "<group>"; };
 		11514739405B037090AB3373 /* TireSetDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TireSetDetailView.swift; sourceTree = "<group>"; };
 		1902BC415FE007F77E08AA28 /* CarSceneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarSceneView.swift; sourceTree = "<group>"; };
+		3BE9449CD63EAD8599D6A378 /* LapDock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LapDock.swift; sourceTree = "<group>"; };
 		52670AA83D20EFDA2DAF8845 /* InviteDriversView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InviteDriversView.swift; sourceTree = "<group>"; };
 		561FBB676918270293603B91 /* NotificationPrimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationPrimerView.swift; sourceTree = "<group>"; };
 		6DB4CB653FB4E7E7351C8859 /* CarProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarProfileView.swift; sourceTree = "<group>"; };
@@ -67,6 +68,7 @@
 		921E2F23A04C9905C235D1D5 /* GripLogApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GripLogApp.swift; sourceTree = "<group>"; };
 		9A897AC390C74231307107DE /* Router.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Router.swift; sourceTree = "<group>"; };
 		A10BA118803FF5BB1D0E914D /* TiresView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TiresView.swift; sourceTree = "<group>"; };
+		A1782E0B050A02B918A23F42 /* SetHeroCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetHeroCard.swift; sourceTree = "<group>"; };
 		A56A0E0C812F4F2B9BCB2918 /* RotateTiresView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RotateTiresView.swift; sourceTree = "<group>"; };
 		AA89606DBE7BFD2FA4E78140 /* CoachTooltip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachTooltip.swift; sourceTree = "<group>"; };
 		AEDE476766F235F9809EBD92 /* JoinTeamView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoinTeamView.swift; sourceTree = "<group>"; };
@@ -198,7 +200,6 @@
 		B72BC27F6F4C971748DBD5A4 /* LogRun */ = {
 			isa = PBXGroup;
 			children = (
-				0DA8354FB85EC7172A16E3AC /* LogRunView.swift */,
 				561FBB676918270293603B91 /* NotificationPrimerView.swift */,
 			);
 			path = LogRun;
@@ -208,6 +209,8 @@
 			isa = PBXGroup;
 			children = (
 				889449D57410F74D1FAC336D /* HomeView.swift */,
+				3BE9449CD63EAD8599D6A378 /* LapDock.swift */,
+				A1782E0B050A02B918A23F42 /* SetHeroCard.swift */,
 			);
 			path = Home;
 			sourceTree = "<group>";
@@ -345,7 +348,7 @@
 				2E7A79C00CE9B2912A71FDF1 /* HomeView.swift in Sources */,
 				35147E2E688B0F8871A51128 /* InviteDriversView.swift in Sources */,
 				217A62DECD754FF3E62CF079 /* JoinTeamView.swift in Sources */,
-				635F80E483A1CB3786F74D93 /* LogRunView.swift in Sources */,
+				E54AB49467D0C85D6453883C /* LapDock.swift in Sources */,
 				7DE9FA9C7C7027A485F2448E /* MainTabView.swift in Sources */,
 				85CCEA59EA723EAF82E03F30 /* Models.swift in Sources */,
 				ECE3203B5F2161952F2D32BB /* Motion.swift in Sources */,
@@ -356,6 +359,7 @@
 				82AF5B912711CFFF075F96D5 /* RootView.swift in Sources */,
 				C34041C8CE60D65BC4642660 /* RotateTiresView.swift in Sources */,
 				C63AD98E016206B6616421CB /* Router.swift in Sources */,
+				6C2B6AB68D9A605B0A0D1AC7 /* SetHeroCard.swift in Sources */,
 				3C32D7893B0B365DD807EF91 /* SettingsView.swift in Sources */,
 				9BC09C1FFA1092A4B4038D98 /* SignInView.swift in Sources */,
 				D5B8C2933A3046376EC1B8DF /* TeamView.swift in Sources */,

@@ -106,10 +106,6 @@ struct MainTabView: View {
     @ViewBuilder private func sheetContent(_ sheet: AppSheet) -> some View {
         switch sheet {
         case .addTireSet: NavigationStack { AddTireSetFlow() }
-        case .logRun:
-            NavigationStack { LogRunView() }
-                .presentationDetents([.medium, .large])
-                .presentationDragIndicator(.visible)
         case .notificationPrimer:
             NavigationStack { NotificationPrimerView() }
                 .presentationDetents([.large])
