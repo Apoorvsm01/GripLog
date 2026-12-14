@@ -5,7 +5,7 @@ import SwiftUI
 /// - `highlighted`: tires drawn in the accent colour (e.g. rotation due / selected).
 /// - `pattern`: when set, each tire label also shows where that tire moves ("→ RL").
 /// - `onStatusTap`: makes the pill a button (e.g. open Rotate tires).
-/// The 3D SceneKit car will later replace `Car2DView` here without changing this API.
+/// The car itself is the SceneKit `CarSceneView`; the FL/FR/RL/RR labels are SwiftUI overlays.
 struct CarDiagramCard: View {
     var status: String?
     var highlighted: Set<TirePosition> = []
@@ -22,9 +22,15 @@ struct CarDiagramCard: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Car2DView(highlighted: highlighted, pattern: pattern)
-                .frame(maxWidth: .infinity)
-                .frame(height: 250)
+            ZStack {
+                CarSceneView(highlighted: highlighted, pattern: pattern)
+                CarLabels(pattern: pattern)
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: 250)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Car diagram")
+            .accessibilityValue(highlighted.isEmpty ? "" : "Highlighted: " + highlighted.map(\.name).sorted().joined(separator: ", "))
             if let status {
                 statusPill(status)
                     .padding(.horizontal, GL.s12)
@@ -64,7 +70,31 @@ struct CarDiagramCard: View {
     }
 }
 
-/// 2D top-down car: translucent body, two window pills, four tire capsules and corner labels.
+/// FL/FR/RL/RR corner labels (with "→ RL" when a pattern is set), positioned beside the 3D tires.
+private struct CarLabels: View {
+    var pattern: RotationPattern?
+    var body: some View {
+        ZStack {
+            ForEach(TirePosition.allCases) { p in
+                let isFront = p == .fl || p == .fr
+                let isLeft = p == .fl || p == .rl
+                VStack(spacing: 1) {
+                    Text(p.short)
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(.white.opacity(0.92))
+                    if let dest = pattern?.mapping[p] {
+                        Text("→ \(dest.short)")
+                            .font(.system(size: 11, weight: .semibold))
+                            .foregroundStyle(Color.glAccent)
+                    }
+                }
+                .offset(x: (isLeft ? -1 : 1) * 118, y: isFront ? -52 : 52)
+            }
+        }
+    }
+}
+
+/// 2D fallback car (kept for previews): translucent body, two window pills, four tire capsules and corner labels.
 private struct Car2DView: View {
     var highlighted: Set<TirePosition>
     var pattern: RotationPattern?
@@ -123,6 +153,12 @@ private struct Car2DView: View {
         }
         .offset(x: (isLeft(p) ? -1 : 1) * 118, y: isFront(p) ? -52 : 52)
     }
+}
+
+#Preview("2D fallback") {
+    ZStack { Car2DView(highlighted: [.fl], pattern: .cross) }
+        .frame(height: 250)
+        .background(GL.inkGradient)
 }
 
 #Preview("CarDiagramCard") {
