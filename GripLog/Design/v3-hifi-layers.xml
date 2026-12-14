@@ -1,0 +1,1459 @@
+<canvas id="168:5254" name="V3 HiFi" x="0" y="0" width="0" height="0">
+  <section id="168:5255" name="v3" x="-1426" y="-4059" width="2852" height="8118">
+    <section id="168:5256" name="v3 · 1 · Splash" x="60" y="120" width="1406" height="1074">
+      <frame id="168:5257" name="v3 Splash 1 – Log runs" x="60" y="100" width="402" height="874">
+        <instance id="168:5258" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:5259" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <frame id="168:5260" name="Content" x="0" y="62" width="402" height="800">
+          <frame id="168:5261" name="Illustration" x="36" y="64" width="330" height="264">
+            <frame id="168:5262" name="car-body" x="139.14999389648438" y="70.67500305175781" width="51.70000076293945" height="122.92500305175781" />
+            <frame id="168:5273" name="mirrors" x="132.99000549316406" y="120.44999694824219" width="64.02000427246094" height="4.840000152587891" />
+            <frame id="168:5276" name="front-left-tire" x="130.89999389648438" y="90.19999694824219" width="8.25" height="20.899999618530273" />
+            <frame id="168:5278" name="front-right-tire" x="190.85000610351562" y="90.19999694824219" width="8.25" height="20.899999618530273" />
+            <frame id="168:5280" name="rear-left-tire" x="130.35000610351562" y="159.5" width="8.25" height="20.899999618530273" />
+            <frame id="168:5282" name="rear-right-tire" x="191.39999389648438" y="159.5" width="8.25" height="20.899999618530273" />
+            <frame id="168:5284" name="cone-upper-left" x="94.05000305175781" y="58.849998474121094" width="18.700000762939453" height="23.100000381469727" />
+            <frame id="168:5288" name="cone-upper-right" x="220.5500030517578" y="97.9000015258789" width="18.700000762939453" height="23.100000381469727" />
+            <frame id="168:5292" name="cone-lower-left" x="88" y="161.6999969482422" width="18.700000762939453" height="23.100000381469727" />
+            <frame id="168:5296" name="cone-lower-right" x="209.5500030517578" y="189.75" width="18.700000762939453" height="23.100000381469727" />
+          </frame>
+          <text id="168:5300" name="Log runs in seconds." x="43.5" y="344" width="315" height="41" />
+          <text id="168:5301" name="Pick your tire set once, then log laps between heats with a couple of taps." x="16" y="401" width="370" height="48" />
+          <frame id="168:5302" name="Frame" x="200.5" y="465" width="1" height="175" />
+          <frame id="168:5303" name="Page dots" x="181" y="656" width="40" height="8">
+            <ellipse id="168:5304" name="Ellipse" x="0" y="0" width="8" height="8" />
+            <ellipse id="168:5305" name="Ellipse" x="16" y="0" width="8" height="8" />
+            <ellipse id="168:5306" name="Ellipse" x="32" y="0" width="8" height="8" />
+          </frame>
+          <frame id="168:5307" name="Actions" x="16" y="680" width="370" height="108">
+            <instance id="168:5308" name="Button - Content Area" x="0" y="0" width="370" height="50" />
+            <instance id="168:5309" name="Button - Content Area" x="0" y="58" width="370" height="50" />
+          </frame>
+        </frame>
+        <frame id="168:5310" name="Home indicator spacer" x="0" y="862" width="402" height="12" />
+      </frame>
+      <frame id="168:5311" name="v3 Splash 2 – Tire health" x="502" y="100" width="402" height="874">
+        <instance id="168:5312" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:5313" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <frame id="168:5314" name="Content" x="0" y="62" width="402" height="800">
+          <frame id="168:5315" name="Illustration" x="36" y="64" width="330" height="264">
+            <frame id="168:5316" name="rotation-arrow" x="71.36083984375" y="45.97027587890625" width="166.2391815185547" height="165" />
+            <frame id="168:5319" name="tire" x="101.19999694824219" y="75.9000015258789" width="105.5999984741211" height="105.5999984741211" />
+          </frame>
+          <text id="168:5332" name="Know when to rotate." x="38" y="344" width="326" height="41" />
+          <text id="168:5333" name="See how many runs each set has done and get a nudge when a rotation is due." x="16" y="401" width="370" height="48" />
+          <frame id="168:5334" name="Frame" x="200.5" y="465" width="1" height="175" />
+          <frame id="168:5335" name="Page dots" x="181" y="656" width="40" height="8">
+            <ellipse id="168:5336" name="Ellipse" x="0" y="0" width="8" height="8" />
+            <ellipse id="168:5337" name="Ellipse" x="16" y="0" width="8" height="8" />
+            <ellipse id="168:5338" name="Ellipse" x="32" y="0" width="8" height="8" />
+          </frame>
+          <frame id="168:5339" name="Actions" x="16" y="680" width="370" height="108">
+            <instance id="168:5340" name="Button - Content Area" x="0" y="0" width="370" height="50" />
+            <instance id="168:5341" name="Button - Content Area" x="0" y="58" width="370" height="50" />
+          </frame>
+        </frame>
+        <frame id="168:5342" name="Home indicator spacer" x="0" y="862" width="402" height="12" />
+      </frame>
+      <frame id="168:5343" name="v3 Splash 3 – Team" x="944" y="100" width="402" height="874">
+        <instance id="168:5344" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:5345" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <frame id="168:5346" name="Content" x="0" y="62" width="402" height="800">
+          <frame id="168:5347" name="Illustration" x="36" y="64" width="330" height="264">
+            <frame id="168:5348" name="teammate-left" x="71.96577453613281" y="70.94999694824219" width="69.80570983886719" height="127.05000305175781" />
+            <frame id="168:5353" name="teammate-center" x="125.4000015258789" y="62.70000076293945" width="52.25" height="135.3000030517578" />
+            <frame id="168:5357" name="shared-tire-log" x="140.8000030517578" y="116.05000305175781" width="22.549999237060547" height="27.5" />
+            <frame id="168:5361" name="teammate-right" x="162.10693359375" y="72.05000305175781" width="63.47730255126953" height="125.94999694824219" />
+            <frame id="168:5365" name="pit-lane-tire-stack" x="230.25833129882812" y="148.5" width="44.93337631225586" height="50.04999923706055" />
+          </frame>
+          <text id="168:5372" name="Race as a team." x="81" y="344" width="240" height="41" />
+          <text id="168:5373" name="Share one set of tires with your drivers using a team code. Everyone sees the same log." x="16" y="401" width="370" height="48" />
+          <frame id="168:5374" name="Frame" x="200.5" y="465" width="1" height="233" />
+          <frame id="168:5375" name="Page dots" x="181" y="714" width="40" height="8">
+            <ellipse id="168:5376" name="Ellipse" x="0" y="0" width="8" height="8" />
+            <ellipse id="168:5377" name="Ellipse" x="16" y="0" width="8" height="8" />
+            <ellipse id="168:5378" name="Ellipse" x="32" y="0" width="8" height="8" />
+          </frame>
+          <frame id="168:5379" name="Actions" x="16" y="738" width="370" height="50">
+            <instance id="168:5380" name="Button - Content Area" x="0" y="0" width="370" height="50" />
+            <instance id="168:5381" name="Button - Content Area" x="0" y="58" width="370" height="50" hidden="true" />
+          </frame>
+        </frame>
+        <frame id="168:5382" name="Home indicator spacer" x="0" y="862" width="402" height="12" />
+      </frame>
+    </section>
+    <section id="168:5383" name="v3 · 2 · Home setup and tooltips" x="60" y="1254" width="1848" height="1074">
+      <frame id="168:5384" name="v3 Home – Empty · Tip 1 Tire set" x="60" y="100" width="402" height="874">
+        <instance id="168:5385" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:5386" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:5387" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:5388" name="Content" x="0" y="197" width="402" height="677">
+          <frame id="168:5389" name="Hero card" x="16" y="4" width="370" height="320">
+            <frame id="168:5390" name="Car diagram" x="12" y="14" width="346" height="250">
+              <rounded-rectangle id="168:5391" name="Car body" x="127" y="27" width="92" height="196" />
+              <rounded-rectangle id="168:5392" name="Windshield" x="143" y="74" width="60" height="30" />
+              <rounded-rectangle id="168:5393" name="Rear window" x="143" y="164" width="60" height="22" />
+              <rounded-rectangle id="168:5394" name="Tire T1" x="104" y="46" width="22" height="52" />
+              <frame id="168:5395" name="Label T1" x="45" y="55" width="18" height="18">
+                <text id="168:5396" name="FL" x="0" y="0" width="18" height="18" />
+              </frame>
+              <rounded-rectangle id="168:5397" name="Tire T2" x="220" y="46" width="22" height="52" />
+              <frame id="168:5398" name="Label T2" x="254" y="55" width="20" height="18">
+                <text id="168:5399" name="FR" x="0" y="0" width="20" height="18" />
+              </frame>
+              <rounded-rectangle id="168:5400" name="Tire T3" x="104" y="152" width="22" height="52" />
+              <rounded-rectangle id="168:5401" name="Due ring" x="98" y="146" width="34" height="64" />
+              <frame id="168:5402" name="Label T3" x="45" y="161" width="20" height="18">
+                <text id="168:5403" name="RL" x="0" y="0" width="20" height="18" />
+              </frame>
+              <rounded-rectangle id="168:5404" name="Tire T4" x="220" y="152" width="22" height="52" />
+              <frame id="168:5405" name="Label T4" x="254" y="161" width="21" height="18">
+                <text id="168:5406" name="RR" x="0" y="0" width="21" height="18" />
+              </frame>
+            </frame>
+            <frame id="168:5407" name="Rotation banner" x="12" y="274" width="346" height="34">
+              <ellipse id="168:5408" name="Ellipse" x="12" y="13" width="8" height="8" />
+              <text id="168:5409" name="No tire set yet · add one to start" x="28" y="9" width="198" height="16" />
+            </frame>
+          </frame>
+          <instance id="168:5410" name="Button - Content Area" x="16" y="340" width="370" height="50" />
+          <frame id="168:5411" name="Stats" x="16" y="406" width="370" height="102">
+            <frame id="168:5412" name="Stat Race Laps" x="0" y="0" width="118" height="102">
+              <frame id="168:5413" name="Icon tile" x="12" y="12" width="28" height="28">
+                <frame id="168:5414" name="Frame" x="6" y="6" width="16" height="16" />
+              </frame>
+              <text id="168:5416" name="Race Laps" x="12" y="44" width="60" height="15" />
+              <text id="168:5417" name="0" x="12" y="63" width="16" height="27" />
+            </frame>
+            <frame id="168:5418" name="Stat Laps" x="126" y="0" width="118" height="102">
+              <frame id="168:5419" name="Icon tile" x="12" y="12" width="28" height="28">
+                <frame id="168:5420" name="Frame" x="6" y="6" width="16" height="16" />
+              </frame>
+              <text id="168:5422" name="Laps" x="12" y="44" width="28" height="15" />
+              <text id="168:5423" name="0" x="12" y="63" width="16" height="27" />
+            </frame>
+            <frame id="168:5424" name="Stat Tire sets" x="252" y="0" width="118" height="102">
+              <frame id="168:5425" name="Icon tile" x="12" y="12" width="28" height="28">
+                <frame id="168:5426" name="Frame" x="6" y="6" width="16" height="16" />
+              </frame>
+              <text id="168:5428" name="Tire sets" x="12" y="44" width="50" height="15" />
+              <text id="168:5429" name="0" x="12" y="63" width="16" height="27" />
+            </frame>
+          </frame>
+          <instance id="168:5430" name="Setup progress card" x="16" y="524" width="370" height="223" />
+        </frame>
+        <instance id="168:5431" name="Tab Bar" x="0" y="775" width="402" height="95" />
+        <instance id="168:5432" name="Tab dot" x="168.5" y="799" width="10" height="10" />
+        <instance id="168:5433" name="Tab dot" x="253.5" y="799" width="10" height="10" />
+        <instance id="168:5434" name="Tab dot" x="338.5" y="799" width="10" height="10" />
+        <instance id="168:5435" name="Tooltip" x="51" y="601" width="300" height="122" />
+      </frame>
+      <frame id="168:5436" name="v3 Home – Empty · Tip 2 Team" x="502" y="100" width="402" height="874">
+        <instance id="168:5437" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:5438" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:5439" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:5440" name="Content" x="0" y="197" width="402" height="677">
+          <frame id="168:5441" name="Hero card" x="16" y="4" width="370" height="320">
+            <frame id="168:5442" name="Car diagram" x="12" y="14" width="346" height="250">
+              <rounded-rectangle id="168:5443" name="Car body" x="127" y="27" width="92" height="196" />
+              <rounded-rectangle id="168:5444" name="Windshield" x="143" y="74" width="60" height="30" />
+              <rounded-rectangle id="168:5445" name="Rear window" x="143" y="164" width="60" height="22" />
+              <rounded-rectangle id="168:5446" name="Tire T1" x="104" y="46" width="22" height="52" />
+              <frame id="168:5447" name="Label T1" x="45" y="55" width="18" height="18">
+                <text id="168:5448" name="FL" x="0" y="0" width="18" height="18" />
+              </frame>
+              <rounded-rectangle id="168:5449" name="Tire T2" x="220" y="46" width="22" height="52" />
+              <frame id="168:5450" name="Label T2" x="254" y="55" width="20" height="18">
+                <text id="168:5451" name="FR" x="0" y="0" width="20" height="18" />
+              </frame>
+              <rounded-rectangle id="168:5452" name="Tire T3" x="104" y="152" width="22" height="52" />
+              <rounded-rectangle id="168:5453" name="Due ring" x="98" y="146" width="34" height="64" />
+              <frame id="168:5454" name="Label T3" x="45" y="161" width="20" height="18">
+                <text id="168:5455" name="RL" x="0" y="0" width="20" height="18" />
+              </frame>
+              <rounded-rectangle id="168:5456" name="Tire T4" x="220" y="152" width="22" height="52" />
+              <frame id="168:5457" name="Label T4" x="254" y="161" width="21" height="18">
+                <text id="168:5458" name="RR" x="0" y="0" width="21" height="18" />
+              </frame>
+            </frame>
+            <frame id="168:5459" name="Rotation banner" x="12" y="274" width="346" height="34">
+              <ellipse id="168:5460" name="Ellipse" x="12" y="13" width="8" height="8" />
+              <text id="168:5461" name="No tire set yet · add one to start" x="28" y="9" width="198" height="16" />
+            </frame>
+          </frame>
+          <instance id="168:5462" name="Button - Content Area" x="16" y="340" width="370" height="50" />
+          <frame id="168:5463" name="Stats" x="16" y="406" width="370" height="102">
+            <frame id="168:5464" name="Stat Race Laps" x="0" y="0" width="118" height="102">
+              <frame id="168:5465" name="Icon tile" x="12" y="12" width="28" height="28">
+                <frame id="168:5466" name="Frame" x="6" y="6" width="16" height="16" />
+              </frame>
+              <text id="168:5468" name="Race Laps" x="12" y="44" width="60" height="15" />
+              <text id="168:5469" name="0" x="12" y="63" width="16" height="27" />
+            </frame>
+            <frame id="168:5470" name="Stat Laps" x="126" y="0" width="118" height="102">
+              <frame id="168:5471" name="Icon tile" x="12" y="12" width="28" height="28">
+                <frame id="168:5472" name="Frame" x="6" y="6" width="16" height="16" />
+              </frame>
+              <text id="168:5474" name="Laps" x="12" y="44" width="28" height="15" />
+              <text id="168:5475" name="0" x="12" y="63" width="16" height="27" />
+            </frame>
+            <frame id="168:5476" name="Stat Tire sets" x="252" y="0" width="118" height="102">
+              <frame id="168:5477" name="Icon tile" x="12" y="12" width="28" height="28">
+                <frame id="168:5478" name="Frame" x="6" y="6" width="16" height="16" />
+              </frame>
+              <text id="168:5480" name="Tire sets" x="12" y="44" width="50" height="15" />
+              <text id="168:5481" name="0" x="12" y="63" width="16" height="27" />
+            </frame>
+          </frame>
+          <instance id="168:5482" name="Setup progress card" x="16" y="524" width="370" height="223" />
+        </frame>
+        <instance id="168:5483" name="Tab Bar" x="0" y="775" width="402" height="95" />
+        <instance id="168:5484" name="Tab dot" x="168.5" y="799" width="10" height="10" />
+        <instance id="168:5485" name="Tab dot" x="253.5" y="799" width="10" height="10" />
+        <instance id="168:5486" name="Tab dot" x="338.5" y="799" width="10" height="10" />
+        <instance id="168:5487" name="Tooltip" x="77.5" y="657" width="300" height="122" />
+      </frame>
+      <frame id="168:5488" name="v3 Home – Empty · Tip 3 Events" x="944" y="100" width="402" height="874">
+        <instance id="168:5489" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:5490" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:5491" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:5492" name="Content" x="0" y="197" width="402" height="677">
+          <frame id="168:5493" name="Hero card" x="16" y="4" width="370" height="320">
+            <frame id="168:5494" name="Car diagram" x="12" y="14" width="346" height="250">
+              <rounded-rectangle id="168:5495" name="Car body" x="127" y="27" width="92" height="196" />
+              <rounded-rectangle id="168:5496" name="Windshield" x="143" y="74" width="60" height="30" />
+              <rounded-rectangle id="168:5497" name="Rear window" x="143" y="164" width="60" height="22" />
+              <rounded-rectangle id="168:5498" name="Tire T1" x="104" y="46" width="22" height="52" />
+              <frame id="168:5499" name="Label T1" x="45" y="55" width="18" height="18">
+                <text id="168:5500" name="FL" x="0" y="0" width="18" height="18" />
+              </frame>
+              <rounded-rectangle id="168:5501" name="Tire T2" x="220" y="46" width="22" height="52" />
+              <frame id="168:5502" name="Label T2" x="254" y="55" width="20" height="18">
+                <text id="168:5503" name="FR" x="0" y="0" width="20" height="18" />
+              </frame>
+              <rounded-rectangle id="168:5504" name="Tire T3" x="104" y="152" width="22" height="52" />
+              <rounded-rectangle id="168:5505" name="Due ring" x="98" y="146" width="34" height="64" />
+              <frame id="168:5506" name="Label T3" x="45" y="161" width="20" height="18">
+                <text id="168:5507" name="RL" x="0" y="0" width="20" height="18" />
+              </frame>
+              <rounded-rectangle id="168:5508" name="Tire T4" x="220" y="152" width="22" height="52" />
+              <frame id="168:5509" name="Label T4" x="254" y="161" width="21" height="18">
+                <text id="168:5510" name="RR" x="0" y="0" width="21" height="18" />
+              </frame>
+            </frame>
+            <frame id="168:5511" name="Rotation banner" x="12" y="274" width="346" height="34">
+              <ellipse id="168:5512" name="Ellipse" x="12" y="13" width="8" height="8" />
+              <text id="168:5513" name="No tire set yet · add one to start" x="28" y="9" width="198" height="16" />
+            </frame>
+          </frame>
+          <instance id="168:5514" name="Button - Content Area" x="16" y="340" width="370" height="50" />
+          <frame id="168:5515" name="Stats" x="16" y="406" width="370" height="102">
+            <frame id="168:5516" name="Stat Race Laps" x="0" y="0" width="118" height="102">
+              <frame id="168:5517" name="Icon tile" x="12" y="12" width="28" height="28">
+                <frame id="168:5518" name="Frame" x="6" y="6" width="16" height="16" />
+              </frame>
+              <text id="168:5520" name="Race Laps" x="12" y="44" width="60" height="15" />
+              <text id="168:5521" name="0" x="12" y="63" width="16" height="27" />
+            </frame>
+            <frame id="168:5522" name="Stat Laps" x="126" y="0" width="118" height="102">
+              <frame id="168:5523" name="Icon tile" x="12" y="12" width="28" height="28">
+                <frame id="168:5524" name="Frame" x="6" y="6" width="16" height="16" />
+              </frame>
+              <text id="168:5526" name="Laps" x="12" y="44" width="28" height="15" />
+              <text id="168:5527" name="0" x="12" y="63" width="16" height="27" />
+            </frame>
+            <frame id="168:5528" name="Stat Tire sets" x="252" y="0" width="118" height="102">
+              <frame id="168:5529" name="Icon tile" x="12" y="12" width="28" height="28">
+                <frame id="168:5530" name="Frame" x="6" y="6" width="16" height="16" />
+              </frame>
+              <text id="168:5532" name="Tire sets" x="12" y="44" width="50" height="15" />
+              <text id="168:5533" name="0" x="12" y="63" width="16" height="27" />
+            </frame>
+          </frame>
+          <instance id="168:5534" name="Setup progress card" x="16" y="524" width="370" height="223" />
+        </frame>
+        <instance id="168:5535" name="Tab Bar" x="0" y="775" width="402" height="95" />
+        <instance id="168:5536" name="Tab dot" x="168.5" y="799" width="10" height="10" />
+        <instance id="168:5537" name="Tab dot" x="253.5" y="799" width="10" height="10" />
+        <instance id="168:5538" name="Tab dot" x="338.5" y="799" width="10" height="10" />
+        <instance id="168:5539" name="Tooltip" x="93.5" y="657" width="300" height="122" />
+      </frame>
+      <frame id="168:5540" name="v3 Home – Empty" x="1386" y="100" width="402" height="874">
+        <instance id="168:5541" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:5542" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:5543" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:5544" name="Content" x="0" y="197" width="402" height="677">
+          <frame id="168:5545" name="Hero card" x="16" y="4" width="370" height="320">
+            <frame id="168:5546" name="Car diagram" x="12" y="14" width="346" height="250">
+              <rounded-rectangle id="168:5547" name="Car body" x="127" y="27" width="92" height="196" />
+              <rounded-rectangle id="168:5548" name="Windshield" x="143" y="74" width="60" height="30" />
+              <rounded-rectangle id="168:5549" name="Rear window" x="143" y="164" width="60" height="22" />
+              <rounded-rectangle id="168:5550" name="Tire T1" x="104" y="46" width="22" height="52" />
+              <frame id="168:5551" name="Label T1" x="45" y="55" width="18" height="18">
+                <text id="168:5552" name="FL" x="0" y="0" width="18" height="18" />
+              </frame>
+              <rounded-rectangle id="168:5553" name="Tire T2" x="220" y="46" width="22" height="52" />
+              <frame id="168:5554" name="Label T2" x="254" y="55" width="20" height="18">
+                <text id="168:5555" name="FR" x="0" y="0" width="20" height="18" />
+              </frame>
+              <rounded-rectangle id="168:5556" name="Tire T3" x="104" y="152" width="22" height="52" />
+              <rounded-rectangle id="168:5557" name="Due ring" x="98" y="146" width="34" height="64" />
+              <frame id="168:5558" name="Label T3" x="45" y="161" width="20" height="18">
+                <text id="168:5559" name="RL" x="0" y="0" width="20" height="18" />
+              </frame>
+              <rounded-rectangle id="168:5560" name="Tire T4" x="220" y="152" width="22" height="52" />
+              <frame id="168:5561" name="Label T4" x="254" y="161" width="21" height="18">
+                <text id="168:5562" name="RR" x="0" y="0" width="21" height="18" />
+              </frame>
+            </frame>
+            <frame id="168:5563" name="Rotation banner" x="12" y="274" width="346" height="34">
+              <ellipse id="168:5564" name="Ellipse" x="12" y="13" width="8" height="8" />
+              <text id="168:5565" name="No tire set yet · add one to start" x="28" y="9" width="198" height="16" />
+            </frame>
+          </frame>
+          <instance id="168:5566" name="Button - Content Area" x="16" y="340" width="370" height="50" />
+          <frame id="168:5567" name="Stats" x="16" y="406" width="370" height="102">
+            <frame id="168:5568" name="Stat Race Laps" x="0" y="0" width="118" height="102">
+              <frame id="168:5569" name="Icon tile" x="12" y="12" width="28" height="28">
+                <frame id="168:5570" name="Frame" x="6" y="6" width="16" height="16" />
+              </frame>
+              <text id="168:5572" name="Race Laps" x="12" y="44" width="60" height="15" />
+              <text id="168:5573" name="0" x="12" y="63" width="16" height="27" />
+            </frame>
+            <frame id="168:5574" name="Stat Laps" x="126" y="0" width="118" height="102">
+              <frame id="168:5575" name="Icon tile" x="12" y="12" width="28" height="28">
+                <frame id="168:5576" name="Frame" x="6" y="6" width="16" height="16" />
+              </frame>
+              <text id="168:5578" name="Laps" x="12" y="44" width="28" height="15" />
+              <text id="168:5579" name="0" x="12" y="63" width="16" height="27" />
+            </frame>
+            <frame id="168:5580" name="Stat Tire sets" x="252" y="0" width="118" height="102">
+              <frame id="168:5581" name="Icon tile" x="12" y="12" width="28" height="28">
+                <frame id="168:5582" name="Frame" x="6" y="6" width="16" height="16" />
+              </frame>
+              <text id="168:5584" name="Tire sets" x="12" y="44" width="50" height="15" />
+              <text id="168:5585" name="0" x="12" y="63" width="16" height="27" />
+            </frame>
+          </frame>
+          <instance id="168:5586" name="Setup progress card" x="16" y="524" width="370" height="223" />
+        </frame>
+        <instance id="168:5587" name="Tab Bar" x="0" y="775" width="402" height="95" />
+        <instance id="168:5588" name="Tab dot" x="168.5" y="799" width="10" height="10" />
+        <instance id="168:5589" name="Tab dot" x="253.5" y="799" width="10" height="10" />
+        <instance id="168:5590" name="Tab dot" x="338.5" y="799" width="10" height="10" />
+      </frame>
+    </section>
+    <section id="168:5591" name="v3 · 3 · Add a tire set" x="60" y="2388" width="1406" height="1074">
+      <frame id="168:5592" name="v3 13 Create Tire Set" x="60" y="100" width="402" height="874">
+        <instance id="168:5593" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:5594" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:5595" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:5596" name="Content" x="0" y="197" width="402" height="573">
+          <frame id="168:5597" name="Set name" x="16" y="12" width="370" height="60">
+            <frame id="168:5598" name="Frame" x="0" y="0" width="370" height="60">
+              <frame id="168:5599" name="Label group" x="16" y="14" width="120" height="32">
+                <frame id="168:5600" name="Icon tile" x="0" y="0" width="32" height="32">
+                  <frame id="168:5601" name="icon/tire" x="7" y="7" width="18" height="18" />
+                </frame>
+                <text id="168:5604" name="Set name" x="44" y="6" width="76" height="20" />
+              </frame>
+              <frame id="168:5605" name="Frame" x="144" y="29.5" width="161" height="1" />
+              <text id="168:5606" name="Set 1" x="313" y="20" width="41" height="20" />
+            </frame>
+          </frame>
+          <text id="168:5607" name="Runs are tracked for the whole set. Add spare sets later in Tires." x="16" y="88" width="393" height="16" />
+        </frame>
+        <frame id="168:5608" name="Frame" x="0" y="770" width="402" height="12" />
+        <frame id="168:5609" name="Footer" x="0" y="782" width="402" height="92">
+          <instance id="168:5610" name="Button - Content Area" x="16" y="8" width="370" height="50" />
+        </frame>
+      </frame>
+      <frame id="168:5611" name="v3 14 Tire Details" x="502" y="100" width="402" height="874">
+        <instance id="168:5612" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:5613" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:5614" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:5615" name="Content" x="0" y="197" width="402" height="585">
+          <frame id="168:5616" name="Group" x="16" y="0" width="370" height="188">
+            <frame id="168:5617" name="Row: Brand" x="0" y="0" width="370" height="63">
+              <frame id="168:5618" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:5619" name="icon/tag" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:5622" name="Frame" x="60" y="21.5" width="45" height="19">
+                <text id="168:5623" name="Brand" x="0" y="0" width="45" height="19" />
+              </frame>
+              <frame id="168:5624" name="Spacer" x="117" y="30.5" width="176" height="1" />
+              <text id="168:5625" name="Falken" x="305" y="21.5" width="49" height="19" />
+            </frame>
+            <frame id="168:5626" name="Row: Model" x="0" y="63" width="370" height="63">
+              <frame id="168:5627" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:5628" name="icon/car" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:5633" name="Frame" x="60" y="21.5" width="47" height="19">
+                <text id="168:5634" name="Model" x="0" y="0" width="47" height="19" />
+              </frame>
+              <frame id="168:5635" name="Spacer" x="119" y="30.5" width="172" height="1" />
+              <text id="168:5636" name="RT660" x="303" y="21.5" width="51" height="19" />
+            </frame>
+            <frame id="168:5637" name="Row: Size" x="0" y="126" width="370" height="62">
+              <frame id="168:5638" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:5639" name="icon/hash" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:5641" name="Frame" x="60" y="21.5" width="32" height="19">
+                <text id="168:5642" name="Size" x="0" y="0" width="32" height="19" />
+              </frame>
+              <frame id="168:5643" name="Spacer" x="104" y="30.5" width="156" height="1" />
+              <text id="168:5644" name="255/40R17" x="272" y="21.5" width="82" height="19" />
+            </frame>
+          </frame>
+          <frame id="168:5645" name="Group" x="16" y="204" width="370" height="60">
+            <frame id="168:5646" name="Row: Scan sidewall code" x="0" y="0" width="370" height="60">
+              <frame id="168:5647" name="Frame" x="16" y="10" width="40" height="40">
+                <frame id="168:5648" name="icon" x="10" y="10" width="20" height="20" />
+              </frame>
+              <frame id="168:5651" name="Frame" x="68" y="12" width="189" height="36">
+                <text id="168:5652" name="Scan sidewall code" x="0" y="0" width="145" height="19" />
+                <text id="168:5653" name="Identify each tire automatically" x="0" y="20" width="189" height="16" />
+              </frame>
+              <frame id="168:5654" name="Spacer" x="269" y="29.5" width="57" height="1" />
+              <frame id="168:5655" name="icon" x="338" y="22" width="16" height="16" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="168:5657" name="Footer" x="0" y="782" width="402" height="92">
+          <instance id="168:5658" name="CTA" x="16" y="8" width="370" height="50" />
+        </frame>
+      </frame>
+      <frame id="168:5659" name="v3 15 Track Rotations" x="944" y="100" width="402" height="874">
+        <instance id="168:5660" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:5661" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:5662" name="Header" x="0" y="62" width="402" height="153" />
+        <frame id="168:5663" name="Content" x="0" y="215" width="402" height="659">
+          <frame id="168:5664" name="Option: Track rotations" x="16" y="0" width="370" height="76">
+            <frame id="168:5665" name="Frame" x="16" y="16" width="44" height="44">
+              <frame id="168:5666" name="icon" x="11" y="11" width="22" height="22" />
+            </frame>
+            <frame id="168:5669" name="Frame" x="74" y="19" width="221" height="38">
+              <text id="168:5670" name="Yes, track rotations" x="0" y="0" width="163" height="20" />
+              <text id="168:5671" name="Get reminders and a rotation history" x="0" y="22" width="221" height="16" />
+            </frame>
+            <frame id="168:5672" name="Spacer" x="309" y="37.5" width="15" height="1" />
+            <frame id="168:5673" name="icon" x="338" y="30" width="16" height="16" />
+          </frame>
+          <frame id="168:5675" name="Option: No rotations" x="16" y="88" width="370" height="76">
+            <frame id="168:5676" name="Frame" x="16" y="16" width="44" height="44">
+              <frame id="168:5677" name="icon" x="11" y="11" width="22" height="22" />
+            </frame>
+            <frame id="168:5680" name="Frame" x="74" y="19" width="230" height="38">
+              <text id="168:5681" name="No, just log runs" x="0" y="0" width="137" height="20" />
+              <text id="168:5682" name="Keep it simple: runs and tire sets only" x="0" y="22" width="230" height="16" />
+            </frame>
+            <frame id="168:5683" name="Spacer" x="318" y="37.5" width="6" height="1" />
+            <frame id="168:5684" name="icon" x="338" y="30" width="16" height="16" />
+          </frame>
+        </frame>
+      </frame>
+    </section>
+    <section id="168:5686" name="v3 · 4 · Tab empty states" x="60" y="3522" width="2732" height="1074">
+      <frame id="168:5687" name="v3 Tires – Empty" x="60" y="100" width="402" height="874">
+        <instance id="168:5688" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:5689" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:5690" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:5691" name="Content" x="0" y="197" width="402" height="519">
+          <frame id="168:5692" name="Empty state" x="16" y="4" width="370" height="365">
+            <frame id="168:5693" name="Icon" x="153" y="111" width="64" height="64" />
+            <frame id="168:5697" name="icon" x="153" y="147" width="64" height="64" hidden="true" />
+            <text id="168:5700" name="No tire sets yet" x="104" y="183" width="162" height="27" />
+            <text id="168:5701" name="Add a set to log runs and see how each tire is wearing." x="55" y="218" width="260" height="36" />
+          </frame>
+          <text id="168:5702" name="Link" x="16" y="350" width="370" height="19" hidden="true" />
+        </frame>
+        <frame id="168:5703" name="Footer" x="0" y="716" width="402" height="158">
+          <instance id="168:5704" name="CTA" x="16" y="8" width="370" height="50" />
+        </frame>
+        <instance id="168:5705" name="Tab Bar" x="0" y="775" width="402" height="95" />
+        <instance id="168:5706" name="Tab dot" x="253.5" y="799" width="10" height="10" />
+        <instance id="168:5707" name="Tab dot" x="338.5" y="799" width="10" height="10" />
+        <instance id="168:5708" name="Tooltip" x="51" y="592" width="300" height="122" />
+      </frame>
+      <frame id="168:5709" name="v3 Events – Empty" x="502" y="100" width="402" height="874">
+        <instance id="168:5710" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:5711" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:5712" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:5713" name="Content" x="0" y="197" width="402" height="519">
+          <frame id="168:5714" name="Empty state" x="16" y="4" width="370" height="334">
+            <frame id="168:5715" name="icon" x="153" y="95.5" width="64" height="64" />
+            <text id="168:5718" name="No events yet" x="111.5" y="167.5" width="147" height="27" />
+            <text id="168:5719" name="Add race days to group your runs and compare conditions." x="55" y="202.5" width="260" height="36" />
+          </frame>
+          <text id="168:5720" name="Link" x="16" y="350" width="370" height="19" />
+        </frame>
+        <frame id="168:5721" name="Footer" x="0" y="716" width="402" height="158">
+          <instance id="168:5722" name="CTA" x="16" y="8" width="370" height="50" />
+        </frame>
+        <instance id="168:5723" name="Tab Bar" x="0" y="775" width="402" height="95" />
+        <instance id="168:5724" name="Tab dot" x="168.5" y="799" width="10" height="10" />
+        <instance id="168:5725" name="Tab dot" x="338.5" y="799" width="10" height="10" />
+        <instance id="168:5726" name="Tooltip" x="47" y="587" width="300" height="122" />
+      </frame>
+      <frame id="168:5727" name="v3 Team – Empty" x="944" y="100" width="402" height="874">
+        <instance id="168:5728" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:5729" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:5730" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:5731" name="Content" x="0" y="197" width="402" height="457">
+          <frame id="168:5732" name="Empty state" x="16" y="4" width="370" height="303">
+            <frame id="168:5733" name="Icon" x="153" y="71" width="64" height="64" />
+            <frame id="168:5738" name="icon" x="153" y="107" width="64" height="64" hidden="true" />
+            <text id="168:5741" name="Just you so far" x="106" y="143" width="158" height="27" />
+            <text id="168:5742" name="Invite drivers with a code so everyone shares the same tires and runs." x="55" y="178" width="260" height="54" />
+          </frame>
+          <text id="168:5743" name="Link" x="16" y="288" width="370" height="19" hidden="true" />
+        </frame>
+        <frame id="168:5744" name="Footer" x="0" y="654" width="402" height="220">
+          <instance id="168:5745" name="CTA" x="16" y="8" width="370" height="50" />
+          <instance id="168:5746" name="Button - Secondary text" x="16" y="70" width="370" height="50" />
+        </frame>
+        <instance id="168:5747" name="Tab Bar" x="0" y="775" width="402" height="95" />
+        <instance id="168:5748" name="Tab dot" x="168.5" y="799" width="10" height="10" />
+        <instance id="168:5749" name="Tab dot" x="253.5" y="799" width="10" height="10" />
+        <instance id="168:5750" name="Tooltip" x="51" y="530" width="300" height="122" />
+      </frame>
+      <frame id="168:5751" name="v3 35 Add Event" x="1386" y="100" width="402" height="874">
+        <instance id="168:5752" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:5753" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:5754" name="Header" x="0" y="62" width="402" height="109" />
+        <frame id="168:5755" name="Content" x="0" y="171" width="402" height="703">
+          <frame id="168:5756" name="Group" x="16" y="0" width="370" height="188">
+            <frame id="168:5757" name="Row: Name" x="0" y="0" width="370" height="63">
+              <frame id="168:5758" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:5759" name="icon/user" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:5762" name="Frame" x="60" y="21.5" width="44" height="19">
+                <text id="168:5763" name="Name" x="0" y="0" width="44" height="19" />
+              </frame>
+              <frame id="168:5764" name="Spacer" x="116" y="30.5" width="140" height="1" />
+              <text id="168:5765" name="Enter name" x="268" y="21.5" width="86" height="19" />
+            </frame>
+            <frame id="168:5766" name="Row: Date" x="0" y="63" width="370" height="63">
+              <frame id="168:5767" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:5768" name="icon/calendar" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:5771" name="Frame" x="60" y="21.5" width="36" height="19">
+                <text id="168:5772" name="Date" x="0" y="0" width="36" height="19" />
+              </frame>
+              <frame id="168:5773" name="Spacer" x="108" y="30.5" width="148" height="1" />
+              <text id="168:5774" name="Select date" x="268" y="21.5" width="86" height="19" />
+            </frame>
+            <frame id="168:5775" name="Row: Location" x="0" y="126" width="370" height="62">
+              <frame id="168:5776" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:5777" name="icon/pin" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:5780" name="Frame" x="60" y="21.5" width="65" height="19">
+                <text id="168:5781" name="Location" x="0" y="0" width="65" height="19" />
+              </frame>
+              <frame id="168:5782" name="Spacer" x="137" y="30.5" width="141" height="1" />
+              <text id="168:5783" name="Optional" x="290" y="21.5" width="64" height="19" />
+            </frame>
+          </frame>
+          <frame id="168:5784" name="Group" x="16" y="204" width="370" height="125">
+            <frame id="168:5785" name="Row: Tire set" x="0" y="0" width="370" height="63">
+              <frame id="168:5786" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:5787" name="icon/tire" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:5790" name="Frame" x="60" y="21.5" width="57" height="19">
+                <text id="168:5791" name="Tire set" x="0" y="0" width="57" height="19" />
+              </frame>
+              <frame id="168:5792" name="Spacer" x="129" y="30.5" width="147" height="1" />
+              <text id="168:5793" name="Set 1" x="288" y="21.5" width="38" height="19" />
+              <frame id="168:5794" name="icon" x="338" y="23" width="16" height="16" />
+            </frame>
+            <frame id="168:5796" name="Row: Remind me to log" x="0" y="63" width="370" height="62">
+              <frame id="168:5797" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:5798" name="icon/bell" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:5800" name="Frame" x="60" y="21.5" width="132" height="19">
+                <text id="168:5801" name="Remind me to log" x="0" y="0" width="132" height="19" />
+              </frame>
+              <frame id="168:5802" name="Spacer" x="204" y="30.5" width="87" height="1" />
+              <frame id="168:5803" name="Toggle" x="303" y="15.5" width="51" height="31" />
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+      <frame id="168:5805" name="v3 11 Invite Drivers" x="1828" y="100" width="402" height="874">
+        <instance id="168:5806" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:5807" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:5808" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:5809" name="Content" x="0" y="197" width="402" height="537">
+          <frame id="168:5810" name="Team code card" x="16" y="0" width="370" height="145">
+            <text id="168:5811" name="TEAM CODE" x="148.5" y="18" width="73" height="14" />
+            <text id="168:5812" name="MST482" x="114" y="38" width="142" height="43" />
+            <frame id="168:5813" name="Share invite link" x="96" y="87" width="178" height="40">
+              <frame id="168:5814" name="icon" x="17" y="11" width="18" height="18" />
+              <text id="168:5816" name="Share invite link" x="43" y="11" width="118" height="18" />
+            </frame>
+          </frame>
+          <text id="168:5817" name="INVITE BY EMAIL" x="16" y="161" width="107" height="16" />
+          <frame id="168:5818" name="Group" x="16" y="193" width="370" height="112">
+            <frame id="168:5819" name="Row: Email" x="0" y="0" width="370" height="63">
+              <frame id="168:5820" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:5821" name="icon/mail" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:5824" name="Frame" x="60" y="21.5" width="41" height="19">
+                <text id="168:5825" name="Email" x="0" y="0" width="41" height="19" />
+              </frame>
+              <frame id="168:5826" name="Spacer" x="113" y="30.5" width="73" height="1" />
+              <text id="168:5827" name="name@example.com" x="198" y="21.5" width="156" height="19" />
+            </frame>
+            <frame id="168:5828" name="Row: Add another" x="0" y="63" width="370" height="49">
+              <frame id="168:5829" name="icon" x="16" y="15.5" width="18" height="18" />
+              <frame id="168:5831" name="Frame" x="46" y="15" width="93" height="19">
+                <text id="168:5832" name="Add another" x="0" y="0" width="93" height="19" />
+              </frame>
+              <frame id="168:5833" name="Spacer" x="151" y="24" width="203" height="1" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="168:5834" name="Footer" x="0" y="734" width="402" height="140">
+          <instance id="168:5835" name="CTA" x="16" y="8" width="370" height="50" />
+          <frame id="168:5836" name="Link" x="16" y="62" width="370" height="44">
+            <text id="168:5837" name="Link" x="152.5" y="12.5" width="65" height="19" />
+          </frame>
+        </frame>
+      </frame>
+      <frame id="168:5838" name="v3 12 Join Team" x="2270" y="100" width="402" height="874">
+        <instance id="168:5839" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:5840" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:5841" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:5842" name="Home indicator spacer" x="0" y="197" width="402" height="12" />
+        <frame id="168:5843" name="Form" x="0" y="209" width="402" height="511">
+          <frame id="168:5844" name="Code boxes" x="16" y="20" width="370" height="62">
+            <frame id="168:5845" name="Frame" x="15" y="0" width="50" height="62">
+              <text id="168:5846" name="M" x="12.5" y="14.5" width="25" height="33" />
+            </frame>
+            <frame id="168:5847" name="Frame" x="73" y="0" width="50" height="62">
+              <text id="168:5848" name="S" x="16" y="14.5" width="18" height="33" />
+            </frame>
+            <frame id="168:5849" name="Frame" x="131" y="0" width="50" height="62">
+              <text id="168:5850" name="T" x="16.5" y="14.5" width="17" height="33" />
+            </frame>
+            <frame id="168:5851" name="Frame" x="189" y="0" width="50" height="62">
+              <text id="168:5852" name="4" x="15.5" y="14.5" width="19" height="33" />
+            </frame>
+            <frame id="168:5853" name="Frame" x="247" y="0" width="50" height="62">
+              <text id="168:5854" name="8" x="15.5" y="14.5" width="19" height="33" />
+            </frame>
+            <frame id="168:5855" name="Frame" x="305" y="0" width="50" height="62">
+              <text id="168:5856" name="2" x="16.5" y="14.5" width="17" height="33" />
+            </frame>
+          </frame>
+          <text id="168:5857" name="Don’t have a code? Ask your team admin, or create a new team." x="16" y="100" width="370" height="32" />
+        </frame>
+        <frame id="168:5858" name="Footer" x="0" y="720" width="402" height="154">
+          <instance id="168:5859" name="Button - Content Area" x="16" y="8" width="370" height="50" />
+          <instance id="168:5860" name="Button - Content Area" x="16" y="70" width="370" height="50" />
+        </frame>
+      </frame>
+    </section>
+    <section id="168:5861" name="v3 · 5 · After setup — with rotations" x="60" y="4656" width="2732" height="1074">
+      <frame id="168:5862" name="v3 Home – Set added (rotations)" x="60" y="100" width="402" height="874">
+        <instance id="168:5863" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:5864" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:5865" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:5866" name="Content" x="0" y="197" width="402" height="677">
+          <frame id="168:5867" name="Hero card" x="16" y="4" width="370" height="320">
+            <frame id="168:5868" name="Car diagram" x="12" y="14" width="346" height="250">
+              <rounded-rectangle id="168:5869" name="Car body" x="127" y="27" width="92" height="196" />
+              <rounded-rectangle id="168:5870" name="Windshield" x="143" y="74" width="60" height="30" />
+              <rounded-rectangle id="168:5871" name="Rear window" x="143" y="164" width="60" height="22" />
+              <rounded-rectangle id="168:5872" name="Tire T1" x="104" y="46" width="22" height="52" />
+              <frame id="168:5873" name="Label T1" x="45" y="55" width="18" height="18">
+                <text id="168:5874" name="FL" x="0" y="0" width="18" height="18" />
+              </frame>
+              <rounded-rectangle id="168:5875" name="Tire T2" x="220" y="46" width="22" height="52" />
+              <frame id="168:5876" name="Label T2" x="254" y="55" width="20" height="18">
+                <text id="168:5877" name="FR" x="0" y="0" width="20" height="18" />
+              </frame>
+              <rounded-rectangle id="168:5878" name="Tire T3" x="104" y="152" width="22" height="52" />
+              <rounded-rectangle id="168:5879" name="Due ring" x="98" y="146" width="34" height="64" />
+              <frame id="168:5880" name="Label T3" x="45" y="161" width="20" height="18">
+                <text id="168:5881" name="RL" x="0" y="0" width="20" height="18" />
+              </frame>
+              <rounded-rectangle id="168:5882" name="Tire T4" x="220" y="152" width="22" height="52" />
+              <frame id="168:5883" name="Label T4" x="254" y="161" width="21" height="18">
+                <text id="168:5884" name="RR" x="0" y="0" width="21" height="18" />
+              </frame>
+            </frame>
+            <frame id="168:5885" name="Rotation banner" x="12" y="274" width="346" height="34">
+              <ellipse id="168:5886" name="Ellipse" x="12" y="13" width="8" height="8" />
+              <text id="168:5887" name="Set 1 · 0 runs · rotate every 9 runs" x="28" y="9" width="211" height="16" />
+            </frame>
+          </frame>
+          <instance id="168:5888" name="Button - Content Area" x="16" y="340" width="370" height="50" />
+          <frame id="168:5889" name="Stats" x="16" y="406" width="370" height="102">
+            <frame id="168:5890" name="Stat Race Laps" x="0" y="0" width="118" height="102">
+              <frame id="168:5891" name="Icon tile" x="12" y="12" width="28" height="28">
+                <frame id="168:5892" name="Frame" x="6" y="6" width="16" height="16" />
+              </frame>
+              <text id="168:5894" name="Race Laps" x="12" y="44" width="60" height="15" />
+              <text id="168:5895" name="0" x="12" y="63" width="16" height="27" />
+            </frame>
+            <frame id="168:5896" name="Stat Laps" x="126" y="0" width="118" height="102">
+              <frame id="168:5897" name="Icon tile" x="12" y="12" width="28" height="28">
+                <frame id="168:5898" name="Frame" x="6" y="6" width="16" height="16" />
+              </frame>
+              <text id="168:5900" name="Laps" x="12" y="44" width="28" height="15" />
+              <text id="168:5901" name="0" x="12" y="63" width="16" height="27" />
+            </frame>
+            <frame id="168:5902" name="Stat Last Rotated" x="252" y="0" width="118" height="102">
+              <frame id="168:5903" name="Icon tile" x="12" y="12" width="28" height="28">
+                <frame id="168:5904" name="Frame" x="6" y="6" width="16" height="16" />
+              </frame>
+              <text id="168:5906" name="Last Rotated" x="12" y="44" width="73" height="15" />
+              <text id="168:5907" name="–" x="12" y="63" width="11" height="27" />
+            </frame>
+          </frame>
+          <instance id="168:5908" name="Setup progress card" x="16" y="524" width="370" height="223" />
+        </frame>
+        <instance id="168:5909" name="Tab Bar" x="0" y="775" width="402" height="95" />
+        <instance id="168:5910" name="Tab dot" x="253.5" y="799" width="10" height="10" />
+        <instance id="168:5911" name="Tab dot" x="338.5" y="799" width="10" height="10" />
+        <instance id="168:5912" name="Tooltip" x="51" y="601" width="300" height="122" />
+      </frame>
+      <frame id="168:5913" name="v3 22 New Log" x="502" y="100" width="402" height="874">
+        <instance id="168:5914" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:5915" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:5916" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:5917" name="Content" x="0" y="197" width="402" height="573">
+          <frame id="168:5918" name="Details" x="16" y="8" width="370" height="156">
+            <instance id="168:5919" name="Row" x="0" y="0" width="370" height="52" />
+            <instance id="168:5920" name="Row" x="0" y="52" width="370" height="52" />
+            <instance id="168:5921" name="Row" x="0" y="104" width="370" height="52" />
+          </frame>
+          <instance id="168:5922" name="Row" x="16" y="178" width="370" height="52" />
+          <frame id="168:5923" name="Note" x="16" y="244" width="370" height="48">
+            <text id="168:5924" name="Add a note (optional)" x="16" y="14" width="169" height="20" />
+          </frame>
+        </frame>
+        <frame id="168:5925" name="Frame" x="0" y="770" width="402" height="12" />
+        <frame id="168:5926" name="Footer" x="0" y="782" width="402" height="92">
+          <instance id="168:5927" name="Button - Content Area" x="16" y="8" width="370" height="50" />
+        </frame>
+      </frame>
+      <frame id="168:5928" name="v3 23 Home – Log Saved (Undo)" x="944" y="100" width="402" height="874">
+        <instance id="168:5929" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:5930" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:5931" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:5932" name="Content" x="0" y="197" width="402" height="677">
+          <frame id="168:5933" name="Hero card" x="16" y="4" width="370" height="302">
+            <frame id="168:5934" name="Car diagram" x="12" y="14" width="346" height="232">
+              <rounded-rectangle id="168:5935" name="Car body" x="127" y="27" width="92" height="196" />
+              <rounded-rectangle id="168:5936" name="Windshield" x="143" y="74" width="60" height="30" />
+              <rounded-rectangle id="168:5937" name="Rear window" x="143" y="164" width="60" height="22" />
+              <rounded-rectangle id="168:5938" name="Tire T1" x="104" y="46" width="22" height="52" />
+              <frame id="168:5939" name="Label T1" x="45" y="55" width="18" height="18">
+                <text id="168:5940" name="FL" x="0" y="0" width="18" height="18" />
+              </frame>
+              <rounded-rectangle id="168:5941" name="Tire T2" x="220" y="46" width="22" height="52" />
+              <frame id="168:5942" name="Label T2" x="254" y="55" width="20" height="18">
+                <text id="168:5943" name="FR" x="0" y="0" width="20" height="18" />
+              </frame>
+              <rounded-rectangle id="168:5944" name="Tire T3" x="104" y="152" width="22" height="52" />
+              <rounded-rectangle id="168:5945" name="Due ring" x="98" y="146" width="34" height="64" />
+              <frame id="168:5946" name="Label T3" x="45" y="161" width="20" height="18">
+                <text id="168:5947" name="RL" x="0" y="0" width="20" height="18" />
+              </frame>
+              <rounded-rectangle id="168:5948" name="Tire T4" x="220" y="152" width="22" height="52" />
+              <frame id="168:5949" name="Label T4" x="254" y="161" width="21" height="18">
+                <text id="168:5950" name="RR" x="0" y="0" width="21" height="18" />
+              </frame>
+            </frame>
+            <frame id="168:5951" name="Rotation banner" x="12" y="256" width="346" height="34">
+              <ellipse id="168:5952" name="Ellipse" x="12" y="13" width="8" height="8" />
+              <text id="168:5953" name="Rotation due for Set 1 · 12 runs" x="28" y="9" width="196" height="16" />
+            </frame>
+          </frame>
+          <instance id="168:5954" name="Button - Content Area" x="16" y="316" width="370" height="50" />
+          <frame id="168:5955" name="Stats" x="16" y="376" width="370" height="100">
+            <frame id="168:5956" name="Stat Race Laps" x="0" y="0" width="118" height="100">
+              <frame id="168:5957" name="Icon tile" x="12" y="12" width="28" height="28">
+                <frame id="168:5958" name="Frame" x="6" y="6" width="16" height="16" />
+              </frame>
+              <text id="168:5960" name="Race Laps" x="12" y="44" width="60" height="14" />
+              <text id="168:5961" name="5" x="12" y="62" width="15" height="26" />
+            </frame>
+            <frame id="168:5962" name="Stat Laps" x="126" y="0" width="118" height="100">
+              <frame id="168:5963" name="Icon tile" x="12" y="12" width="28" height="28">
+                <frame id="168:5964" name="Frame" x="6" y="6" width="16" height="16" />
+              </frame>
+              <text id="168:5966" name="Laps" x="12" y="44" width="28" height="14" />
+              <text id="168:5967" name="13" x="12" y="62" width="26" height="26" />
+            </frame>
+            <frame id="168:5968" name="Stat Last Rotated" x="252" y="0" width="118" height="100">
+              <frame id="168:5969" name="Icon tile" x="12" y="12" width="28" height="28">
+                <frame id="168:5970" name="Frame" x="6" y="6" width="16" height="16" />
+              </frame>
+              <text id="168:5972" name="Last Rotated" x="12" y="44" width="74" height="14" />
+              <text id="168:5973" name="Dec 5" x="12" y="62" width="61" height="26" />
+            </frame>
+          </frame>
+          <frame id="168:5974" name="Last log" x="16" y="488" width="370" height="60" hidden="true">
+            <frame id="168:5975" name="Log text" x="14" y="12" width="162" height="36">
+              <text id="168:5976" name="Run 8 saved · 2:31 PM" x="0" y="0" width="162" height="18" />
+              <text id="168:5977" name="Kevin · Set 1 · Race Lap" x="0" y="20" width="143" height="16" />
+            </frame>
+            <frame id="168:5978" name="Frame" x="180" y="29.5" width="135" height="1" />
+            <text id="168:5979" name="Edit" x="327" y="21" width="29" height="18" />
+          </frame>
+        </frame>
+        <instance id="168:5980" name="Tab Bar" x="0" y="775" width="402" height="95" />
+        <frame id="168:5981" name="Toast" x="16" y="716" width="370" height="52">
+          <frame id="168:5982" name="icon/check" x="17" y="16" width="20" height="20" />
+          <text id="168:5985" name="Run 8 saved" x="47" y="17" width="89" height="18" />
+          <frame id="168:5986" name="Frame" x="146" y="25.5" width="157" height="1" />
+          <text id="168:5987" name="Undo" x="313" y="17" width="40" height="18" />
+        </frame>
+      </frame>
+      <frame id="168:5988" name="v3 18 Notification Permission (system)" x="1386" y="100" width="402" height="874">
+        <instance id="168:5989" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:5990" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:5991" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:5992" name="Content" x="0" y="197" width="402" height="537">
+          <frame id="168:5993" name="Group" x="16" y="0" width="370" height="182">
+            <frame id="168:5994" name="Row: Rotation due" x="0" y="0" width="370" height="61">
+              <frame id="168:5995" name="Frame" x="16" y="10" width="40" height="40">
+                <frame id="168:5996" name="icon" x="10" y="10" width="20" height="20" />
+              </frame>
+              <frame id="168:5998" name="Frame" x="68" y="12" width="193" height="36">
+                <text id="168:5999" name="Rotation due" x="0" y="0" width="96" height="19" />
+                <text id="168:6000" name="When a tire is due for a rotation" x="0" y="20" width="193" height="16" />
+              </frame>
+              <frame id="168:6001" name="Spacer" x="273" y="29.5" width="81" height="1" />
+            </frame>
+            <frame id="168:6002" name="Row: Teammate logged a run" x="0" y="61" width="370" height="61">
+              <frame id="168:6003" name="Frame" x="16" y="10" width="40" height="40">
+                <frame id="168:6004" name="icon" x="10" y="10" width="20" height="20" />
+              </frame>
+              <frame id="168:6006" name="Frame" x="68" y="12" width="179" height="36">
+                <text id="168:6007" name="Teammate logged a run" x="0" y="0" width="178" height="19" />
+                <text id="168:6008" name="So your counts stay accurate" x="0" y="20" width="179" height="16" />
+              </frame>
+              <frame id="168:6009" name="Spacer" x="259" y="29.5" width="95" height="1" />
+            </frame>
+            <frame id="168:6010" name="Row: Event day" x="0" y="122" width="370" height="60">
+              <frame id="168:6011" name="Frame" x="16" y="10" width="40" height="40">
+                <frame id="168:6012" name="icon" x="10" y="10" width="20" height="20" />
+              </frame>
+              <frame id="168:6015" name="Frame" x="68" y="12" width="167" height="36">
+                <text id="168:6016" name="Event day" x="0" y="0" width="74" height="19" />
+                <text id="168:6017" name="A reminder to log your runs" x="0" y="20" width="167" height="16" />
+              </frame>
+              <frame id="168:6018" name="Spacer" x="247" y="29.5" width="107" height="1" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="168:6019" name="Footer" x="0" y="734" width="402" height="140">
+          <instance id="168:6020" name="CTA" x="16" y="8" width="370" height="50" />
+          <frame id="168:6021" name="Link" x="16" y="62" width="370" height="44">
+            <text id="168:6022" name="Link" x="152.5" y="12.5" width="65" height="19" />
+          </frame>
+        </frame>
+        <rounded-rectangle id="168:6023" name="Scrim" x="0" y="0" width="402" height="874" />
+        <instance id="168:6024" name="System alert (kit)" x="51" y="330.5" width="300" height="186" />
+      </frame>
+      <frame id="168:6025" name="v3 27 Tire Sets" x="1828" y="100" width="402" height="874">
+        <instance id="168:6026" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:6027" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:6028" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:6029" name="Content" x="0" y="197" width="402" height="677">
+          <frame id="168:6030" name="Set card: Set 1" x="16" y="4" width="370" height="100">
+            <frame id="168:6031" name="Text" x="16" y="16" width="310" height="68">
+              <frame id="168:6032" name="Title row" x="0" y="0" width="96" height="24">
+                <text id="168:6033" name="Name" x="0" y="0" width="49" height="24" />
+                <text id="168:6034" name="Tag" x="57" y="4" width="39" height="16" />
+              </frame>
+              <text id="168:6035" name="Sub" x="0" y="28" width="147" height="18" />
+              <text id="168:6036" name="Meta" x="0" y="50" width="244" height="18" />
+            </frame>
+            <frame id="168:6037" name="chevron" x="338" y="42" width="16" height="16" />
+          </frame>
+          <frame id="168:6039" name="Set card: Set 2" x="16" y="116" width="370" height="100">
+            <frame id="168:6040" name="Text" x="16" y="16" width="310" height="68">
+              <frame id="168:6041" name="Title row" x="0" y="0" width="51" height="24">
+                <text id="168:6042" name="Name" x="0" y="0" width="51" height="24" />
+              </frame>
+              <text id="168:6043" name="Sub" x="0" y="28" width="209" height="18" />
+              <text id="168:6044" name="Meta" x="0" y="50" width="46" height="18" />
+            </frame>
+            <frame id="168:6045" name="chevron" x="338" y="42" width="16" height="16" />
+          </frame>
+          <instance id="168:6047" name="Button - Content Area" x="16" y="228" width="370" height="50" />
+        </frame>
+        <instance id="168:6048" name="Tab Bar" x="0" y="775" width="402" height="95" />
+      </frame>
+      <frame id="168:6049" name="v3 26 Rotate Tires" x="2270" y="100" width="402" height="874">
+        <instance id="168:6050" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:6051" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:6052" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:6053" name="Content" x="0" y="197" width="402" height="585">
+          <instance id="168:6054" name="Segmented control (kit)" x="16" y="0" width="370" height="48" />
+          <frame id="168:6055" name="Car diagram" x="16" y="64" width="370" height="200">
+            <rounded-rectangle id="168:6056" name="Rectangle" x="141" y="14" width="88" height="172" />
+            <rounded-rectangle id="168:6057" name="Tire T3" x="115" y="26" width="20" height="46" />
+            <text id="168:6058" name="FL" x="66" y="41" width="15" height="14" />
+            <rounded-rectangle id="168:6059" name="Tire T4" x="235" y="26" width="20" height="46" />
+            <text id="168:6060" name="FR" x="265" y="41" width="16" height="14" />
+            <rounded-rectangle id="168:6061" name="Tire T1" x="115" y="128" width="20" height="46" />
+            <text id="168:6062" name="RL" x="67" y="143" width="16" height="14" />
+            <rounded-rectangle id="168:6063" name="Tire T2" x="235" y="128" width="20" height="46" />
+            <text id="168:6064" name="RR" x="265" y="143" width="17" height="14" />
+          </frame>
+          <text id="168:6065" name="CHANGES" x="16" y="280" width="65" height="16" />
+          <frame id="168:6066" name="Group" x="16" y="312" width="370" height="235">
+            <frame id="168:6067" name="Row: T1" x="0" y="0" width="370" height="59">
+              <rounded-rectangle id="168:6068" name="Rectangle" x="16" y="15" width="12" height="28" />
+              <frame id="168:6069" name="Frame" x="40" y="19.5" width="69" height="19">
+                <text id="168:6070" name="Front left" x="0" y="0" width="69" height="19" />
+              </frame>
+              <frame id="168:6071" name="Spacer" x="121" y="28.5" width="138" height="1" />
+              <text id="168:6072" name="→ Rear left" x="271" y="19.5" width="83" height="19" />
+            </frame>
+            <frame id="168:6073" name="Row: T2" x="0" y="59" width="370" height="59">
+              <rounded-rectangle id="168:6074" name="Rectangle" x="16" y="15" width="12" height="28" />
+              <frame id="168:6075" name="Frame" x="40" y="19.5" width="80" height="19">
+                <text id="168:6076" name="Front right" x="0" y="0" width="80" height="19" />
+              </frame>
+              <frame id="168:6077" name="Spacer" x="132" y="28.5" width="117" height="1" />
+              <text id="168:6078" name="→ Rear right" x="261" y="19.5" width="93" height="19" />
+            </frame>
+            <frame id="168:6079" name="Row: T3" x="0" y="118" width="370" height="59">
+              <rounded-rectangle id="168:6080" name="Rectangle" x="16" y="15" width="12" height="28" />
+              <frame id="168:6081" name="Frame" x="40" y="19.5" width="64" height="19">
+                <text id="168:6082" name="Rear left" x="0" y="0" width="64" height="19" />
+              </frame>
+              <frame id="168:6083" name="Spacer" x="116" y="28.5" width="138" height="1" />
+              <text id="168:6084" name="→ Front left" x="266" y="19.5" width="88" height="19" />
+            </frame>
+            <frame id="168:6085" name="Row: T4" x="0" y="177" width="370" height="58">
+              <rounded-rectangle id="168:6086" name="Rectangle" x="16" y="15" width="12" height="28" />
+              <frame id="168:6087" name="Frame" x="40" y="19.5" width="74" height="19">
+                <text id="168:6088" name="Rear right" x="0" y="0" width="74" height="19" />
+              </frame>
+              <frame id="168:6089" name="Spacer" x="126" y="28.5" width="117" height="1" />
+              <text id="168:6090" name="→ Front right" x="255" y="19.5" width="99" height="19" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="168:6091" name="Footer" x="0" y="782" width="402" height="92">
+          <instance id="168:6092" name="CTA" x="16" y="8" width="370" height="50" />
+        </frame>
+      </frame>
+    </section>
+    <section id="168:6093" name="v3 · 6 · After setup — no rotations" x="60" y="5790" width="2290" height="1074">
+      <frame id="168:6094" name="v3 Home – Set added (no rotations)" x="60" y="100" width="402" height="874">
+        <instance id="168:6095" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:6096" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:6097" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:6098" name="Content" x="0" y="197" width="402" height="677">
+          <frame id="168:6099" name="Hero card" x="16" y="4" width="370" height="276">
+            <frame id="168:6100" name="Car diagram" x="12" y="14" width="346" height="250">
+              <rounded-rectangle id="168:6101" name="Car body" x="127" y="27" width="92" height="196" />
+              <rounded-rectangle id="168:6102" name="Windshield" x="143" y="74" width="60" height="30" />
+              <rounded-rectangle id="168:6103" name="Rear window" x="143" y="164" width="60" height="22" />
+              <rounded-rectangle id="168:6104" name="Tire T1" x="104" y="46" width="22" height="52" />
+              <frame id="168:6105" name="Label T1" x="45" y="55" width="18" height="18">
+                <text id="168:6106" name="FL" x="0" y="0" width="18" height="18" />
+              </frame>
+              <rounded-rectangle id="168:6107" name="Tire T2" x="220" y="46" width="22" height="52" />
+              <frame id="168:6108" name="Label T2" x="254" y="55" width="20" height="18">
+                <text id="168:6109" name="FR" x="0" y="0" width="20" height="18" />
+              </frame>
+              <rounded-rectangle id="168:6110" name="Tire T3" x="104" y="152" width="22" height="52" />
+              <rounded-rectangle id="168:6111" name="Due ring" x="98" y="146" width="34" height="64" />
+              <frame id="168:6112" name="Label T3" x="45" y="161" width="20" height="18">
+                <text id="168:6113" name="RL" x="0" y="0" width="20" height="18" />
+              </frame>
+              <rounded-rectangle id="168:6114" name="Tire T4" x="220" y="152" width="22" height="52" />
+              <frame id="168:6115" name="Label T4" x="254" y="161" width="21" height="18">
+                <text id="168:6116" name="RR" x="0" y="0" width="21" height="18" />
+              </frame>
+            </frame>
+          </frame>
+          <instance id="168:6117" name="Button - Content Area" x="16" y="296" width="370" height="50" />
+          <frame id="168:6118" name="Stats" x="16" y="362" width="370" height="102">
+            <frame id="168:6119" name="Stat Race Laps" x="0" y="0" width="181" height="102">
+              <frame id="168:6120" name="Icon tile" x="12" y="12" width="28" height="28">
+                <frame id="168:6121" name="Frame" x="6" y="6" width="16" height="16" />
+              </frame>
+              <text id="168:6123" name="Race Laps" x="12" y="44" width="60" height="15" />
+              <text id="168:6124" name="0" x="12" y="63" width="16" height="27" />
+            </frame>
+            <frame id="168:6125" name="Stat Laps" x="189" y="0" width="181" height="102">
+              <frame id="168:6126" name="Icon tile" x="12" y="12" width="28" height="28">
+                <frame id="168:6127" name="Frame" x="6" y="6" width="16" height="16" />
+              </frame>
+              <text id="168:6129" name="Laps" x="12" y="44" width="28" height="15" />
+              <text id="168:6130" name="0" x="12" y="63" width="16" height="27" />
+            </frame>
+          </frame>
+          <instance id="168:6131" name="Setup progress card" x="16" y="480" width="370" height="223" />
+        </frame>
+        <instance id="168:6132" name="Tab Bar" x="0" y="775" width="402" height="95" />
+        <instance id="168:6133" name="Tab dot" x="253.5" y="799" width="10" height="10" />
+        <instance id="168:6134" name="Tab dot" x="338.5" y="799" width="10" height="10" />
+        <instance id="168:6135" name="Tooltip" x="51" y="557" width="300" height="122" />
+      </frame>
+      <frame id="168:6136" name="v3 [no rot] 22 New Log" x="502" y="100" width="402" height="874">
+        <instance id="168:6137" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:6138" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:6139" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:6140" name="Content" x="0" y="197" width="402" height="573">
+          <instance id="168:6141" name="Segmented control (kit)" x="16" y="8" width="370" height="48" />
+          <frame id="168:6142" name="Details" x="16" y="70" width="370" height="156">
+            <instance id="168:6143" name="Row" x="0" y="0" width="370" height="52" />
+            <instance id="168:6144" name="Row" x="0" y="52" width="370" height="52" />
+            <instance id="168:6145" name="Row" x="0" y="104" width="370" height="52" />
+          </frame>
+          <frame id="168:6146" name="Tires used" x="16" y="240" width="370" height="95">
+            <text id="168:6147" name="Tires used" x="16" y="14" width="77" height="18" />
+            <frame id="168:6148" name="Chips" x="16" y="44" width="338" height="37">
+              <frame id="168:6149" name="Frame" x="0" y="0" width="78.5" height="37">
+                <rounded-rectangle id="168:6150" name="Rectangle" x="22.25" y="10.5" width="8" height="16" />
+                <text id="168:6151" name="FL" x="36.25" y="9.5" width="18" height="18" />
+              </frame>
+              <frame id="168:6152" name="Frame" x="86.5" y="0" width="78.5" height="37">
+                <rounded-rectangle id="168:6153" name="Rectangle" x="21.25" y="10.5" width="8" height="16" />
+                <text id="168:6154" name="FR" x="35.25" y="9.5" width="20" height="18" />
+              </frame>
+              <frame id="168:6155" name="Frame" x="173" y="0" width="78.5" height="37">
+                <rounded-rectangle id="168:6156" name="Rectangle" x="21.75" y="10.5" width="8" height="16" />
+                <text id="168:6157" name="RL" x="35.75" y="9.5" width="19" height="18" />
+              </frame>
+              <frame id="168:6158" name="Frame" x="259.5" y="0" width="78.5" height="37">
+                <rounded-rectangle id="168:6159" name="Rectangle" x="20.75" y="10.5" width="8" height="16" />
+                <text id="168:6160" name="RR" x="34.75" y="9.5" width="21" height="18" />
+              </frame>
+            </frame>
+          </frame>
+          <frame id="168:6161" name="Note" x="16" y="349" width="370" height="48">
+            <text id="168:6162" name="Add a note (optional)" x="16" y="14" width="169" height="20" />
+          </frame>
+        </frame>
+        <frame id="168:6163" name="Frame" x="0" y="770" width="402" height="12" />
+        <frame id="168:6164" name="Footer" x="0" y="782" width="402" height="92">
+          <instance id="168:6165" name="Button - Content Area" x="16" y="8" width="370" height="50" />
+        </frame>
+      </frame>
+      <frame id="168:6166" name="v3 [no rot] 23 Home – Log Saved (Undo)" x="944" y="100" width="402" height="874">
+        <instance id="168:6167" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:6168" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:6169" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:6170" name="Content" x="0" y="197" width="402" height="677">
+          <frame id="168:6171" name="Hero card" x="16" y="4" width="370" height="258">
+            <frame id="168:6172" name="Car diagram" x="12" y="14" width="346" height="232">
+              <rounded-rectangle id="168:6173" name="Car body" x="127" y="27" width="92" height="196" />
+              <rounded-rectangle id="168:6174" name="Windshield" x="143" y="74" width="60" height="30" />
+              <rounded-rectangle id="168:6175" name="Rear window" x="143" y="164" width="60" height="22" />
+              <rounded-rectangle id="168:6176" name="Tire T1" x="104" y="46" width="22" height="52" />
+              <frame id="168:6177" name="Label T1" x="45" y="55" width="18" height="18">
+                <text id="168:6178" name="FL" x="0" y="0" width="18" height="18" />
+              </frame>
+              <rounded-rectangle id="168:6179" name="Tire T2" x="220" y="46" width="22" height="52" />
+              <frame id="168:6180" name="Label T2" x="254" y="55" width="20" height="18">
+                <text id="168:6181" name="FR" x="0" y="0" width="20" height="18" />
+              </frame>
+              <rounded-rectangle id="168:6182" name="Tire T3" x="104" y="152" width="22" height="52" />
+              <rounded-rectangle id="168:6183" name="Due ring" x="98" y="146" width="34" height="64" />
+              <frame id="168:6184" name="Label T3" x="45" y="161" width="20" height="18">
+                <text id="168:6185" name="RL" x="0" y="0" width="20" height="18" />
+              </frame>
+              <rounded-rectangle id="168:6186" name="Tire T4" x="220" y="152" width="22" height="52" />
+              <frame id="168:6187" name="Label T4" x="254" y="161" width="21" height="18">
+                <text id="168:6188" name="RR" x="0" y="0" width="21" height="18" />
+              </frame>
+            </frame>
+          </frame>
+          <instance id="168:6189" name="Button - Content Area" x="16" y="272" width="370" height="50" />
+          <frame id="168:6190" name="Stats" x="16" y="332" width="370" height="100">
+            <frame id="168:6191" name="Stat Race Laps" x="0" y="0" width="181" height="100">
+              <frame id="168:6192" name="Icon tile" x="12" y="12" width="28" height="28">
+                <frame id="168:6193" name="Frame" x="6" y="6" width="16" height="16" />
+              </frame>
+              <text id="168:6195" name="Race Laps" x="12" y="44" width="60" height="14" />
+              <text id="168:6196" name="5" x="12" y="62" width="15" height="26" />
+            </frame>
+            <frame id="168:6197" name="Stat Laps" x="189" y="0" width="181" height="100">
+              <frame id="168:6198" name="Icon tile" x="12" y="12" width="28" height="28">
+                <frame id="168:6199" name="Frame" x="6" y="6" width="16" height="16" />
+              </frame>
+              <text id="168:6201" name="Laps" x="12" y="44" width="28" height="14" />
+              <text id="168:6202" name="13" x="12" y="62" width="26" height="26" />
+            </frame>
+          </frame>
+          <frame id="168:6203" name="Last log" x="16" y="444" width="370" height="60" hidden="true">
+            <frame id="168:6204" name="Log text" x="14" y="12" width="162" height="36">
+              <text id="168:6205" name="Run 8 saved · 2:31 PM" x="0" y="0" width="162" height="18" />
+              <text id="168:6206" name="Kevin · Set 1 · Race Lap" x="0" y="20" width="143" height="16" />
+            </frame>
+            <frame id="168:6207" name="Frame" x="180" y="29.5" width="135" height="1" />
+            <text id="168:6208" name="Edit" x="327" y="21" width="29" height="18" />
+          </frame>
+        </frame>
+        <instance id="168:6209" name="Tab Bar" x="0" y="775" width="402" height="95" />
+        <frame id="168:6210" name="Toast" x="16" y="716" width="370" height="52">
+          <frame id="168:6211" name="icon/check" x="17" y="16" width="20" height="20" />
+          <text id="168:6214" name="Run 8 saved" x="47" y="17" width="89" height="18" />
+          <frame id="168:6215" name="Frame" x="146" y="25.5" width="157" height="1" />
+          <text id="168:6216" name="Undo" x="313" y="17" width="40" height="18" />
+        </frame>
+      </frame>
+      <frame id="168:6217" name="v3 [no rot] 18 Notification Permission (system)" x="1386" y="100" width="402" height="874">
+        <instance id="168:6218" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:6219" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:6220" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:6221" name="Content" x="0" y="197" width="402" height="537">
+          <frame id="168:6222" name="Group" x="16" y="0" width="370" height="121">
+            <frame id="168:6223" name="Row: Teammate logged a run" x="0" y="0" width="370" height="61">
+              <frame id="168:6224" name="Frame" x="16" y="10" width="40" height="40">
+                <frame id="168:6225" name="icon" x="10" y="10" width="20" height="20" />
+              </frame>
+              <frame id="168:6227" name="Frame" x="68" y="12" width="179" height="36">
+                <text id="168:6228" name="Teammate logged a run" x="0" y="0" width="178" height="19" />
+                <text id="168:6229" name="So your counts stay accurate" x="0" y="20" width="179" height="16" />
+              </frame>
+              <frame id="168:6230" name="Spacer" x="259" y="29.5" width="95" height="1" />
+            </frame>
+            <frame id="168:6231" name="Row: Event day" x="0" y="61" width="370" height="60">
+              <frame id="168:6232" name="Frame" x="16" y="10" width="40" height="40">
+                <frame id="168:6233" name="icon" x="10" y="10" width="20" height="20" />
+              </frame>
+              <frame id="168:6236" name="Frame" x="68" y="12" width="167" height="36">
+                <text id="168:6237" name="Event day" x="0" y="0" width="74" height="19" />
+                <text id="168:6238" name="A reminder to log your runs" x="0" y="20" width="167" height="16" />
+              </frame>
+              <frame id="168:6239" name="Spacer" x="247" y="29.5" width="107" height="1" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="168:6240" name="Footer" x="0" y="734" width="402" height="140">
+          <instance id="168:6241" name="CTA" x="16" y="8" width="370" height="50" />
+          <frame id="168:6242" name="Link" x="16" y="62" width="370" height="44">
+            <text id="168:6243" name="Link" x="152.5" y="12.5" width="65" height="19" />
+          </frame>
+        </frame>
+        <rounded-rectangle id="168:6244" name="Scrim" x="0" y="0" width="402" height="874" />
+        <instance id="168:6245" name="System alert (kit)" x="51" y="330.5" width="300" height="186" />
+      </frame>
+      <frame id="168:6246" name="v3 [no rot] 26 Tire Sets" x="1828" y="100" width="402" height="874">
+        <instance id="168:6247" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:6248" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:6249" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:6250" name="Content" x="0" y="197" width="402" height="677">
+          <frame id="168:6251" name="Set card: Set 1" x="16" y="4" width="370" height="100">
+            <frame id="168:6252" name="Text" x="16" y="16" width="310" height="68">
+              <frame id="168:6253" name="Title row" x="0" y="0" width="96" height="24">
+                <text id="168:6254" name="Name" x="0" y="0" width="49" height="24" />
+                <text id="168:6255" name="Tag" x="57" y="4" width="39" height="16" />
+              </frame>
+              <text id="168:6256" name="Sub" x="0" y="28" width="147" height="18" />
+              <text id="168:6257" name="Meta" x="0" y="50" width="128" height="18" />
+            </frame>
+            <frame id="168:6258" name="chevron" x="338" y="42" width="16" height="16" />
+          </frame>
+          <frame id="168:6260" name="Set card: Set 2" x="16" y="116" width="370" height="100">
+            <frame id="168:6261" name="Text" x="16" y="16" width="310" height="68">
+              <frame id="168:6262" name="Title row" x="0" y="0" width="51" height="24">
+                <text id="168:6263" name="Name" x="0" y="0" width="51" height="24" />
+              </frame>
+              <text id="168:6264" name="Sub" x="0" y="28" width="209" height="18" />
+              <text id="168:6265" name="Meta" x="0" y="50" width="46" height="18" />
+            </frame>
+            <frame id="168:6266" name="chevron" x="338" y="42" width="16" height="16" />
+          </frame>
+          <instance id="168:6268" name="Button - Content Area" x="16" y="228" width="370" height="50" />
+        </frame>
+        <instance id="168:6269" name="Tab Bar" x="0" y="775" width="402" height="95" />
+      </frame>
+    </section>
+    <section id="168:6270" name="v3 · 7 · Settings and account" x="60" y="6924" width="2290" height="1074">
+      <frame id="168:6271" name="v3 40 Settings" x="60" y="100" width="402" height="874">
+        <instance id="168:6272" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:6273" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:6274" name="Header" x="0" y="62" width="402" height="109" />
+        <frame id="168:6275" name="Content" x="0" y="171" width="402" height="703">
+          <frame id="168:6276" name="Group" x="16" y="0" width="370" height="64">
+            <frame id="168:6277" name="Row: Kevin" x="0" y="0" width="370" height="64">
+              <frame id="168:6278" name="Avatar K" x="16" y="10" width="44" height="44">
+                <text id="168:6279" name="K" x="15.5" y="11.5" width="13" height="21" />
+              </frame>
+              <frame id="168:6280" name="Frame" x="72" y="14" width="114" height="36">
+                <text id="168:6281" name="Kevin" x="0" y="0" width="43" height="19" />
+                <text id="168:6282" name="Mazda MX-5 · #42" x="0" y="20" width="114" height="16" />
+              </frame>
+              <frame id="168:6283" name="Spacer" x="198" y="31.5" width="128" height="1" />
+              <frame id="168:6284" name="icon" x="338" y="24" width="16" height="16" />
+            </frame>
+          </frame>
+          <text id="168:6286" name="NOTIFICATIONS" x="16" y="76" width="101" height="16" />
+          <frame id="168:6287" name="Group" x="16" y="104" width="370" height="251">
+            <frame id="168:6288" name="Row: Track rotations" x="0" y="0" width="370" height="63">
+              <frame id="168:6289" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:6290" name="icon/rotate" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:6292" name="Frame" x="60" y="21.5" width="113" height="19">
+                <text id="168:6293" name="Track rotations" x="0" y="0" width="113" height="19" />
+              </frame>
+              <frame id="168:6294" name="Spacer" x="185" y="30.5" width="106" height="1" />
+              <frame id="168:6295" name="Toggle" x="303" y="15.5" width="51" height="31" />
+            </frame>
+            <frame id="168:6297" name="Row: Rotation reminders" x="0" y="63" width="370" height="63">
+              <frame id="168:6298" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:6299" name="icon/bell" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:6301" name="Frame" x="60" y="21.5" width="143" height="19">
+                <text id="168:6302" name="Rotation reminders" x="0" y="0" width="143" height="19" />
+              </frame>
+              <frame id="168:6303" name="Spacer" x="215" y="30.5" width="76" height="1" />
+              <frame id="168:6304" name="Toggle" x="303" y="15.5" width="51" height="31" />
+            </frame>
+            <frame id="168:6306" name="Row: Teammate logs" x="0" y="126" width="370" height="63">
+              <frame id="168:6307" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:6308" name="icon/users" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:6312" name="Frame" x="60" y="21.5" width="115" height="19">
+                <text id="168:6313" name="Teammate logs" x="0" y="0" width="115" height="19" />
+              </frame>
+              <frame id="168:6314" name="Spacer" x="187" y="30.5" width="104" height="1" />
+              <frame id="168:6315" name="Toggle" x="303" y="15.5" width="51" height="31" />
+            </frame>
+            <frame id="168:6317" name="Row: Rotate every" x="0" y="189" width="370" height="62">
+              <frame id="168:6318" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:6319" name="icon/repeat" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:6321" name="Frame" x="60" y="21.5" width="95" height="19">
+                <text id="168:6322" name="Rotate every" x="0" y="0" width="95" height="19" />
+              </frame>
+              <frame id="168:6323" name="Spacer" x="167" y="30.5" width="99" height="1" />
+              <text id="168:6324" name="9 runs" x="278" y="21.5" width="48" height="19" />
+              <frame id="168:6325" name="icon" x="338" y="23" width="16" height="16" />
+            </frame>
+          </frame>
+          <frame id="168:6327" name="Group" x="16" y="367" width="370" height="377">
+            <frame id="168:6328" name="Row: Calendar" x="0" y="0" width="370" height="63">
+              <frame id="168:6329" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:6330" name="icon/calendar" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:6333" name="Frame" x="60" y="21.5" width="68" height="19">
+                <text id="168:6334" name="Calendar" x="0" y="0" width="68" height="19" />
+              </frame>
+              <frame id="168:6335" name="Spacer" x="140" y="30.5" width="62" height="1" />
+              <text id="168:6336" name="Not connected" x="214" y="21.5" width="112" height="19" />
+              <frame id="168:6337" name="icon" x="338" y="23" width="16" height="16" />
+            </frame>
+            <frame id="168:6339" name="Row: Export tire data" x="0" y="63" width="370" height="63">
+              <frame id="168:6340" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:6341" name="icon/download" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:6343" name="Frame" x="60" y="21.5" width="117" height="19">
+                <text id="168:6344" name="Export tire data" x="0" y="0" width="117" height="19" />
+              </frame>
+              <frame id="168:6345" name="Spacer" x="189" y="30.5" width="137" height="1" />
+              <frame id="168:6346" name="icon" x="338" y="23" width="16" height="16" />
+            </frame>
+            <frame id="168:6348" name="Row: Privacy" x="0" y="126" width="370" height="63">
+              <frame id="168:6349" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:6350" name="icon/shield" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:6352" name="Frame" x="60" y="21.5" width="56" height="19">
+                <text id="168:6353" name="Privacy" x="0" y="0" width="56" height="19" />
+              </frame>
+              <frame id="168:6354" name="Spacer" x="128" y="30.5" width="198" height="1" />
+              <frame id="168:6355" name="icon" x="338" y="23" width="16" height="16" />
+            </frame>
+            <frame id="168:6357" name="Row: Create account" x="0" y="189" width="370" height="63">
+              <frame id="168:6358" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:6359" name="icon/logout" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:6361" name="Frame" x="60" y="21.5" width="117" height="19">
+                <text id="168:6362" name="Create account" x="0" y="0" width="117" height="19" />
+              </frame>
+              <frame id="168:6363" name="Spacer" x="189" y="30.5" width="165" height="1" />
+            </frame>
+            <frame id="168:6364" name="Row: Sign out" x="0" y="252" width="370" height="63">
+              <frame id="168:6365" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:6366" name="icon/logout" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:6368" name="Frame" x="60" y="21.5" width="63" height="19">
+                <text id="168:6369" name="Sign out" x="0" y="0" width="63" height="19" />
+              </frame>
+              <frame id="168:6370" name="Spacer" x="135" y="30.5" width="219" height="1" />
+            </frame>
+            <frame id="168:6371" name="Row: Delete account" x="0" y="315" width="370" height="62">
+              <frame id="168:6372" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:6373" name="icon/trash" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:6375" name="Frame" x="60" y="21.5" width="114" height="19">
+                <text id="168:6376" name="Delete account" x="0" y="0" width="114" height="19" />
+              </frame>
+              <frame id="168:6377" name="Spacer" x="186" y="30.5" width="168" height="1" />
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+      <frame id="168:6378" name="v3 39 Notifications" x="502" y="100" width="402" height="874">
+        <instance id="168:6379" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:6380" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:6381" name="Header" x="0" y="62" width="402" height="109" />
+        <frame id="168:6382" name="Content" x="0" y="171" width="402" height="703">
+          <frame id="168:6383" name="Group" x="16" y="0" width="370" height="182">
+            <frame id="168:6384" name="Row: Rotation due" x="0" y="0" width="370" height="61">
+              <frame id="168:6385" name="Frame" x="16" y="10" width="40" height="40">
+                <frame id="168:6386" name="icon" x="10" y="10" width="20" height="20" />
+              </frame>
+              <frame id="168:6388" name="Frame" x="68" y="12" width="164" height="36">
+                <text id="168:6389" name="Rotation due" x="0" y="0" width="96" height="19" />
+                <text id="168:6390" name="Rear left is due for rotation" x="0" y="20" width="164" height="16" />
+              </frame>
+              <frame id="168:6391" name="Spacer" x="244" y="29.5" width="74" height="1" />
+              <text id="168:6392" name="2m" x="330" y="20.5" width="24" height="19" />
+            </frame>
+            <frame id="168:6393" name="Row: Alex logged 3 runs" x="0" y="61" width="370" height="61">
+              <frame id="168:6394" name="Frame" x="16" y="10" width="40" height="40">
+                <frame id="168:6395" name="icon" x="10" y="10" width="20" height="20" />
+              </frame>
+              <frame id="168:6397" name="Frame" x="68" y="12" width="149" height="36">
+                <text id="168:6398" name="Alex logged 3 runs" x="0" y="0" width="141" height="19" />
+                <text id="168:6399" name="Set 1 · Detroit Autocross" x="0" y="20" width="149" height="16" />
+              </frame>
+              <frame id="168:6400" name="Spacer" x="229" y="29.5" width="96" height="1" />
+              <text id="168:6401" name="1h" x="337" y="20.5" width="17" height="19" />
+            </frame>
+            <frame id="168:6402" name="Row: Event tomorrow" x="0" y="122" width="370" height="60">
+              <frame id="168:6403" name="Frame" x="16" y="10" width="40" height="40">
+                <frame id="168:6404" name="icon" x="10" y="10" width="20" height="20" />
+              </frame>
+              <frame id="168:6407" name="Frame" x="68" y="12" width="171" height="36">
+                <text id="168:6408" name="Event tomorrow" x="0" y="0" width="119" height="19" />
+                <text id="168:6409" name="Detroit Autocross · 8:00 AM" x="0" y="20" width="171" height="16" />
+              </frame>
+              <frame id="168:6410" name="Spacer" x="251" y="29.5" width="16" height="1" />
+              <text id="168:6411" name="Yesterday" x="279" y="20.5" width="75" height="19" />
+            </frame>
+          </frame>
+        </frame>
+      </frame>
+      <frame id="168:6412" name="v3 06 Sign In" x="944" y="100" width="402" height="874">
+        <instance id="168:6413" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:6414" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:6415" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:6416" name="Content" x="0" y="197" width="402" height="585">
+          <frame id="168:6417" name="Sign in with Apple" x="16" y="0" width="370" height="50">
+            <text id="168:6418" name="􀣺 Sign in with Apple" x="100" y="15" width="170" height="20" />
+          </frame>
+          <text id="168:6419" name="or use email" x="16" y="66" width="370" height="16" />
+          <frame id="168:6420" name="Group" x="16" y="98" width="370" height="125">
+            <frame id="168:6421" name="Row: Email" x="0" y="0" width="370" height="63">
+              <frame id="168:6422" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:6423" name="icon/mail" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:6426" name="Frame" x="60" y="21.5" width="41" height="19">
+                <text id="168:6427" name="Email" x="0" y="0" width="41" height="19" />
+              </frame>
+              <frame id="168:6428" name="Spacer" x="113" y="30.5" width="26" height="1" />
+              <text id="168:6429" name="kevin@mustangracing.com" x="151" y="21.5" width="203" height="19" />
+            </frame>
+            <frame id="168:6430" name="Row: Password" x="0" y="63" width="370" height="62">
+              <frame id="168:6431" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:6432" name="icon/lock" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:6435" name="Frame" x="60" y="21.5" width="73" height="19">
+                <text id="168:6436" name="Password" x="0" y="0" width="73" height="19" />
+              </frame>
+              <frame id="168:6437" name="Spacer" x="145" y="30.5" width="121" height="1" />
+              <text id="168:6438" name="••••••••••" x="278" y="21.5" width="76" height="19" />
+            </frame>
+          </frame>
+          <text id="168:6439" name="Link: Forgot" x="16" y="239" width="370" height="18" />
+        </frame>
+        <frame id="168:6440" name="Footer" x="0" y="782" width="402" height="92">
+          <instance id="168:6441" name="CTA" x="16" y="8" width="370" height="50" />
+        </frame>
+      </frame>
+      <frame id="168:6442" name="v3 05 Create Account" x="1386" y="100" width="402" height="874">
+        <instance id="168:6443" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:6444" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:6445" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:6446" name="Home indicator spacer" x="0" y="197" width="402" height="12" />
+        <frame id="168:6447" name="Form" x="0" y="209" width="402" height="545">
+          <frame id="168:6448" name="Field Name" x="16" y="20" width="370" height="74">
+            <text id="168:6449" name="Name" x="0" y="0" width="37" height="16" />
+            <frame id="168:6450" name="Field box" x="0" y="22" width="370" height="52">
+              <instance id="168:6451" name="Text Field" x="0" y="0" width="370" height="52" />
+            </frame>
+          </frame>
+          <frame id="168:6452" name="Field Email" x="16" y="112" width="370" height="74">
+            <text id="168:6453" name="Email" x="0" y="0" width="35" height="16" />
+            <frame id="168:6454" name="Field box" x="0" y="22" width="370" height="52">
+              <instance id="168:6455" name="Text Field" x="0" y="0" width="370" height="52" />
+            </frame>
+          </frame>
+          <frame id="168:6456" name="Field Password" x="16" y="204" width="370" height="74">
+            <text id="168:6457" name="Password" x="0" y="0" width="62" height="16" />
+            <frame id="168:6458" name="Field box" x="0" y="22" width="370" height="52">
+              <instance id="168:6459" name="Text Field" x="0" y="0" width="370" height="52" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="168:6460" name="Footer" x="0" y="754" width="402" height="120">
+          <instance id="168:6461" name="Button - Content Area" x="16" y="8" width="370" height="50" />
+          <text id="168:6462" name="By continuing you agree to the Terms and Privacy Policy." x="16" y="70" width="370" height="16" />
+        </frame>
+      </frame>
+      <frame id="168:6463" name="v3 08 Create Profile" x="1828" y="100" width="402" height="874">
+        <instance id="168:6464" name="Header Wash" x="0" y="0" width="402" height="300" />
+        <instance id="168:6465" name="Status Bar - iPhone" x="0" y="0" width="402" height="62" />
+        <instance id="168:6466" name="Header" x="0" y="62" width="402" height="135" />
+        <frame id="168:6467" name="Content" x="0" y="197" width="402" height="585">
+          <frame id="168:6468" name="Car photo" x="141" y="0" width="120" height="120">
+            <frame id="168:6469" name="icon" x="45" y="34" width="30" height="30" />
+            <text id="168:6472" name="Add photo" x="26.5" y="70" width="67" height="16" />
+          </frame>
+          <frame id="168:6473" name="Group" x="16" y="136" width="370" height="188">
+            <frame id="168:6474" name="Row: Car make" x="0" y="0" width="370" height="63">
+              <frame id="168:6475" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:6476" name="icon/car" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:6481" name="Frame" x="60" y="21.5" width="72" height="19">
+                <text id="168:6482" name="Car make" x="0" y="0" width="72" height="19" />
+              </frame>
+              <frame id="168:6483" name="Spacer" x="144" y="30.5" width="148" height="1" />
+              <text id="168:6484" name="Mazda" x="304" y="21.5" width="50" height="19" />
+            </frame>
+            <frame id="168:6485" name="Row: Car model" x="0" y="63" width="370" height="63">
+              <frame id="168:6486" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:6487" name="icon/car" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:6492" name="Frame" x="60" y="21.5" width="78" height="19">
+                <text id="168:6493" name="Car model" x="0" y="0" width="78" height="19" />
+              </frame>
+              <frame id="168:6494" name="Spacer" x="150" y="30.5" width="104" height="1" />
+              <text id="168:6495" name="MX-5 Miata" x="266" y="21.5" width="88" height="19" />
+            </frame>
+            <frame id="168:6496" name="Row: Race number" x="0" y="126" width="370" height="62">
+              <frame id="168:6497" name="Icon tile" x="16" y="15" width="32" height="32">
+                <frame id="168:6498" name="icon/hash" x="7" y="7" width="18" height="18" />
+              </frame>
+              <frame id="168:6500" name="Frame" x="60" y="21.5" width="100" height="19">
+                <text id="168:6501" name="Race number" x="0" y="0" width="100" height="19" />
+              </frame>
+              <frame id="168:6502" name="Spacer" x="172" y="30.5" width="140" height="1" />
+              <text id="168:6503" name="#42" x="324" y="21.5" width="30" height="19" />
+            </frame>
+          </frame>
+        </frame>
+        <frame id="168:6504" name="Footer" x="0" y="782" width="402" height="92">
+          <instance id="168:6505" name="CTA" x="16" y="8" width="370" height="50" />
+        </frame>
+      </frame>
+    </section>
+  </section>
+</canvas>

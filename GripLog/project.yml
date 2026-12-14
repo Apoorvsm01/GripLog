@@ -1,0 +1,42 @@
+name: GripLog
+options:
+  bundleIdPrefix: com.apoorv
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+targets:
+  GripLog:
+    type: application
+    platform: iOS
+    sources:
+      - GripLog
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.apoorv.GripLog
+      DEVELOPMENT_TEAM: THSAJS92MA
+      CODE_SIGN_STYLE: Automatic
+      SWIFT_VERSION: 5.0
+      TARGETED_DEVICE_FAMILY: "1"
+      GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait"
+      INFOPLIST_KEY_CFBundleDisplayName: GripLog
+      INFOPLIST_KEY_NSCameraUsageDescription: "GripLog uses the camera to scan tire sidewall codes."
+      INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "Choose a photo for your driver profile."
+      INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: "Import race days from your calendar."
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+      ENABLE_PREVIEWS: YES
+schemes:
+  GripLog:
+    build:
+      targets:
+        GripLog: all
+    run:
+      config: Debug
+    test: {}
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
