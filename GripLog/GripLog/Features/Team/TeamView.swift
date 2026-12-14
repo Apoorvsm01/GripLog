@@ -22,6 +22,7 @@ struct TeamView: View {
                 members
             }
         }
+        .glEntranceCompletes("team")
     }
 
     @ViewBuilder
@@ -46,13 +47,17 @@ struct TeamView: View {
             codeCard
             .padding(GL.s16)
             .glCardBackground()
+            .glStaggeredEntrance(index: 0, isActive: GLEntranceSession.shouldPlay("team"))
 
             SectionCaption("Members")
             GroupedCard(dividerInset: 60) {
                 memberRow(name: "\(store.profile.firstName) (you)", detail: store.profile.email, badge: "Joined", joined: true)
-                ForEach(store.teammates) { t in
+                    .glStaggeredEntrance(index: 1, isActive: GLEntranceSession.shouldPlay("team"))
+                ForEach(Array(store.teammates.enumerated()), id: \.element.id) { index, t in
                     memberRow(name: t.name, detail: t.email, badge: t.status == .joined ? "Joined" : "Invited",
                               joined: t.status == .joined)
+                        .glStaggeredEntrance(index: index + 2, isActive: GLEntranceSession.shouldPlay("team"))
+                        .transition(.glRowInsertion)
                 }
             }
         }

@@ -41,6 +41,7 @@
 		D5B8C2933A3046376EC1B8DF /* TeamView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C37662C6A98E98B211AAE6F9 /* TeamView.swift */; };
 		DFFB72C46B6790ED7ED30588 /* CarSceneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1902BC415FE007F77E08AA28 /* CarSceneView.swift */; };
 		EBD3E4A35284A0AA82B5998D /* TireSetDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11514739405B037090AB3373 /* TireSetDetailView.swift */; };
+		ECE3203B5F2161952F2D32BB /* Motion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DBA1698B85CE1E7D56C3186 /* Motion.swift */; };
 		EDAB7C5ADFB6196A9E7E3D9A /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8725D169EC17C32891F7B9BE /* Theme.swift */; };
 /* End PBXBuildFile section */
 
@@ -49,6 +50,7 @@
 		035B3E0CA79549576E2115B8 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
 		0AD0CB46A8862EA97BCE9ABB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		0DA8354FB85EC7172A16E3AC /* LogRunView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogRunView.swift; sourceTree = "<group>"; };
+		0DBA1698B85CE1E7D56C3186 /* Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motion.swift; sourceTree = "<group>"; };
 		11514739405B037090AB3373 /* TireSetDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TireSetDetailView.swift; sourceTree = "<group>"; };
 		1902BC415FE007F77E08AA28 /* CarSceneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarSceneView.swift; sourceTree = "<group>"; };
 		52670AA83D20EFDA2DAF8845 /* InviteDriversView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InviteDriversView.swift; sourceTree = "<group>"; };
@@ -102,6 +104,7 @@
 				BC691C688A54202A6CE2AF94 /* Components.swift */,
 				C366725049240C9D958FB050 /* Contrast.swift */,
 				FCF5688E090FACB59A001BD6 /* HeaderWash.swift */,
+				0DBA1698B85CE1E7D56C3186 /* Motion.swift */,
 				021CB752C4AAC06C89776EC7 /* README.md */,
 				8725D169EC17C32891F7B9BE /* Theme.swift */,
 				B89013EC1017B8AD179A8688 /* Toast.swift */,
@@ -345,6 +348,7 @@
 				635F80E483A1CB3786F74D93 /* LogRunView.swift in Sources */,
 				7DE9FA9C7C7027A485F2448E /* MainTabView.swift in Sources */,
 				85CCEA59EA723EAF82E03F30 /* Models.swift in Sources */,
+				ECE3203B5F2161952F2D32BB /* Motion.swift in Sources */,
 				4CBB07532FBAEC83C117C0B1 /* NotificationPrimerView.swift in Sources */,
 				5ACD5A78468CEFB3B0122CC9 /* NotificationsView.swift in Sources */,
 				04B40FE3A34AFAC24824429F /* OnboardingView.swift in Sources */,

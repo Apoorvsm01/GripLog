@@ -11,7 +11,7 @@ struct NotificationsView: View {
                     .padding(.top, GL.s24)
             } else {
                 GroupedCard(dividerInset: 56) {
-                    ForEach(store.notifications.sorted { $0.date > $1.date }) { n in
+                    ForEach(Array(store.notifications.sorted { $0.date > $1.date }.enumerated()), id: \.element.id) { index, n in
                         HStack(spacing: GL.s12) {
                             IconTile(n.symbol)
                             VStack(alignment: .leading, spacing: 2) {
@@ -25,10 +25,13 @@ struct NotificationsView: View {
                         .padding(.vertical, GL.s8)
                         .frame(minHeight: GL.rowMinHeight)
                         .accessibilityElement(children: .combine)
+                        .glStaggeredEntrance(index: index, isActive: GLEntranceSession.shouldPlay("notifications"))
+                        .transition(.glRowInsertion)
                     }
                 }
             }
         }
+        .glEntranceCompletes("notifications")
     }
 }
 

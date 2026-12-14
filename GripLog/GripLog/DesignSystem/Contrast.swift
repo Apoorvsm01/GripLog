@@ -120,7 +120,17 @@ enum ContrastAudit {
         Pair(name: "Chevron (secondary 75%) / white", fg: Color.glTextSecondary.opacity(0.75), bg: .glSurface, minimum: 3),
         Pair(name: "Chevron white 60% / ink", fg: .white.opacity(0.6), bg: .glInk, minimum: 3),
         Pair(name: "Accent on dark / ink (graphic)", fg: .glAccentOnDark, bg: .glInk, minimum: 3),
-        Pair(name: "Page dot inactive / grouped bg", fg: .glPageDotInactive, bg: .glBGGrouped, minimum: 3)
+        Pair(name: "Page dot inactive / grouped bg", fg: .glPageDotInactive, bg: .glBGGrouped, minimum: 3),
+        // Motion / success additions
+        Pair(name: "Success border / white", fg: .glSuccess, bg: .glSurface, minimum: 3),
+        Pair(name: "Success border / success tint", fg: .glSuccess, bg: .glSuccessTint, minimum: 3),
+        Pair(name: "Primary text / success tint", fg: .glTextPrimary, bg: .glSuccessTint, minimum: 4.5),
+        Pair(name: "Accent icon / laps minus tile", fg: .glAccentIcon, bg: .glTile, minimum: 3),
+        Pair(name: "Accent icon text / laps minus tile", fg: .glAccentIcon, bg: .glTile, minimum: 4.5),
+        Pair(name: "Laps plus glyph / button fill", fg: .glTextOnAccent, bg: .glButtonFill, minimum: 3),
+        Pair(name: "Save check ink / save fill", fg: .glTextOnAccent, bg: .glButtonFill, minimum: 4.5),
+        Pair(name: "White check / accent icon fill", fg: .white, bg: .glAccentIcon, minimum: 3),
+        Pair(name: "Danger border / white", fg: .glDanger, bg: .glSurface, minimum: 3)
     ]
 
     /// Human-readable descriptions of failing pairs. Empty when every pair meets its threshold.

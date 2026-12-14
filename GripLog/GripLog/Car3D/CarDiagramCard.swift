@@ -86,6 +86,8 @@ struct CarDiagramCard: View {
                 .font(.glStatLabel.weight(.medium))
                 .foregroundStyle(.white.opacity(0.92))
                 .fixedSize(horizontal: false, vertical: true)
+                .contentTransition(.opacity)
+                .animation(.easeInOut(duration: 0.25), value: text)
             Spacer(minLength: 0)
             if onStatusTap != nil {
                 Image(systemName: "chevron.right")

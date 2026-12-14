@@ -64,6 +64,12 @@ extension Color {
     static let glInkBottom = Color(hex: 0x1F2227)
     /// Burnt orange link text `#8A3208` ("Skip", "Save", "Not now", "Sign out"): 4.8:1 on the wash, 7.4:1 on `#F2F2F7`.
     static let glLink = Color(hex: 0x8A3208)
+    /// Tinted tile fill `#FCE7DB` (minus button of the laps counter); `glAccentIcon` glyphs on it are 4.5:1.
+    static let glTile = Color(hex: 0xFCE7DB)
+    /// Success border / glyph `#1E7A55` (5.3:1 on white, 4.7:1 on `glSuccessTint`).
+    static let glSuccess = Color(hex: 0x1E7A55)
+    /// Success fill `#E7F5EE` (`glTextPrimary` on it is 15:1).
+    static let glSuccessTint = Color(hex: 0xE7F5EE)
     /// Hairline divider colour.
     static let glDivider = Color.black.opacity(0.08)
     /// Brownish translucent status-pill background on the dark car card.

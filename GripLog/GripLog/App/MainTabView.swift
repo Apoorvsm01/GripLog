@@ -6,6 +6,9 @@ struct MainTabView: View {
     @State private var router = Router()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric(relativeTo: .body) private var tabBarClearance: CGFloat = 64
+    @State private var displayedTip: TabTip?
+    @State private var tipPresented = false
+    @State private var tipTask: Task<Void, Never>?
 
     var body: some View {
         TabView(selection: $router.selectedTab) {
@@ -50,25 +53,51 @@ struct MainTabView: View {
         return nil
     }
 
+    /// Content of the tab tip currently mounted (kept while it shrinks away).
+    private struct TabTip: Equatable {
+        let id: String, title: String, message: String, tabIndex: Int
+    }
+
+    private var pendingTip: TabTip? {
+        pendingTabTip.map { TabTip(id: $0.id, title: $0.title, message: $0.message, tabIndex: $0.tabIndex) }
+    }
+
     @ViewBuilder private var tabTip: some View {
-        if let tip = pendingTabTip {
-            GeometryReader { geo in
+        GeometryReader { geo in
+            if let tip = displayedTip {
                 let bubbleWidth = min(geo.size.width - 32, 340)
                 // Tab bar items are evenly spread across the (inset) bar; aim at the centre of the target tab.
                 let tabCenter = (geo.size.width - 32) * (Double(tip.tabIndex) + 0.5) / 4 + 16
                 let rawOffset = tabCenter - geo.size.width / 2
                 let limit = bubbleWidth / 2 - 28
-                CoachTooltip(title: tip.title, message: tip.message, arrowEdge: .bottom,
-                             arrowOffset: max(-limit, min(limit, rawOffset))) {
-                    withAnimation(reduceMotion ? nil : .smooth) { store.markTipSeen(tip.id) }
+                CoachBubble(isPresented: tipPresented, title: tip.title, message: tip.message, arrowEdge: .bottom,
+                            arrowOffset: max(-limit, min(limit, rawOffset)), width: bubbleWidth) {
+                    CoachTipGate.noteDismissal()
+                    store.markTipSeen(tip.id)
                 }
-                .frame(width: bubbleWidth)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
                 .padding(.bottom, 8)
             }
-            .safeAreaPadding(.bottom, tabBarClearance) // clear the floating tab bar
-            .transition(.opacity.combined(with: .scale(scale: 0.95, anchor: .bottom)))
-            .id(tip.id)
+        }
+        .safeAreaPadding(.bottom, tabBarClearance) // clear the floating tab bar
+        .allowsHitTesting(displayedTip != nil)
+        .onChange(of: pendingTip, initial: true) { _, _ in advanceTip() }
+    }
+
+    /// Shrinks the current tip into its arrow, then (after the shared 0.45 s gap, handled by `CoachBubble`) shows the next one.
+    private func advanceTip() {
+        tipTask?.cancel()
+        tipTask = Task { @MainActor in
+            if let current = displayedTip, current != pendingTip {
+                tipPresented = false
+                try? await Task.sleep(for: .milliseconds(260))
+                if Task.isCancelled { return }
+                displayedTip = nil
+            }
+            if displayedTip == nil, let next = pendingTip {
+                displayedTip = next
+                tipPresented = true
+            }
         }
     }
 
@@ -77,7 +106,10 @@ struct MainTabView: View {
     @ViewBuilder private func sheetContent(_ sheet: AppSheet) -> some View {
         switch sheet {
         case .addTireSet: NavigationStack { AddTireSetFlow() }
-        case .logRun: NavigationStack { LogRunView() }
+        case .logRun:
+            NavigationStack { LogRunView() }
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
         case .notificationPrimer:
             NavigationStack { NotificationPrimerView() }
                 .presentationDetents([.large])

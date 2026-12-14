@@ -67,3 +67,10 @@ State (all directly bindable, all auto-persisted): `hasSeenOnboarding isSignedIn
 - `GLScreen`: tab roots (only `trailing:`) put the title and buttons on one row; screens with `leading:` get a compact 44pt control row. The wash height follows the header. The bottom bar has an opaque background; hide secondary bar actions while typing with `.glCollapsesWithKeyboard()` (`.accessibilitySizes` to only do so at AX sizes). `@Environment(\.glKeyboardVisible)`.
 - `glAnimation(_:value:)` replaces `.animation` (skips on Reduce Motion); `GLAccessibility.announce("...")` posts a VoiceOver announcement.
 - `OnboardingView(onFinish:)`, `store.resetTips()` (Settings > Help).
+
+## Motion (Motion.swift and friends)
+- Every animation honours Reduce Motion (`@Environment(\.accessibilityReduceMotion)`): opacity-only or none.
+- `CheckmarkShape` (use with `.trim`), `.glStaggeredEntrance(index:isActive:)` + `GLEntranceSession.shouldPlay("screen")` / `.glEntranceCompletes("screen")` (list entrance, first appearance per session), `.transition(.glRowInsertion)`.
+- `CoachBubble(isPresented:...)` is the animated bubble (grows from its arrow tip); `.coachTip(..., highlight: Capsule())` also draws the faint orange ring. `CoachTipGate` spaces tips ~0.45 s apart.
+- Tokens: `glTile #FCE7DB`, `glSuccess #1E7A55`, `glSuccessTint #E7F5EE` (all in `ContrastAudit.pairs`).
+- Log a run is a `.medium/.large` sheet; the "balanced pair" laps counter and `SaveCelebration` live in `LogRunView.swift`.

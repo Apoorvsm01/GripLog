@@ -373,11 +373,14 @@ struct StatTile: View {
     let icon: String
     let label: String
     let value: String
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             IconTile(icon)
             Text(label).font(.glStatLabel).foregroundStyle(Color.glTextSecondary).padding(.top, 4)
             Text(value).font(.glStatNumber).foregroundStyle(Color.glTextPrimary)
+                .contentTransition(reduceMotion ? .opacity : .numericText())
+                .animation(reduceMotion ? .easeInOut(duration: 0.2) : .smooth, value: value)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(GL.s12)
@@ -461,19 +464,40 @@ struct ChecklistRow: View {
         }
     }
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// Outline circle that fills with the accent, pops 1.15 → 1 and draws a white check mark when `isDone` turns true.
+    private var checkCircle: some View {
+        ZStack {
+            Circle().strokeBorder(Color.glAccentIcon, lineWidth: 1.5)
+            Circle().fill(Color.glAccentIcon)
+                .scaleEffect(reduceMotion || isDone ? 1 : 0.2)
+                .opacity(isDone ? 1 : 0)
+                .animation(reduceMotion ? .easeInOut(duration: 0.2) : .spring(response: 0.35, dampingFraction: 0.7),
+                           value: isDone)
+            CheckmarkShape()
+                .trim(from: 0, to: isDone ? 1 : 0)
+                .stroke(Color.white, style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round))
+                .frame(width: 12, height: 12)
+                .animation(reduceMotion ? nil : .easeOut(duration: 0.3).delay(0.15), value: isDone)
+        }
+        .frame(width: 22, height: 22)
+        .keyframeAnimator(initialValue: 1.0, trigger: isDone) { content, scale in
+            content.scaleEffect(scale)
+        } keyframes: { _ in
+            SpringKeyframe(reduceMotion || !isDone ? 1 : 1.15, duration: 0.18, spring: .bouncy)
+            SpringKeyframe(1, duration: 0.35, spring: .bouncy)
+        }
+        .accessibilityHidden(true)
+    }
+
     private var rowBody: some View {
         HStack(spacing: GL.s12) {
-            Group {
-                if isDone {
-                    Image(systemName: "checkmark.circle.fill").foregroundStyle(Color.glAccentIcon)
-                } else {
-                    Image(systemName: "circle").foregroundStyle(Color.glAccentIcon)
-                }
-            }
-            .font(.system(size: 22))
+            checkCircle
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.subheadline.weight(.medium))
                     .foregroundStyle(isDone ? Color.glTextSecondary : Color.glTextPrimary)
+                    .animation(.easeInOut(duration: reduceMotion ? 0.2 : 0.3), value: isDone)
                     .strikethrough(isDone, color: Color.glTextSecondary)
                 if let subtitle {
                     Text(subtitle).font(.glRowSub).foregroundStyle(Color.glTextSecondary)
@@ -505,7 +529,7 @@ struct GLProgressBar: View {
                 Capsule().fill(Color.black.opacity(0.1))
                 Capsule().fill(Color.glAccentIcon)
                     .frame(width: max(0, min(1, value)) * geo.size.width)
-                    .glAnimation(.smooth, value: value)
+                    .glAnimation(.spring(response: 0.5, dampingFraction: 0.78), value: value)
             }
         }
         .frame(height: 4)

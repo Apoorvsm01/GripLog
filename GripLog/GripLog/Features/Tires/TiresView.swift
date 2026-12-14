@@ -11,11 +11,14 @@ struct TiresView: View {
     }
 
     var body: some View {
-        if store.tireSets.isEmpty {
-            emptyState
-        } else {
-            list
+        Group {
+            if store.tireSets.isEmpty {
+                emptyState
+            } else {
+                list
+            }
         }
+        .glEntranceCompletes("tires")
     }
 
     private var emptyState: some View {
@@ -48,11 +51,13 @@ struct TiresView: View {
     private var list: some View {
         GLScreen(title: "Tires", subtitle: subtitle, trailing: { TabHeaderButtons() }) {
             VStack(spacing: GL.s12) {
-                ForEach(store.tireSets) { set in
+                ForEach(Array(store.tireSets.enumerated()), id: \.element.id) { index, set in
                     NavigationLink(value: set.id) {
                         TireSetCard(set: set)
                     }
                     .buttonStyle(.plain)
+                    .glStaggeredEntrance(index: index, isActive: GLEntranceSession.shouldPlay("tires"))
+                    .transition(.glRowInsertion)
                 }
                 TextLinkButton("Add a set", weight: .regular) { router.present(.addTireSet) }
                     .padding(.top, GL.s8)

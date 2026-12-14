@@ -1,12 +1,14 @@
 import SwiftUI
-import SceneKit
+@preconcurrency import SceneKit
 
 /// Low-poly SceneKit sports car (built in code) on a transparent background.
 ///
 /// Camera is mostly top-down (≈20° tilt) with the nose pointing to the top of the view, framed so the four tires
 /// sit where `CarDiagramCard`'s FL/FR/RL/RR labels expect them (1 scene unit ≈ 50 pt at the card's 250 pt height).
 /// - `highlighted`: tires that glow in the accent colour.
-/// - `pattern`: when it changes to a non-nil value every tire hops along an arc to its mapped position and back.
+/// - `pattern`: when it changes to a non-nil value every tire lifts, travels along an arc to its mapped position and
+///   settles with a small overshoot (staggered 70 ms per tire). Reduce Motion: tires fade out and back in at the new slot.
+/// Highlighted tires breathe (emission 0.95 ↔ 0.6 over 2.2 s); with Reduce Motion the glow is steady at 0.95.
 /// The scene is built once; SwiftUI updates go through the `Coordinator`.
 struct CarSceneView: UIViewRepresentable {
     var highlighted: Set<TirePosition>
@@ -76,9 +78,11 @@ struct CarSceneView: UIViewRepresentable {
             if appliedReduceMotion != reduceMotion {
                 appliedReduceMotion = reduceMotion
                 updateSway(reduceMotion: reduceMotion)
+                if let current = appliedHighlight { updatePulse(highlighted: current, reduceMotion: reduceMotion) }
             }
             if appliedHighlight != highlighted {
                 setHighlighted(highlighted, animated: appliedHighlight != nil)
+                updatePulse(highlighted: highlighted, reduceMotion: reduceMotion)
                 appliedHighlight = highlighted
             }
             if appliedPattern != pattern || !hasApplied {
@@ -101,6 +105,31 @@ struct CarSceneView: UIViewRepresentable {
             SCNTransaction.commit()
         }
 
+        /// Slow breathing of the emissive highlight. The action lives on the ground-glow node (a tire's own actions are
+        /// cleared by a swap). Stops, and the glow stays steady at 0.95, when not highlighted / Reduce Motion is on.
+        private func updatePulse(highlighted: Set<TirePosition>, reduceMotion: Bool) {
+            for p in TirePosition.allCases {
+                guard let glow = glows[p] else { continue }
+                glow.removeAction(forKey: "pulse")
+                guard highlighted.contains(p) else { continue }
+                if reduceMotion {
+                    rubber[p]?.emission.intensity = 0.95
+                    rims[p]?.emission.intensity = 0.95
+                    continue
+                }
+                guard let tread = rubber[p], let rim = rims[p] else { continue }
+                let period: CGFloat = 2.2
+                let breathe = SCNAction.customAction(duration: period) { _, elapsed in
+                    // 0.95 at the ends, 0.6 in the middle: cosine = ease-in-out both ways.
+                    let value = 0.775 + 0.175 * cos(2 * .pi * elapsed / period)
+                    tread.emission.intensity = value
+                    rim.emission.intensity = value
+                }
+                // Start once the 0.3 s fade-in of the highlight has finished.
+                glow.runAction(.sequence([.wait(duration: 0.3), .repeatForever(breathe)]), forKey: "pulse")
+            }
+        }
+
         private func updateSway(reduceMotion: Bool) {
             carRoot.removeAction(forKey: "sway")
             if reduceMotion {
@@ -115,31 +144,74 @@ struct CarSceneView: UIViewRepresentable {
             carRoot.runAction(.repeatForever(.sequence([a, b])), forKey: "sway")
         }
 
-        /// Each tire hops along an eased arc to the slot of its mapped position, holds briefly, and comes back.
+        /// Staggered swap (70 ms per tire in FL, FR, RL, RR order, ~0.6 s each): every tire lifts a touch and grows 6%,
+        /// travels along an arc to the slot of its mapped position and settles there with a small overshoot.
+        /// Reduce Motion: no travel, the tire fades out, reappears at the new slot and fades back in (0.2 s each).
+        /// The mapping is a permutation of identical tires, so once all four have landed the nodes are silently put
+        /// back on their own slots and the scene looks exactly as it did before.
         private func play(_ pattern: RotationPattern, reduceMotion: Bool) {
             let mapping = pattern.mapping
+            resetTires()
+            scene.rootNode.removeAction(forKey: "swapReset")
+            let stagger = 0.07
+            let travel: TimeInterval = 0.6
+            var finish: TimeInterval = 0
+
             for (index, position) in TirePosition.allCases.enumerated() {
                 guard let node = tireNodes[position], let destination = mapping[position] else { continue }
-                node.removeAllActions()
                 let start = Self.slot(position)
                 let end = Self.slot(destination)
-                // Different heights per tire so crossing arcs never intersect each other or the body.
-                let lift: Float = reduceMotion ? 0 : 1.2 + 0.3 * Float(index)
+                let delay = stagger * Double(index)
 
-                func leg(from a: SCNVector3, to b: SCNVector3, duration: TimeInterval) -> SCNAction {
-                    SCNAction.customAction(duration: duration) { node, elapsed in
-                        let t = Float(min(1, max(0, elapsed / CGFloat(duration))))
-                        let e = t * t * (3 - 2 * t) // smoothstep ease in/out
-                        node.position = SCNVector3(
-                            a.x + (b.x - a.x) * e,
-                            a.y + (b.y - a.y) * e + lift * sin(.pi * e),
-                            a.z + (b.z - a.z) * e)
-                    }
+                if reduceMotion {
+                    let swap = SCNAction.sequence([
+                        .fadeOut(duration: 0.2),
+                        .run { $0.position = end },
+                        .fadeIn(duration: 0.2)
+                    ])
+                    node.runAction(.sequence([.wait(duration: delay), swap]), forKey: "rotate")
+                    finish = max(finish, delay + 0.4)
+                    continue
                 }
-                let out = leg(from: start, to: end, duration: reduceMotion ? 0.3 : 0.8)
-                let back = leg(from: end, to: start, duration: reduceMotion ? 0.3 : 0.7)
-                let settle = SCNAction.run { $0.position = start }
-                node.runAction(.sequence([out, .wait(duration: 0.45), back, settle]), forKey: "rotate")
+
+                // Different arc heights per tire so crossing paths never intersect each other or the body.
+                let arc: Float = 1.2 + 0.3 * Float(index)
+                let lift = SCNAction.customAction(duration: travel) { node, elapsed in
+                    let t = Float(min(1, max(0, elapsed / CGFloat(travel))))
+                    // easeOutBack: reaches the slot, overshoots ~4% and settles.
+                    let c1: Float = 1.1, c3: Float = c1 + 1
+                    let back = 1 + c3 * pow(t - 1, 3) + c1 * pow(t - 1, 2)
+                    // Plain smoothstep drives the arc so the hop never dips below the start height.
+                    let smooth = t * t * (3 - 2 * t)
+                    let hump = sin(.pi * t)
+                    node.position = SCNVector3(
+                        start.x + (end.x - start.x) * back,
+                        start.y + (end.y - start.y) * back + 0.08 * hump + arc * sin(.pi * smooth),
+                        start.z + (end.z - start.z) * back)
+                    let s = 1 + 0.06 * hump
+                    node.scale = SCNVector3(s, s, s)
+                }
+                node.runAction(.sequence([
+                    .wait(duration: delay),
+                    lift,
+                    .run { $0.position = end; $0.scale = SCNVector3(1, 1, 1) }
+                ]), forKey: "rotate")
+                finish = max(finish, delay + travel)
+            }
+            scene.rootNode.runAction(.sequence([
+                .wait(duration: finish + 0.05),
+                .run { [weak self] _ in Task { @MainActor in self?.resetTires() } }
+            ]), forKey: "swapReset")
+        }
+
+        /// Puts every tire back on its own slot (invisible when all four tires have just swapped).
+        private func resetTires() {
+            for position in TirePosition.allCases {
+                guard let node = tireNodes[position] else { continue }
+                node.removeAction(forKey: "rotate")
+                node.position = Self.slot(position)
+                node.scale = SCNVector3(1, 1, 1)
+                node.opacity = 1
             }
         }
 

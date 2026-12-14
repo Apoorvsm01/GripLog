@@ -23,6 +23,7 @@ struct EventsView: View {
         .sheet(isPresented: $showImport) {
             NavigationStack { ImportCalendarSheet() }
         }
+        .glEntranceCompletes("events")
     }
 
     private var addButton: some View {
@@ -46,22 +47,24 @@ struct EventsView: View {
         VStack(alignment: .leading, spacing: GL.s12) {
             if !store.upcomingEvents.isEmpty {
                 SectionCaption("Upcoming")
-                eventList(store.upcomingEvents)
+                eventList(store.upcomingEvents, startIndex: 0)
             }
             if !store.pastEvents.isEmpty {
                 SectionCaption("Past").padding(.top, GL.s8)
-                eventList(store.pastEvents)
+                eventList(store.pastEvents, startIndex: store.upcomingEvents.count)
             }
             TextLinkButton("Import from Calendar") { showImport = true }
         }
     }
 
-    private func eventList(_ events: [RaceEvent]) -> some View {
+    private func eventList(_ events: [RaceEvent], startIndex: Int) -> some View {
         VStack(spacing: GL.s8) {
-            ForEach(events) { event in
+            ForEach(Array(events.enumerated()), id: \.element.id) { index, event in
                 EventCard(event: event) {
                     withAnimation(reduceMotion ? nil : .default) { store.deleteEvent(id: event.id) }
                 }
+                .glStaggeredEntrance(index: startIndex + index, isActive: GLEntranceSession.shouldPlay("events"))
+                .transition(.glRowInsertion)
             }
         }
     }
