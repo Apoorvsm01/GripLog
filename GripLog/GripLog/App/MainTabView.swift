@@ -1,0 +1,91 @@
+import SwiftUI
+
+/// Native iOS 26 tab bar + global sheet presentation + the two tab-pointing home coach tips.
+struct MainTabView: View {
+    @Environment(AppStore.self) private var store
+    @State private var router = Router()
+
+    var body: some View {
+        TabView(selection: $router.selectedTab) {
+            Tab("Home", systemImage: "house.fill", value: AppTab.home) {
+                NavigationStack { HomeView() }
+            }
+            Tab("Tires", systemImage: "tire", value: AppTab.tires) {
+                NavigationStack { TiresView() }
+            }
+            Tab("Events", systemImage: "calendar", value: AppTab.events) {
+                NavigationStack { EventsView() }
+            }
+            Tab("Team", systemImage: "person.2.fill", value: AppTab.team) {
+                NavigationStack { TeamView() }
+            }
+        }
+        .tint(.glAccent)
+        .environment(router)
+        .overlay(alignment: .bottom) { tabTip }
+        .sheet(item: $router.sheet) { sheet in
+            sheetContent(sheet)
+                .environment(store)
+                .environment(router)
+        }
+    }
+
+    // MARK: Tab-pointing tips (owned here because they point at native tab bar items)
+
+    /// Which tab-pointing tip to show on Home, in order: invite team → add event.
+    private var pendingTabTip: (id: String, title: String, message: String, tabIndex: Int)? {
+        guard router.selectedTab == .home, router.sheet == nil, store.isTipSeen(TipID.addSet) else { return nil }
+        if !store.isTipSeen(TipID.inviteTeam) {
+            return (TipID.inviteTeam, "Invite your team",
+                    "Share a code so your drivers see the same tires and runs.", 3)
+        }
+        if !store.isTipSeen(TipID.addEvent) {
+            return (TipID.addEvent, "Add your first event",
+                    "Group runs by race day to compare sets and conditions.", 2)
+        }
+        return nil
+    }
+
+    @ViewBuilder private var tabTip: some View {
+        if let tip = pendingTabTip {
+            GeometryReader { geo in
+                let bubbleWidth = min(geo.size.width - 32, 340)
+                // Tab bar items are evenly spread across the (inset) bar; aim at the centre of the target tab.
+                let tabCenter = (geo.size.width - 32) * (Double(tip.tabIndex) + 0.5) / 4 + 16
+                let rawOffset = tabCenter - geo.size.width / 2
+                let limit = bubbleWidth / 2 - 28
+                CoachTooltip(title: tip.title, message: tip.message, arrowEdge: .bottom,
+                             arrowOffset: max(-limit, min(limit, rawOffset))) {
+                    withAnimation(.smooth) { store.markTipSeen(tip.id) }
+                }
+                .frame(width: bubbleWidth)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
+                .padding(.bottom, 8)
+            }
+            .safeAreaPadding(.bottom, 64) // clear the floating tab bar
+            .transition(.opacity.combined(with: .scale(scale: 0.95, anchor: .bottom)))
+            .id(tip.id)
+        }
+    }
+
+    // MARK: Sheets
+
+    @ViewBuilder private func sheetContent(_ sheet: AppSheet) -> some View {
+        switch sheet {
+        case .addTireSet: NavigationStack { AddTireSetFlow() }
+        case .logRun: NavigationStack { LogRunView() }
+        case .notificationPrimer:
+            NavigationStack { NotificationPrimerView() }
+                .presentationDetents([.large])
+        case .settings: NavigationStack { SettingsView() }
+        case .notifications: NavigationStack { NotificationsView() }
+        case .rotate(let id): NavigationStack { RotateTiresView(setID: id) }
+        case .addEvent: NavigationStack { AddEventView() }
+        case .inviteDrivers: NavigationStack { InviteDriversView() }
+        case .joinTeam: NavigationStack { JoinTeamView() }
+        case .editProfile: NavigationStack { CarProfileView(isEditing: true) }
+        }
+    }
+}
+
+#Preview { MainTabView().environment(AppStore.previewEmpty) }

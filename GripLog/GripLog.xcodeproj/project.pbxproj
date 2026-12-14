@@ -7,24 +7,112 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		04B40FE3A34AFAC24824429F /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82331210713CCD20D5BAAC9B /* OnboardingView.swift */; };
+		1788E540A1E8FA4D118CE38F /* AddEventView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B918228A8397C3BC8732E6BF /* AddEventView.swift */; };
+		217A62DECD754FF3E62CF079 /* JoinTeamView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEDE476766F235F9809EBD92 /* JoinTeamView.swift */; };
+		2E7A79C00CE9B2912A71FDF1 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 889449D57410F74D1FAC336D /* HomeView.swift */; };
 		339301BC8F76DBECF231CEC4 /* GripLogApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 921E2F23A04C9905C235D1D5 /* GripLogApp.swift */; };
+		35147E2E688B0F8871A51128 /* InviteDriversView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52670AA83D20EFDA2DAF8845 /* InviteDriversView.swift */; };
+		3C32D7893B0B365DD807EF91 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D034735E4ABD8271F1DA956C /* SettingsView.swift */; };
+		3DBFB5FF68A1440EB75874E0 /* CoachTooltip.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA89606DBE7BFD2FA4E78140 /* CoachTooltip.swift */; };
+		44C40470949A253E3D1EEFDB /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC691C688A54202A6CE2AF94 /* Components.swift */; };
+		466A63DF5C36948E688D6319 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = F073B3FF7F2722525680B44F /* Persistence.swift */; };
+		4CBB07532FBAEC83C117C0B1 /* NotificationPrimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 561FBB676918270293603B91 /* NotificationPrimerView.swift */; };
+		5070F2466534FF1892A03051 /* Toast.swift in Sources */ = {isa = PBXBuildFile; fileRef = B89013EC1017B8AD179A8688 /* Toast.swift */; };
+		57083435F04E38621A76F45E /* HeaderWash.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCF5688E090FACB59A001BD6 /* HeaderWash.swift */; };
+		5ACD5A78468CEFB3B0122CC9 /* NotificationsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 870E25AF12FC74AE2C379D93 /* NotificationsView.swift */; };
+		635F80E483A1CB3786F74D93 /* LogRunView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DA8354FB85EC7172A16E3AC /* LogRunView.swift */; };
+		68733BA94804C305DD41F32F /* TiresView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10BA118803FF5BB1D0E914D /* TiresView.swift */; };
+		6B370B4A460774191FDE3FBC /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 035B3E0CA79549576E2115B8 /* AppStore.swift */; };
+		71A755B5D2936FD4F7EE52C2 /* AddTireSetFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF0EB1DA1EC42B7B05E1C89C /* AddTireSetFlow.swift */; };
+		739239772CE477EE89723BE7 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 021CB752C4AAC06C89776EC7 /* README.md */; };
+		7DE9FA9C7C7027A485F2448E /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F157C7C7AE4AAC7C285466E2 /* MainTabView.swift */; };
 		82AF5B912711CFFF075F96D5 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 877F053AF7BF8345998AC491 /* RootView.swift */; };
+		85CCEA59EA723EAF82E03F30 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E351933DD013CF6C48FC7E6 /* Models.swift */; };
 		869836C79C83CF66BEEF022A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0AD0CB46A8862EA97BCE9ABB /* Assets.xcassets */; };
+		8B10FA7DED485960A1F96A2A /* CarDiagramCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 795A82AD4A4AAB990B1A4A50 /* CarDiagramCard.swift */; };
+		9BC09C1FFA1092A4B4038D98 /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B73BD5BB2BDCE7163BF7251A /* SignInView.swift */; };
+		9FF6E134FD543FA880800B79 /* CreateAccountView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC472430D31B66F50E654C08 /* CreateAccountView.swift */; };
+		B8CCEA94E591B40AF1E956DA /* CarProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DB4CB653FB4E7E7351C8859 /* CarProfileView.swift */; };
+		C34041C8CE60D65BC4642660 /* RotateTiresView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A56A0E0C812F4F2B9BCB2918 /* RotateTiresView.swift */; };
+		C63AD98E016206B6616421CB /* Router.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A897AC390C74231307107DE /* Router.swift */; };
+		C9A36F5C2C3010D405CAA073 /* EventsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D50F7DDB15FB5B9F996F4E3 /* EventsView.swift */; };
+		D5B8C2933A3046376EC1B8DF /* TeamView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C37662C6A98E98B211AAE6F9 /* TeamView.swift */; };
+		DFFB72C46B6790ED7ED30588 /* CarSceneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1902BC415FE007F77E08AA28 /* CarSceneView.swift */; };
+		EBD3E4A35284A0AA82B5998D /* TireSetDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11514739405B037090AB3373 /* TireSetDetailView.swift */; };
+		EDAB7C5ADFB6196A9E7E3D9A /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8725D169EC17C32891F7B9BE /* Theme.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		021CB752C4AAC06C89776EC7 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		035B3E0CA79549576E2115B8 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
 		0AD0CB46A8862EA97BCE9ABB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0DA8354FB85EC7172A16E3AC /* LogRunView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogRunView.swift; sourceTree = "<group>"; };
+		11514739405B037090AB3373 /* TireSetDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TireSetDetailView.swift; sourceTree = "<group>"; };
+		1902BC415FE007F77E08AA28 /* CarSceneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarSceneView.swift; sourceTree = "<group>"; };
+		52670AA83D20EFDA2DAF8845 /* InviteDriversView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InviteDriversView.swift; sourceTree = "<group>"; };
+		561FBB676918270293603B91 /* NotificationPrimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationPrimerView.swift; sourceTree = "<group>"; };
+		6DB4CB653FB4E7E7351C8859 /* CarProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarProfileView.swift; sourceTree = "<group>"; };
+		795A82AD4A4AAB990B1A4A50 /* CarDiagramCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarDiagramCard.swift; sourceTree = "<group>"; };
+		7D50F7DDB15FB5B9F996F4E3 /* EventsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventsView.swift; sourceTree = "<group>"; };
+		82331210713CCD20D5BAAC9B /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		870E25AF12FC74AE2C379D93 /* NotificationsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationsView.swift; sourceTree = "<group>"; };
+		8725D169EC17C32891F7B9BE /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		877F053AF7BF8345998AC491 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		889449D57410F74D1FAC336D /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		8E351933DD013CF6C48FC7E6 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		921E2F23A04C9905C235D1D5 /* GripLogApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GripLogApp.swift; sourceTree = "<group>"; };
+		9A897AC390C74231307107DE /* Router.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Router.swift; sourceTree = "<group>"; };
+		A10BA118803FF5BB1D0E914D /* TiresView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TiresView.swift; sourceTree = "<group>"; };
+		A56A0E0C812F4F2B9BCB2918 /* RotateTiresView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RotateTiresView.swift; sourceTree = "<group>"; };
+		AA89606DBE7BFD2FA4E78140 /* CoachTooltip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachTooltip.swift; sourceTree = "<group>"; };
+		AEDE476766F235F9809EBD92 /* JoinTeamView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoinTeamView.swift; sourceTree = "<group>"; };
+		B73BD5BB2BDCE7163BF7251A /* SignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
+		B89013EC1017B8AD179A8688 /* Toast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Toast.swift; sourceTree = "<group>"; };
+		B918228A8397C3BC8732E6BF /* AddEventView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddEventView.swift; sourceTree = "<group>"; };
+		BC691C688A54202A6CE2AF94 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
+		C37662C6A98E98B211AAE6F9 /* TeamView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamView.swift; sourceTree = "<group>"; };
+		CC472430D31B66F50E654C08 /* CreateAccountView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateAccountView.swift; sourceTree = "<group>"; };
+		D034735E4ABD8271F1DA956C /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		DAF3E4EC5720ACE4EBE856EF /* GripLog.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GripLog.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DF0EB1DA1EC42B7B05E1C89C /* AddTireSetFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTireSetFlow.swift; sourceTree = "<group>"; };
+		F073B3FF7F2722525680B44F /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
+		F157C7C7AE4AAC7C285466E2 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		FCF5688E090FACB59A001BD6 /* HeaderWash.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeaderWash.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		0911B878E4C3F8A80D4A23F4 /* Tires */ = {
+			isa = PBXGroup;
+			children = (
+				DF0EB1DA1EC42B7B05E1C89C /* AddTireSetFlow.swift */,
+				A56A0E0C812F4F2B9BCB2918 /* RotateTiresView.swift */,
+				11514739405B037090AB3373 /* TireSetDetailView.swift */,
+				A10BA118803FF5BB1D0E914D /* TiresView.swift */,
+			);
+			path = Tires;
+			sourceTree = "<group>";
+		};
+		1A4B16A8CAE42BE4754F10A5 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				AA89606DBE7BFD2FA4E78140 /* CoachTooltip.swift */,
+				BC691C688A54202A6CE2AF94 /* Components.swift */,
+				FCF5688E090FACB59A001BD6 /* HeaderWash.swift */,
+				021CB752C4AAC06C89776EC7 /* README.md */,
+				8725D169EC17C32891F7B9BE /* Theme.swift */,
+				B89013EC1017B8AD179A8688 /* Toast.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
 		2968385BD8AA7791C7A219D6 /* App */ = {
 			isa = PBXGroup;
 			children = (
 				921E2F23A04C9905C235D1D5 /* GripLogApp.swift */,
+				F157C7C7AE4AAC7C285466E2 /* MainTabView.swift */,
 				877F053AF7BF8345998AC491 /* RootView.swift */,
+				9A897AC390C74231307107DE /* Router.swift */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -34,7 +122,10 @@
 			children = (
 				0AD0CB46A8862EA97BCE9ABB /* Assets.xcassets */,
 				2968385BD8AA7791C7A219D6 /* App */,
+				9EF80D932797D37339A8C4F5 /* Car3D */,
+				1A4B16A8CAE42BE4754F10A5 /* DesignSystem */,
 				5E44372448A655DE2BF34EE7 /* Features */,
+				EDBB299C02D8AD802AD7627E /* Model */,
 			);
 			path = GripLog;
 			sourceTree = "<group>";
@@ -47,9 +138,26 @@
 			);
 			sourceTree = "<group>";
 		};
+		3B11C2DC371170B3E33A2B4E /* Notifications */ = {
+			isa = PBXGroup;
+			children = (
+				870E25AF12FC74AE2C379D93 /* NotificationsView.swift */,
+			);
+			path = Notifications;
+			sourceTree = "<group>";
+		};
 		5E44372448A655DE2BF34EE7 /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				851093275B0C52CC93D4EC4D /* Auth */,
+				CCD0F79CC339A1A6A591DC7E /* Events */,
+				B921CAD1E9AD3FF5C868F54A /* Home */,
+				B72BC27F6F4C971748DBD5A4 /* LogRun */,
+				3B11C2DC371170B3E33A2B4E /* Notifications */,
+				D214836BE648A31293C712E7 /* Onboarding */,
+				DA25685AFD0AF7D5333BF894 /* Settings */,
+				CF0E68D02740A89F90B79660 /* Team */,
+				0911B878E4C3F8A80D4A23F4 /* Tires */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -60,6 +168,87 @@
 				DAF3E4EC5720ACE4EBE856EF /* GripLog.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		851093275B0C52CC93D4EC4D /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				6DB4CB653FB4E7E7351C8859 /* CarProfileView.swift */,
+				CC472430D31B66F50E654C08 /* CreateAccountView.swift */,
+				B73BD5BB2BDCE7163BF7251A /* SignInView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		9EF80D932797D37339A8C4F5 /* Car3D */ = {
+			isa = PBXGroup;
+			children = (
+				795A82AD4A4AAB990B1A4A50 /* CarDiagramCard.swift */,
+				1902BC415FE007F77E08AA28 /* CarSceneView.swift */,
+			);
+			path = Car3D;
+			sourceTree = "<group>";
+		};
+		B72BC27F6F4C971748DBD5A4 /* LogRun */ = {
+			isa = PBXGroup;
+			children = (
+				0DA8354FB85EC7172A16E3AC /* LogRunView.swift */,
+				561FBB676918270293603B91 /* NotificationPrimerView.swift */,
+			);
+			path = LogRun;
+			sourceTree = "<group>";
+		};
+		B921CAD1E9AD3FF5C868F54A /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				889449D57410F74D1FAC336D /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		CCD0F79CC339A1A6A591DC7E /* Events */ = {
+			isa = PBXGroup;
+			children = (
+				B918228A8397C3BC8732E6BF /* AddEventView.swift */,
+				7D50F7DDB15FB5B9F996F4E3 /* EventsView.swift */,
+			);
+			path = Events;
+			sourceTree = "<group>";
+		};
+		CF0E68D02740A89F90B79660 /* Team */ = {
+			isa = PBXGroup;
+			children = (
+				52670AA83D20EFDA2DAF8845 /* InviteDriversView.swift */,
+				AEDE476766F235F9809EBD92 /* JoinTeamView.swift */,
+				C37662C6A98E98B211AAE6F9 /* TeamView.swift */,
+			);
+			path = Team;
+			sourceTree = "<group>";
+		};
+		D214836BE648A31293C712E7 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				82331210713CCD20D5BAAC9B /* OnboardingView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		DA25685AFD0AF7D5333BF894 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				D034735E4ABD8271F1DA956C /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		EDBB299C02D8AD802AD7627E /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				035B3E0CA79549576E2115B8 /* AppStore.swift */,
+				8E351933DD013CF6C48FC7E6 /* Models.swift */,
+				F073B3FF7F2722525680B44F /* Persistence.swift */,
+			);
+			path = Model;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -123,6 +312,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				869836C79C83CF66BEEF022A /* Assets.xcassets in Resources */,
+				739239772CE477EE89723BE7 /* README.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -133,8 +323,38 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1788E540A1E8FA4D118CE38F /* AddEventView.swift in Sources */,
+				71A755B5D2936FD4F7EE52C2 /* AddTireSetFlow.swift in Sources */,
+				6B370B4A460774191FDE3FBC /* AppStore.swift in Sources */,
+				8B10FA7DED485960A1F96A2A /* CarDiagramCard.swift in Sources */,
+				B8CCEA94E591B40AF1E956DA /* CarProfileView.swift in Sources */,
+				DFFB72C46B6790ED7ED30588 /* CarSceneView.swift in Sources */,
+				3DBFB5FF68A1440EB75874E0 /* CoachTooltip.swift in Sources */,
+				44C40470949A253E3D1EEFDB /* Components.swift in Sources */,
+				9FF6E134FD543FA880800B79 /* CreateAccountView.swift in Sources */,
+				C9A36F5C2C3010D405CAA073 /* EventsView.swift in Sources */,
 				339301BC8F76DBECF231CEC4 /* GripLogApp.swift in Sources */,
+				57083435F04E38621A76F45E /* HeaderWash.swift in Sources */,
+				2E7A79C00CE9B2912A71FDF1 /* HomeView.swift in Sources */,
+				35147E2E688B0F8871A51128 /* InviteDriversView.swift in Sources */,
+				217A62DECD754FF3E62CF079 /* JoinTeamView.swift in Sources */,
+				635F80E483A1CB3786F74D93 /* LogRunView.swift in Sources */,
+				7DE9FA9C7C7027A485F2448E /* MainTabView.swift in Sources */,
+				85CCEA59EA723EAF82E03F30 /* Models.swift in Sources */,
+				4CBB07532FBAEC83C117C0B1 /* NotificationPrimerView.swift in Sources */,
+				5ACD5A78468CEFB3B0122CC9 /* NotificationsView.swift in Sources */,
+				04B40FE3A34AFAC24824429F /* OnboardingView.swift in Sources */,
+				466A63DF5C36948E688D6319 /* Persistence.swift in Sources */,
 				82AF5B912711CFFF075F96D5 /* RootView.swift in Sources */,
+				C34041C8CE60D65BC4642660 /* RotateTiresView.swift in Sources */,
+				C63AD98E016206B6616421CB /* Router.swift in Sources */,
+				3C32D7893B0B365DD807EF91 /* SettingsView.swift in Sources */,
+				9BC09C1FFA1092A4B4038D98 /* SignInView.swift in Sources */,
+				D5B8C2933A3046376EC1B8DF /* TeamView.swift in Sources */,
+				EDAB7C5ADFB6196A9E7E3D9A /* Theme.swift in Sources */,
+				EBD3E4A35284A0AA82B5998D /* TireSetDetailView.swift in Sources */,
+				68733BA94804C305DD41F32F /* TiresView.swift in Sources */,
+				5070F2466534FF1892A03051 /* Toast.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
