@@ -87,19 +87,23 @@ private struct CoachTipModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .overlay(alignment: arrowEdge == .top ? .bottom : .top) {
-                if showing {
-                    CoachTooltip(title: title, message: message, arrowEdge: arrowEdge, arrowOffset: arrowOffset) {
-                        withAnimation(.smooth) { store.markTipSeen(id) }
-                        onDismiss?()
+                // The alignment guide must sit on a view that always exists; on a
+                // conditional child SwiftUI ignores it and the bubble covers the host.
+                ZStack {
+                    if showing {
+                        CoachTooltip(title: title, message: message, arrowEdge: arrowEdge, arrowOffset: arrowOffset) {
+                            withAnimation(.smooth) { store.markTipSeen(id) }
+                            onDismiss?()
+                        }
+                        .frame(width: width)
+                        .transition(.scale(scale: 0.92, anchor: arrowEdge == .top ? .top : .bottom).combined(with: .opacity))
                     }
-                    .frame(width: width)
-                    // Place the bubble just outside the host view.
-                    .alignmentGuide(arrowEdge == .top ? .bottom : .top) { d in
-                        arrowEdge == .top ? d[.top] - 10 : d[.bottom] + 10
-                    }
-                    .transition(.scale(scale: 0.92, anchor: arrowEdge == .top ? .top : .bottom).combined(with: .opacity))
-                    .zIndex(100)
                 }
+                // Place the bubble just outside the host view.
+                .alignmentGuide(arrowEdge == .top ? .bottom : .top) { d in
+                    arrowEdge == .top ? d[.top] - 10 : d[.bottom] + 10
+                }
+                .zIndex(100)
             }
             .zIndex(showing ? 100 : 0)
             .animation(.smooth, value: showing)
