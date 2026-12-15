@@ -80,7 +80,7 @@
 		C37662C6A98E98B211AAE6F9 /* TeamView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamView.swift; sourceTree = "<group>"; };
 		CC472430D31B66F50E654C08 /* CreateAccountView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateAccountView.swift; sourceTree = "<group>"; };
 		D034735E4ABD8271F1DA956C /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
-		DAF3E4EC5720ACE4EBE856EF /* GripLog.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GripLog.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DAF3E4EC5720ACE4EBE856EF /* GripLog.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GripLog.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DF0EB1DA1EC42B7B05E1C89C /* AddTireSetFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTireSetFlow.swift; sourceTree = "<group>"; };
 		F073B3FF7F2722525680B44F /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
 		F157C7C7AE4AAC7C285466E2 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
@@ -291,7 +291,6 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					C39142BEB2D9ADE4732B07ED = {
-						DevelopmentTeam = THSAJS92MA;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -443,7 +442,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = THSAJS92MA;
+				DEVELOPMENT_TEAM = 99FQQ2YRQF;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = GripLog;
@@ -457,7 +456,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.apoorv.GripLog;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zuzu.GripLog;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -471,7 +470,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = THSAJS92MA;
+				DEVELOPMENT_TEAM = 99FQQ2YRQF;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = GripLog;
@@ -485,7 +484,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.apoorv.GripLog;
+				PRODUCT_BUNDLE_IDENTIFIER = com.zuzu.GripLog;
 				SDKROOT = iphoneos;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
