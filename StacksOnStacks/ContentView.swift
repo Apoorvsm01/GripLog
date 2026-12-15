@@ -1,61 +1,69 @@
 //
-//  ContentView.swift
+//  ContentView2.swift
 //  StacksOnStacks
 //
 //  Created by Apoorv Mahajan on 12/11/26.
 //
 
 import SwiftUI
-import SwiftData
 
 struct ContentView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
-
     var body: some View {
-        NavigationSplitView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
-                    }
-                }
-                .onDelete(perform: deleteItems)
+        VStack{
+            VStack (alignment: .leading, spacing:12)
+            {
+                Circle()
+                    .frame(width: 15, alignment: .topTrailing)
+                    .foregroundColor(.purple)
             }
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
+            .padding()
+            .frame(width: 400, alignment: .trailing)
+//            .border(.black, width: 2)
+            
+            Spacer()
+            
+            VStack{
+                HStack {
+                    Circle()
+                    Circle()
+                    
                 }
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
-                    }
+                Circle()
+            }
+            
+            
+            
+            
+            
+            
+            
+            HStack{
+                ZStack{
+                    Circle()
+                        .foregroundColor(.red)
+                        .frame(width: 200)
+                    Circle()
+                        .foregroundColor(.green)
+                        .frame(width:100)
                 }
+                ZStack{
+                    Circle()
+                        .foregroundColor(.yellow)
+                        .frame(width: 200)
+                    Circle()
+                        .foregroundColor(.blue)
+                        .frame(width: 100)
+                }
+                
             }
-        } detail: {
-            Text("Select an item")
-        }
-    }
-
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
-        }
-    }
-
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
-            }
+            .frame(width: 250)
+            .padding()
+            Spacer()
+            
         }
     }
 }
 
 #Preview {
     ContentView()
-        .modelContainer(for: Item.self, inMemory: true)
 }
