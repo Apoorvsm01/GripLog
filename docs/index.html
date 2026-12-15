@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build GripLog's Home screen: SwiftUI for beginners</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F2F2F7;color:#1C1C1E;font:17px/1.5 -apple-system,system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:32px 16px 64px}h1{font-size:32px;line-height:1.15;margin:0 0 8px}h2{margin:0 0 4px}p{margin:8px 0}a{color:#8A3208}
+section{background:#fff;border-radius:22px;padding:22px;margin-top:20px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0}
+pre{margin:0;background:#2B2F36;color:#fff;border-radius:14px;padding:16px;overflow:auto;font:14px/1.6 ui-monospace,Menlo,monospace}pre b{color:#FF9A5C;font-weight:400}
+.p{background:#F2F2F7;border-radius:14px;min-height:170px;display:flex;align-items:center;justify-content:center;padding:14px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid #86898F;background:#fff;color:#1C1C1E;margin:0 6px 6px 0;cursor:pointer}button[aria-pressed=true]{background:#2B2F36;color:#fff}
+button:focus-visible{outline:3px solid #B5470C;outline-offset:2px}.o{background:#EB7B3A;border:0;margin:0}.v{display:flex;gap:10px;align-items:center}.r{font-weight:600;min-height:26px}
+.b{background:#EB7B3A;width:56px;height:56px;border-radius:10px;display:grid;place-items:center}
+</style></head><body><main>
+<h1>Build GripLog's Home screen</h1><p>You know VStack, HStack, ZStack and a few modifiers. Six short lessons add the rest. Tap the buttons: the code and the preview change together.</p><div id="L"></div>
+<section><h2>Put it together</h2><p>In Xcode, make a new iOS App project, replace everything in ContentView.swift with this, and open the preview.</p><button id="cp">Copy code</button><pre id="final">import SwiftUI
+
+struct ContentView: View {
+    @State private var laps = 1
+    @State private var runs: [Int] = []
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Text("Home").font(.largeTitle).bold()
+            if runs.isEmpty {
+                Text("No runs yet")
+            } else {
+                LapsChart(runs: runs)
+            }
+            Spacer()
+            HStack(spacing: 30) {
+                Button("-") { if laps > 1 { laps -= 1 } }
+                Text("\(laps)").font(.largeTitle)
+                Button("+") { laps += 1 }
+            }
+            Button("Log run") { runs.append(laps) }
+                .buttonStyle(.borderedProminent)
+        }
+        .padding()
+    }
+}
+
+struct LapsChart: View {
+    let runs: [Int]
+
+    var body: some View {
+        HStack(alignment: .bottom) {
+            ForEach(runs.indices, id: \.self) { i in
+                Rectangle()
+                    .fill(.orange)
+                    .frame(width: 12, height: CGFloat(runs[i]) * 8)
+            }
+        }
+    }
+}
+
+#Preview { ContentView() }</pre><p><strong>Try next:</strong> make the bars blue, stop laps going above 20, or add an Undo button with <code>runs.removeLast()</code> (only when runs isn't empty).</p>
+<p>Then read the real files: <a href="https://github.com/Apoorvsm01/GripLog/tree/main/GripLog/GripLog/Features/Home">GripLog's Home folder</a>. They use the same six ideas, plus extras you can skip for now.</p></section>
+</main><script>
+const B='<div class="b">',bx=d=>`<div style="display:flex;flex-direction:${d};gap:8px">${B}1</div>${B}2</div>${B}3</div></div>`,
+bars=n=>`<div class="v" style="align-items:flex-end">${[3,6,4,8,5].slice(0,n).map(h=>`<div style="width:14px;height:${h*12}px;background:#EB7B3A"></div>`).join('')}</div>`;
+let n=1;
+// t title, w explanation, o options [label, code, preview], q question, a answers (first is right), y why
+const D=[
+{t:'1. Stacks are the skeleton',w:'A screen is stacks inside stacks. Home is one VStack: setup row, then the dark card.',o:[['VStack','<b>VStack</b> {\n    Box(1)\n    Box(2)\n    Box(3)\n}',bx('column')],['HStack','<b>HStack</b> {\n    Box(1)\n    Box(2)\n    Box(3)\n}',bx('row')],['ZStack','<b>ZStack</b> {\n    Box(1)\n    Box(2)\n    Box(3)\n}',B+'3</div>']],q:'In the ZStack, why do you only see 3?',a:['The last view sits on top','ZStack deletes views'],y:'All three are there, with 3 in front.'},
+{t:'2. Modifier order matters',w:'Each modifier wraps whatever came before it, like putting a gift in a box.',o:[['Padding first','Text("Log run")\n    <b>.padding()</b>\n    .background(.orange)','<span style="background:#EB7B3A;padding:16px">Log run</span>'],['Background first','Text("Log run")\n    .background(.orange)\n    <b>.padding()</b>','<span style="padding:16px"><span style="background:#EB7B3A">Log run</span></span>']],q:'You want a roomy orange button. Which goes first?',a:['.padding()','.background()'],y:'The colour then covers the space you added.'},
+{t:'3. @State remembers',w:'A value marked @State can change, and SwiftUI redraws the screen when it does. This is the lap counter. Tap + and −.',o:[['With @State','<b>@State private var</b> laps = 1\n\nHStack {\n    Button("-") { laps -= 1 }\n    Text("\\(laps)")\n    Button("+") { laps += 1 }\n}','C'],['Without @State','<b>var</b> laps = 1\n\nButton("+") { laps += 1 }','<span>Xcode shows an error: a view can\'t change its own plain variables.</span>']],q:'What happens when a @State value changes?',a:['The view redraws','You must refresh it yourself'],y:'You change the value and SwiftUI updates the screen.'},
+{t:'4. if shows or hides views',w:'You can write if inside a stack. Home only shows the lap panel once you have a tire set.',o:[['hasSet = true','<b>if hasSet</b> {\n    LapDock()\n}','<span style="background:#EB7B3A;padding:14px 30px;border-radius:24px">Log run</span>'],['hasSet = false','<b>if hasSet</b> {\n    LapDock()\n}','<span>(nothing here)</span>']],q:'hasSet is false. Where is LapDock?',a:['Not on screen at all','There, but invisible'],y:'SwiftUI leaves it out, so it takes no space.'},
+{t:'5. ForEach repeats a view',w:'Give ForEach a list and it makes one view per item. The laps-per-run chart is an HStack of rectangles.',o:[1,3,5].map(k=>[k+(k>1?' runs':' run'),`let runs = [${[3,6,4,8,5].slice(0,k).join(', ')}]\n\nHStack(alignment: .bottom) {\n    <b>ForEach</b>(runs.indices, id: \\.self) { i in\n        Rectangle()\n            .frame(width: 14,\n                   height: CGFloat(runs[i]) * 12)\n    }\n}`,bars(k)]),q:'The list has 8 numbers. How many bars?',a:['8','1'],y:'One bar per item, with no copy and paste.'},
+{t:'6. Make your own views',w:'When a screen gets long, move a piece into its own struct and use it by name. That is why Home stays short.',o:[['Use it','VStack {\n    SetupRow()\n    <b>SetHeroCard()</b>\n}','<div style="width:200px"><div style="background:#fff;padding:10px;border-radius:10px">Finish setup</div><div style="background:#2B2F36;color:#fff;padding:22px 12px;border-radius:14px;margin-top:8px">64 laps</div></div>'],['Make it','struct <b>SetHeroCard</b>: View {\n    var body: some View {\n        Text("64 laps")\n            .padding()\n            .background(.black)\n            .foregroundStyle(.white)\n    }\n}','<div style="background:#000;color:#fff;padding:16px">64 laps</div>']],q:'What must every view struct have?',a:['A body','A @State value'],y:'body says what the view looks like. @State is optional.'}];
+D.forEach((d,i)=>{const s=document.createElement('section');s.innerHTML=`<h2>${d.t}</h2><p>${d.w}</p><div class="k"></div><div class="g"><pre></pre><div class="p" aria-live="polite"></div></div><p><strong>Check:</strong> ${d.q}</p><div class="a"></div><div class="r" role="status"></div>`;L.append(s);
+const $=c=>s.querySelector(c),btn=(p,t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>f(b);p.append(b);return b},
+show=(o,b)=>{s.querySelectorAll('.k button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('pre').innerHTML=o[1];if(o[2]==='C'){$('.p').innerHTML='<div class="v"><button class="o" aria-label="Fewer laps">−</button><strong style="font-size:36px;min-width:50px;text-align:center"></strong><button class="o" aria-label="More laps">+</button></div>';const[m,q]=$('.p').querySelectorAll('button'),t=$('.p strong'),u=x=>{n+=x;t.textContent=n};u(0);m.onclick=()=>u(-1);q.onclick=()=>u(1)}else $('.p').innerHTML=o[2]};
+const bs=d.o.map(o=>btn($('.k'),o[0],b=>show(o,b)));show(d.o[0],bs[0]);
+(i%2?[1,0]:[0,1]).forEach(j=>btn($('.a'),d.a[j],()=>$('.r').textContent=j?'Not quite. Try the buttons above, then answer again.':'Correct. '+d.y))});
+cp.onclick=()=>navigator.clipboard.writeText(document.getElementById('final').textContent).then(()=>cp.textContent='Copied',()=>cp.textContent='Select the code and copy it');
+</script></body></html>
