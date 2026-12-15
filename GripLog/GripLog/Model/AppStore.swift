@@ -20,7 +20,7 @@ final class AppStore {
     var teamName = "Mustang Racing"
     var teamCode = "MST482"
     var teammates: [Teammate] = []
-    var notifications: [AppNotification] = AppStore.seedNotifications()
+    var notifications: [AppNotification] = []
 
     // MARK: Settings
     /// `nil` = user hasn't chosen yet (the "Track tire rotations?" step).
@@ -125,7 +125,7 @@ final class AppStore {
 
     /// Wipes all data back to a fresh install (also shows onboarding again).
     func resetAll() {
-        apply(PersistedState(notifications: AppStore.seedNotifications()))
+        apply(PersistedState())
         saveNow()
     }
 
@@ -386,6 +386,7 @@ final class AppStore {
             s.logRun(eventName: "Detroit Autocross", driver: "Kevin", setID: set1.id, laps: n, date: date)
         }
         s.seenTips = [TipID.addSet, TipID.inviteTeam, TipID.addEvent, TipID.logRun]
+        s.notifications = seedNotifications()
         return s
     }
 
