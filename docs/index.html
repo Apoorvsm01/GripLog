@@ -1,20 +1,37 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build GripLog's Home screen: SwiftUI for beginners</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build GripLog: SwiftUI for beginners</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#F2F2F7;color:#1C1C1E;font:17px/1.5 -apple-system,system-ui,sans-serif}
-main{max-width:860px;margin:auto;padding:32px 16px 64px}h1{font-size:32px;line-height:1.15;margin:0 0 8px}h2{margin:0 0 4px}p{margin:8px 0}a{color:#8A3208}
-section{background:#fff;border-radius:22px;padding:22px;margin-top:20px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0}
-pre{margin:0;background:#2B2F36;color:#fff;border-radius:14px;padding:16px;overflow:auto;font:14px/1.6 ui-monospace,Menlo,monospace}pre b{color:#FF9A5C;font-weight:400}
+main{max-width:920px;margin:auto;padding:32px 16px 64px}h1{font-size:32px;line-height:1.15;margin:0 0 8px}h2{margin:0 0 4px}p{margin:8px 0}a{color:#8A3208}[hidden]{display:none!important}
+section{background:#fff;border-radius:22px;padding:22px;margin-top:20px}.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0;align-items:start}
+textarea::placeholder{color:#C9CBCE}pre,textarea{margin:0;width:100%;background:#2B2F36;color:#fff;border:0;border-radius:14px;padding:16px;overflow:auto;font:14px/1.6 ui-monospace,Menlo,monospace}textarea{min-height:270px;font-size:16px;resize:vertical;display:block}
 .p{background:#F2F2F7;border-radius:14px;min-height:170px;display:flex;align-items:center;justify-content:center;padding:14px}
 button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:22px;border:1px solid #86898F;background:#fff;color:#1C1C1E;margin:0 6px 6px 0;cursor:pointer}button[aria-pressed=true]{background:#2B2F36;color:#fff}
-button:focus-visible{outline:3px solid #B5470C;outline-offset:2px}.o{background:#EB7B3A;border:0;margin:0}.v{display:flex;gap:10px;align-items:center}.r{font-weight:600;min-height:26px}
-.b{background:#EB7B3A;width:56px;height:56px;border-radius:10px;display:grid;place-items:center}
+button:focus-visible,textarea:focus-visible{outline:3px solid #B5470C;outline-offset:2px}.r{font-weight:600;min-height:26px;white-space:pre-line}
+#mode{position:sticky;top:0;background:#F2F2F7;padding:10px 0 4px;z-index:2}.b{background:#EB7B3A;width:56px;height:56px;border-radius:10px;display:grid;place-items:center}
+.ph{width:230px;height:360px;background:#fff;border:6px solid #2B2F36;border-radius:34px;display:flex;flex-direction:column;overflow:hidden}.pg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px;text-align:center;overflow:auto}
+.ph button{margin:0;border:0;min-width:44px;background:none;padding:4px}.ph .o{background:#EB7B3A;padding:8px 22px}.v{display:flex;gap:14px;align-items:center}.tb{display:flex;border-top:1px solid #D9D9DE}.tb button{flex:1;min-width:0;font-size:13px;border-radius:0}.tb button[aria-pressed=true]{background:none;color:#8A3208;font-weight:700}
 </style></head><body><main>
-<h1>Build GripLog's Home screen</h1><p>You know VStack, HStack, ZStack and a few modifiers. Six short lessons add the rest. Tap the buttons: the code and the preview change together.</p><div id="L"></div>
-<section><h2>Put it together</h2><p>In Xcode, make a new iOS App project, replace everything in ContentView.swift with this, and open the preview.</p><button id="cp">Copy code</button><pre id="final">import SwiftUI
+<h1>Build your own GripLog</h1><p>You know VStack, HStack, ZStack and a few modifiers. In eight steps you will build a basic GripLog: four pages, a tab bar, and laps you can log.</p>
+<div id="mode" role="group" aria-label="Mode"><button data-m="read">Read the code</button><button data-m="write">Write it first</button></div><p id="mi"></p><div id="L"></div>
+<section><h2>The whole app</h2><p id="fw"></p><div id="fb"><button id="cp">Copy code</button><pre id="final">import SwiftUI
 
 struct ContentView: View {
-    @State private var laps = 1
     @State private var runs: [Int] = []
+
+    var body: some View {
+        TabView {
+            Tab("Home", systemImage: "house") { HomeView(runs: $runs) }
+            Tab("Tires", systemImage: "circle.circle") { TiresView(runs: runs) }
+            Tab("Events", systemImage: "calendar") { EventsView() }
+            Tab("Team", systemImage: "person.2") { TeamView() }
+        }
+        .tint(.orange)
+    }
+}
+
+struct HomeView: View {
+    @Binding var runs: [Int]
+    @State private var laps = 1
 
     var body: some View {
         VStack(spacing: 20) {
@@ -22,53 +39,175 @@ struct ContentView: View {
             if runs.isEmpty {
                 Text("No runs yet")
             } else {
-                LapsChart(runs: runs)
+                HStack(alignment: .bottom) {
+                    ForEach(runs.indices, id: \.self) { i in
+                        Rectangle()
+                            .fill(.orange)
+                            .frame(width: 12, height: CGFloat(runs[i]) * 8)
+                    }
+                }
             }
-            Spacer()
             HStack(spacing: 30) {
                 Button("-") { if laps > 1 { laps -= 1 } }
-                Text("\(laps)").font(.largeTitle)
+                Text("\(laps)")
                 Button("+") { laps += 1 }
             }
-            Button("Log run") { runs.append(laps) }
-                .buttonStyle(.borderedProminent)
+            .font(.largeTitle)
+            Button { runs.append(laps) } label: {
+                Text("Log run")
+                    .padding()
+                    .background(.orange)
+                    .foregroundStyle(.black)
+                    .clipShape(.capsule)
+            }
         }
-        .padding()
     }
 }
 
-struct LapsChart: View {
+struct TiresView: View {
     let runs: [Int]
 
     var body: some View {
-        HStack(alignment: .bottom) {
-            ForEach(runs.indices, id: \.self) { i in
-                Rectangle()
-                    .fill(.orange)
-                    .frame(width: 12, height: CGFloat(runs[i]) * 8)
-            }
+        VStack(spacing: 12) {
+            Text("Tires").font(.largeTitle).bold()
+            Text("Falken RT660")
+            Text("\(runs.count) runs on this set")
         }
     }
 }
 
-#Preview { ContentView() }</pre><p><strong>Try next:</strong> make the bars blue, stop laps going above 20, or add an Undo button with <code>runs.removeLast()</code> (only when runs isn't empty).</p>
-<p>Then read the real files: <a href="https://github.com/Apoorvsm01/GripLog/tree/main/GripLog/GripLog/Features/Home">GripLog's Home folder</a>. They use the same six ideas, plus extras you can skip for now.</p></section>
+struct EventsView: View {
+    var body: some View {
+        VStack(spacing: 12) {
+            Text("Events").font(.largeTitle).bold()
+            Text("Detroit Autocross")
+        }
+    }
+}
+
+struct TeamView: View {
+    var body: some View {
+        VStack(spacing: 12) {
+            Text("Team").font(.largeTitle).bold()
+            Text("Mustang Racing")
+        }
+    }
+}
+
+#Preview { ContentView() }</pre></div><button id="fs">Show the whole app</button><p><strong>Try next:</strong> add an Undo button with <code>runs.removeLast()</code> (only when runs isn't empty), stop laps at 99, or list every run on the Tires page.</p>
+<p>The real app's files are on <a href="https://github.com/Apoorvsm01/GripLog/tree/main/GripLog/GripLog/Features">GitHub</a>. They use these ideas plus many extras you can skip for now.</p></section>
 </main><script>
-const B='<div class="b">',bx=d=>`<div style="display:flex;flex-direction:${d};gap:8px">${B}1</div>${B}2</div>${B}3</div></div>`,
-bars=n=>`<div class="v" style="align-items:flex-end">${[3,6,4,8,5].slice(0,n).map(h=>`<div style="width:14px;height:${h*12}px;background:#EB7B3A"></div>`).join('')}</div>`;
-let n=1;
-// t title, w explanation, o options [label, code, preview], q question, a answers (first is right), y why
+const B='<div class="b">',bx=d=>`<div style="display:flex;flex-direction:${d};gap:8px">${B}1</div>${B}2</div>${B}3</div></div>`,box=k=>k+' {\n    Box(1)\n    Box(2)\n    Box(3)\n}',
+store={get:k=>{try{return localStorage.getItem('gl-'+k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem('gl-'+k,v)}catch{}}};
+// t title, w idea, k task, c answer, h checks [pattern on code without spaces, what's missing], o extra examples, q/a/y quiz (first answer is right)
 const D=[
-{t:'1. Stacks are the skeleton',w:'A screen is stacks inside stacks. Home is one VStack: setup row, then the dark card.',o:[['VStack','<b>VStack</b> {\n    Box(1)\n    Box(2)\n    Box(3)\n}',bx('column')],['HStack','<b>HStack</b> {\n    Box(1)\n    Box(2)\n    Box(3)\n}',bx('row')],['ZStack','<b>ZStack</b> {\n    Box(1)\n    Box(2)\n    Box(3)\n}',B+'3</div>']],q:'In the ZStack, why do you only see 3?',a:['The last view sits on top','ZStack deletes views'],y:'All three are there, with 3 in front.'},
-{t:'2. Modifier order matters',w:'Each modifier wraps whatever came before it, like putting a gift in a box.',o:[['Padding first','Text("Log run")\n    <b>.padding()</b>\n    .background(.orange)','<span style="background:#EB7B3A;padding:16px">Log run</span>'],['Background first','Text("Log run")\n    .background(.orange)\n    <b>.padding()</b>','<span style="padding:16px"><span style="background:#EB7B3A">Log run</span></span>']],q:'You want a roomy orange button. Which goes first?',a:['.padding()','.background()'],y:'The colour then covers the space you added.'},
-{t:'3. @State remembers',w:'A value marked @State can change, and SwiftUI redraws the screen when it does. This is the lap counter. Tap + and −.',o:[['With @State','<b>@State private var</b> laps = 1\n\nHStack {\n    Button("-") { laps -= 1 }\n    Text("\\(laps)")\n    Button("+") { laps += 1 }\n}','C'],['Without @State','<b>var</b> laps = 1\n\nButton("+") { laps += 1 }','<span>Xcode shows an error: a view can\'t change its own plain variables.</span>']],q:'What happens when a @State value changes?',a:['The view redraws','You must refresh it yourself'],y:'You change the value and SwiftUI updates the screen.'},
-{t:'4. if shows or hides views',w:'You can write if inside a stack. Home only shows the lap panel once you have a tire set.',o:[['hasSet = true','<b>if hasSet</b> {\n    LapDock()\n}','<span style="background:#EB7B3A;padding:14px 30px;border-radius:24px">Log run</span>'],['hasSet = false','<b>if hasSet</b> {\n    LapDock()\n}','<span>(nothing here)</span>']],q:'hasSet is false. Where is LapDock?',a:['Not on screen at all','There, but invisible'],y:'SwiftUI leaves it out, so it takes no space.'},
-{t:'5. ForEach repeats a view',w:'Give ForEach a list and it makes one view per item. The laps-per-run chart is an HStack of rectangles.',o:[1,3,5].map(k=>[k+(k>1?' runs':' run'),`let runs = [${[3,6,4,8,5].slice(0,k).join(', ')}]\n\nHStack(alignment: .bottom) {\n    <b>ForEach</b>(runs.indices, id: \\.self) { i in\n        Rectangle()\n            .frame(width: 14,\n                   height: CGFloat(runs[i]) * 12)\n    }\n}`,bars(k)]),q:'The list has 8 numbers. How many bars?',a:['8','1'],y:'One bar per item, with no copy and paste.'},
-{t:'6. Make your own views',w:'When a screen gets long, move a piece into its own struct and use it by name. That is why Home stays short.',o:[['Use it','VStack {\n    SetupRow()\n    <b>SetHeroCard()</b>\n}','<div style="width:200px"><div style="background:#fff;padding:10px;border-radius:10px">Finish setup</div><div style="background:#2B2F36;color:#fff;padding:22px 12px;border-radius:14px;margin-top:8px">64 laps</div></div>'],['Make it','struct <b>SetHeroCard</b>: View {\n    var body: some View {\n        Text("64 laps")\n            .padding()\n            .background(.black)\n            .foregroundStyle(.white)\n    }\n}','<div style="background:#000;color:#fff;padding:16px">64 laps</div>']],q:'What must every view struct have?',a:['A body','A @State value'],y:'body says what the view looks like. @State is optional.'}];
-D.forEach((d,i)=>{const s=document.createElement('section');s.innerHTML=`<h2>${d.t}</h2><p>${d.w}</p><div class="k"></div><div class="g"><pre></pre><div class="p" aria-live="polite"></div></div><p><strong>Check:</strong> ${d.q}</p><div class="a"></div><div class="r" role="status"></div>`;L.append(s);
-const $=c=>s.querySelector(c),btn=(p,t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>f(b);p.append(b);return b},
-show=(o,b)=>{s.querySelectorAll('.k button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('pre').innerHTML=o[1];if(o[2]==='C'){$('.p').innerHTML='<div class="v"><button class="o" aria-label="Fewer laps">−</button><strong style="font-size:36px;min-width:50px;text-align:center"></strong><button class="o" aria-label="More laps">+</button></div>';const[m,q]=$('.p').querySelectorAll('button'),t=$('.p strong'),u=x=>{n+=x;t.textContent=n};u(0);m.onclick=()=>u(-1);q.onclick=()=>u(1)}else $('.p').innerHTML=o[2]};
-const bs=d.o.map(o=>btn($('.k'),o[0],b=>show(o,b)));show(d.o[0],bs[0]);
-(i%2?[1,0]:[0,1]).forEach(j=>btn($('.a'),d.a[j],()=>$('.r').textContent=j?'Not quite. Try the buttons above, then answer again.':'Correct. '+d.y))});
+{t:'1. Lay out Home',w:'A screen is stacks inside stacks. Home goes top to bottom, so it is a VStack. The − 1 + row sits side by side, so it is an HStack inside it. This code goes inside body.',k:'Write a VStack with the text "Home", then an HStack with "-", "1" and "+", then the text "Log run".',
+c:`VStack(spacing: 20) {
+    Text("Home")
+    HStack(spacing: 30) {
+        Text("-")
+        Text("1")
+        Text("+")
+    }
+    Text("Log run")
+}`,h:[[/VStack[({]/,'a VStack'],[/Text\("Home"\)/i,'Text("Home")'],[/VStack.*HStack[({]/,'an HStack inside the VStack'],[/"-".*"1".*"\+"/,'"-", "1" and "+" in that order'],[/"Logrun"/i,'the text "Log run"']],
+o:[['VStack',box('VStack'),bx('column')],['HStack',box('HStack'),bx('row')],['ZStack',box('ZStack'),B+'3</div>']],q:'A ZStack holds boxes 1, 2 and 3. Why do you only see 3?',a:['The last view sits on top','ZStack deletes views'],y:'All three are there, with 3 in front.'},
+{t:'2. Style the button',w:'Each modifier wraps whatever came before it, like putting a gift in a box. So order matters.',k:'Turn Text("Log run") into an orange capsule with space around the words.',
+c:`Text("Log run")
+    .padding()
+    .background(.orange)
+    .clipShape(.capsule)`,h:[[/Text\("Logrun"\)/i,'Text("Log run")'],[/\.padding\(/,'.padding()'],[/\.background\((Color)?\.orange/,'an orange .background()'],[/\.padding\(.*\.background\(/,'.padding() before .background()'],[/\.clipShape\((\.capsule|Capsule\()|\.background\(.*in:(\.capsule|Capsule)/,'.clipShape(.capsule)']],
+o:[['Background first','Text("Log run")\n    .background(.orange)\n    .padding()','<span style="padding:16px"><span style="background:#EB7B3A">Log run</span></span>']],q:'You want a roomy orange button. Which goes first?',a:['.padding()','.background()'],y:'The colour then covers the space you added.'},
+{t:'3. Count laps',w:'A value marked @State can change, and SwiftUI redraws the screen when it does. A Button runs the code in its braces when tapped. The @State line goes above body.',k:'Make a laps value that starts at 1. Replace the HStack with a "-" button, the number, and a "+" button. Laps must never go below 1.',
+c:`@State private var laps = 1
+
+HStack(spacing: 30) {
+    Button("-") { if laps > 1 { laps -= 1 } }
+    Text("\\(laps)")
+    Button("+") { laps += 1 }
+}`,h:[[/@State(private)?varlaps/,'@State private var laps = 1'],[/Button/,'Button'],[/Text\("\\\(laps\)"\)|Text\(laps,format/,'Text("\\(laps)") to show the number'],[/laps\+=1|laps=laps\+1|min\(/,'adding 1 to laps'],[/laps-=1|laps-1/,'taking 1 from laps'],[/laps>1|laps>=2|laps!=1|max\(1|laps<=1|laps==1/,'an if that stops laps going below 1']],
+o:[['Without @State','var laps = 1\n\nButton("+") { laps += 1 }','<span>Xcode shows an error: a view can\'t change its own plain variables.</span>']],q:'What happens when a @State value changes?',a:['The view redraws','You must refresh it yourself'],y:'You change the value and SwiftUI updates the screen.'},
+{t:'4. Log a run',w:'[Int] is a list of whole numbers, and [] is an empty one. append adds to the end. Each number is the laps in one run.',k:'Make an empty runs list that can change. Then make a "Log run" button that adds laps to it.',
+c:`@State private var runs: [Int] = []
+
+Button("Log run") {
+    runs.append(laps)
+}`,h:[[/@State(private)?varruns/,'@State private var runs'],[/varruns(:\[Int\]=\[\]|=\[Int\]\(\)|:\[Int\]=\[Int\]\(\))/,'an empty list: [Int] = []'],[/Button/,'a Button'],[/"Logrun"/i,'the label "Log run"'],[/runs\.append\(laps\)|runs\+=\[laps\]/,'runs.append(laps)']],
+q:'runs is [3, 5] and laps is 8. What is runs after you tap Log run?',a:['[3, 5, 8]','[8]'],y:'append keeps the old runs and adds one at the end.'},
+{t:'5. Show the runs',w:'An if inside a stack picks which view to show. ForEach makes one view per item. Here runs.indices gives the positions 0, 1, 2…, and runs[i] is the laps at position i.',k:'If runs is empty, show "No runs yet". Otherwise show an HStack with one Rectangle per run, taller for more laps.',
+c:`if runs.isEmpty {
+    Text("No runs yet")
+} else {
+    HStack(alignment: .bottom) {
+        ForEach(runs.indices, id: \\.self) { i in
+            Rectangle()
+                .fill(.orange)
+                .frame(width: 12, height: CGFloat(runs[i]) * 8)
+        }
+    }
+}`,h:[[/if!?runs\.(isEmpty|count)/,'if runs.isEmpty'],[/"Norunsyet/i,'the text "No runs yet"'],[/\}else\{/,'an else'],[/HStack[({]/,'an HStack'],[/ForEach\(/,'ForEach'],[/Rectangle\(/,'Rectangle()'],[/\.frame\(.*height:/,'a .frame with a height'],[/height:.*CGFloat\(/,'CGFloat( ) around the laps, because height needs that kind of number']],
+q:'The list has 8 runs. How many bars?',a:['8','1'],y:'One bar per item, with no copy and paste.'},
+{t:'6. Make the other pages',w:'Every page is a struct with a body. Put everything from steps 1 to 5 in one called HomeView, then make one struct for each other page.',k:'Write TiresView: a page with the title "Tires" and the tire name "Falken RT660". EventsView and TeamView work the same way.',
+c:`struct TiresView: View {
+    var body: some View {
+        VStack(spacing: 12) {
+            Text("Tires").font(.largeTitle).bold()
+            Text("Falken RT660")
+        }
+    }
+}`,h:[[/structTiresView:View\{/,'struct TiresView: View'],[/varbody:someView\{/,'var body: some View'],[/VStack[({]/,'a VStack'],[/Text\("Tires"\)/i,'Text("Tires")'],[/"FalkenRT660"/i,'the text "Falken RT660"']],
+q:'What must every view struct have?',a:['A body','A @State value'],y:'body says what the view looks like. @State is optional.'},
+{t:'7. Add the tab bar',w:'TabView holds your pages. Each Tab has a name, an icon and the page it opens. Icon names come from Apple\'s free SF Symbols app. This goes in ContentView\'s body.',k:'Write a TabView with four tabs: Home, Tires, Events and Team. Icons: house, circle.circle, calendar, person.2.',
+c:`TabView {
+    Tab("Home", systemImage: "house") { HomeView() }
+    Tab("Tires", systemImage: "circle.circle") { TiresView() }
+    Tab("Events", systemImage: "calendar") { EventsView() }
+    Tab("Team", systemImage: "person.2") { TeamView() }
+}`,h:[[/TabView[({]/,'a TabView'],[/HomeView\(/,'HomeView()'],[/TiresView\(/,'TiresView()'],[/EventsView\(/,'EventsView()'],[/TeamView\(/,'TeamView()'],[/(Tab\(".*){4}|(\.tabItem.*){4}/,'a Tab for each of the four pages'],[/(systemImage:.*){4}/,'a systemImage for each tab']],
+q:'Where does the tab bar code go?',a:['In ContentView, around all the pages','In every page'],y:'One TabView holds all four pages.'},
+{t:'8. Share the laps',w:'Tires needs the runs too, so move them up to ContentView, which owns them. HomeView changes them, so it gets a @Binding, passed with $. TiresView only reads them, so a plain let is enough.',k:'Write ContentView owning runs and passing it to both pages. Then write the runs line inside HomeView and inside TiresView. You can leave out Events, Team and the old bodies.',
+c:`struct ContentView: View {
+    @State private var runs: [Int] = []
+
+    var body: some View {
+        TabView {
+            Tab("Home", systemImage: "house") { HomeView(runs: $runs) }
+            Tab("Tires", systemImage: "circle.circle") { TiresView(runs: runs) }
+            // Events and Team stay the same
+        }
+    }
+}
+
+struct HomeView: View {
+    @Binding var runs: [Int]
+    // laps and body stay the same
+}
+
+struct TiresView: View {
+    let runs: [Int]
+    // add to body: Text("\\(runs.count) runs on this set")
+}`,h:[[/structContentView:View\{.*@State(private)?varruns/,'@State private var runs in ContentView'],[/HomeView\(runs:\$runs\)/,'HomeView(runs: $runs)'],[/TiresView\(runs:runs\)/,'TiresView(runs: runs), with no $'],[/structHomeView:View\{.*@Bindingvarruns:\[Int\]/,'@Binding var runs: [Int] in HomeView'],[/structTiresView:View\{(let|var)runs:\[Int\]/,'let runs: [Int] in TiresView']],
+q:'Why does HomeView get $runs, not runs?',a:['Because it changes the list','Because it only reads the list'],y:'The $ passes a two-way link, so new runs reach ContentView and every page.'}];
+const missing=(d,raw)=>{const x=raw.replace(/[“”]/g,'"').replace(/\/\/.*/g,''),s=x.replace(/\s/g,''),n=c=>s.split(c).length;
+if(!s)return['some code to check'];const m=d.h.filter(([r])=>!r.test(s)).map(h=>h[1]);
+if(n('{')!==n('}'))m.push('matching { and } (one of them has no partner)');if(n('(')!==n(')'))m.push('matching ( and ) (one of them has no partner)');return m};
+// Working phone preview: shows the app as it is after lesson s
+function phone(el,s){let laps=1,runs=[],tab=s===6?'Tires':'Home';const big=t=>`<strong style="font-size:${s>1?26:17}px">${t}</strong>`,
+draw=f=>{const home=()=>`${s>2?big('Home'):'<span>Home</span>'}${s===4?`<span>runs = [${runs.join(', ')}]</span>`:''}${s>4?(runs.length?`<div class="v" style="gap:5px;align-items:flex-end">${runs.slice(-10).map(r=>`<i style="width:12px;height:${Math.min(r*8,110)}px;background:#EB7B3A"></i>`).join('')}</div>`:'<span>No runs yet</span>'):''}
+<div class="v">${s>2?`<button data-x="-" aria-label="Fewer laps">−</button>${big(laps)}<button data-x="+" aria-label="More laps">+</button>`:'<span>-</span><span>1</span><span>+</span>'}</div>${s>3?'<button class="o" data-x="log">Log run</button>':s>1?'<span class="o" style="border-radius:22px">Log run</span>':'<span>Log run</span>'}`,
+P={Home:home,Tires:()=>big('Tires')+'<span>Falken RT660</span>'+(s>7?`<span>${runs.length} runs on this set</span>`:''),Events:()=>big('Events')+'<span>Detroit Autocross</span>',Team:()=>big('Team')+'<span>Mustang Racing</span>'};
+el.innerHTML=`<div class="ph"><div class="pg">${P[tab]()}</div>${s>6?`<div class="tb">${Object.keys(P).map(t=>`<button data-x="${t}" aria-pressed="${t===tab}">${t}</button>`).join('')}</div>`:''}</div>`;
+el.querySelectorAll('[data-x]').forEach(b=>{b.onclick=()=>{const x=b.dataset.x;x==='-'?laps=Math.max(1,laps-1):x==='+'?laps++:x==='log'?runs.push(laps):tab=x;draw(x)};if(b.dataset.x===f)b.focus()})};draw()}
+const secs=D.map((d,i)=>{const s=document.createElement('section');s.innerHTML=`<h2>${d.t}</h2><p>${d.w}</p><p class="kw"><strong>Your turn:</strong> <span></span></p><div class="k"></div><div class="g"><div><textarea placeholder="Type your SwiftUI here" spellcheck="false" autocapitalize="off" autocorrect="off" aria-label="Your code for step ${i+1}"></textarea><pre></pre></div><div class="p"></div></div><div class="c"></div><div class="r f" role="status"></div><p><strong>Check:</strong> </p><div class="a"></div><div class="r z" role="status"></div>`;L.append(s);
+const $=c=>s.querySelector(c),btn=(p,t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>f(b);p.append(b);return b},T=$('textarea'),pre=$('pre');
+$('.kw span').textContent=d.k;$('.a').previousElementSibling.append(d.q);T.value=store.get(i)||'';T.oninput=()=>store.set(i,T.value);
+const opts=[['GripLog',d.c],...(d.o||[])],show=j=>{bs.forEach((b,x)=>b.setAttribute('aria-pressed',x===j));pre.textContent=opts[j][1];j?$('.p').innerHTML=opts[j][2]:phone($('.p'),i+1)},bs=opts.map((o,j)=>btn($('.k'),o[0],()=>show(j)));
+btn($('.c'),'Check my code',()=>{const m=missing(d,T.value);$('.f').textContent=m.length?'Still missing:\n• '+m.join('\n• '):'All the pieces are there. Run it in Xcode to be sure.'});
+const ans=btn($('.c'),'',()=>{pre.hidden=!pre.hidden;lab()}),lab=()=>ans.textContent=pre.hidden?'Show answer':'Hide answer';
+(i%2?[1,0]:[0,1]).forEach(j=>btn($('.a'),d.a[j],()=>$('.z').textContent=j?'Not quite. Have another look, then try again.':'Correct. '+d.y));
+return w=>{show(0);$('.f').textContent='';T.hidden=$('.kw').hidden=$('.c').hidden=!w;pre.hidden=w;pre.style.marginTop=w?'10px':0;$('.k').hidden=w||!d.o;lab()}});
+const setMode=m=>{const w=m==='write';store.set('mode',m);document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));mi.textContent=w?'Try each step yourself, then check it. The check looks for the key pieces, but only Xcode can fully test your code. What you type is saved in this browser.':'The code is shown in every step. Tap around the phone previews: they work.';
+secs.forEach(f=>f(w));fb.hidden=w;fs.hidden=!w;fw.textContent=w?'Try joining your eight steps together in Xcode first. Then compare with this.':'In Xcode 16 or later, make a new iOS App project, replace everything in ContentView.swift with this, and open the preview.'};
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));fs.onclick=()=>{fb.hidden=false;fs.hidden=true};setMode(store.get('mode')==='write'?'write':'read');
 cp.onclick=()=>navigator.clipboard.writeText(document.getElementById('final').textContent).then(()=>cp.textContent='Copied',()=>cp.textContent='Select the code and copy it');
 </script></body></html>
