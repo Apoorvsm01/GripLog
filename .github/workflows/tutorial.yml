@@ -4,6 +4,7 @@ on:
     branches: [main, docs/swiftui-tutorial]
     paths: [Tutorial/**, .github/workflows/tutorial.yml]
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -24,5 +25,16 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+      # GitHub can take a few seconds to list a new upload; deploying sooner fails
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 20); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" -q .total_count)
+            echo "uploads listed: $n"
+            [ "$n" -gt 0 ] && sleep 3 && exit 0
+            sleep 3
+          done
+          exit 1
       - id: deploy
         uses: actions/deploy-pages@v4
