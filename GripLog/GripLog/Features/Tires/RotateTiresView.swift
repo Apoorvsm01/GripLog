@@ -10,7 +10,7 @@ struct RotateTiresView: View {
     var body: some View {
         GLScreen(
             title: "Rotate tires",
-            subtitle: "Drag tires to a new position, or pick a pattern.",
+            subtitle: "Pick a pattern to see where each tire moves.",
             leading: { GLBackButton() },
             bottomBar: {
                 PrimaryButton("Save rotation") {

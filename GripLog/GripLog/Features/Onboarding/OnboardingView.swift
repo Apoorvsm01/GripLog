@@ -120,9 +120,10 @@ private struct OnboardingPage: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         }
-        .onAppear { if isActive { reveal() } }
-        .onChange(of: isActive) { _, active in
-            if active { reveal() } else { appeared = false }
+        // One trigger for both first appearance and page changes, so the art can't be left hidden
+        // when `onAppear` and `onChange(of: isActive)` fire in an unexpected order.
+        .task(id: isActive) {
+            if isActive { reveal() } else { appeared = false }
         }
     }
 
