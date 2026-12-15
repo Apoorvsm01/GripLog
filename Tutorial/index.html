@@ -1,11 +1,11 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Build GripLog: SwiftUI for beginners</title>
 <style>
 *{box-sizing:border-box}body{margin:0;overflow-x:clip;background:#F2F2F7;color:#1C1C1E;font:18px/1.5 -apple-system,system-ui,sans-serif}[hidden]{display:none!important}a{color:#8A3208}
-#app{max-width:640px;min-height:100dvh;margin:auto;display:flex;flex-direction:column;padding:0 16px}main{flex:1;padding:16px 0 24px}h1{font-size:28px;line-height:1.2;margin:0 0 10px;outline:0}p{margin:8px 0}
+#app{--x:max(16px,calc((100% - 1120px)/2));min-height:100dvh;display:flex;flex-direction:column}main{flex:1;padding:16px var(--x) 24px}h1{font-size:28px;line-height:1.2;margin:0 0 10px;outline:0}p{margin:8px 0}
 button{font:inherit;min-height:48px;padding:10px 18px;border-radius:16px;border:2px solid #86898F;background:#fff;color:#1C1C1E;cursor:pointer}button:focus-visible,textarea:focus-visible{outline:3px solid #B5470C;outline-offset:2px}button[aria-pressed=true]{background:#FCE7DB;border-color:#B5470C}
 .big{width:100%;background:#EB7B3A;border:0;border-bottom:5px solid #B5470C;font-weight:700}.big:active{border-bottom-width:1px;margin-top:4px}.big:disabled{background:#E4E4E9;border-color:#C7C7CC;color:#5F636B;cursor:default}.ln{border:0;background:none;color:#8A3208;font-size:16px;text-decoration:underline}
-.top{display:flex;gap:12px;align-items:center;padding:14px 0 4px}.top button{border:0;background:none;font-size:22px;min-width:48px;padding:0}.tr{flex:1;height:16px;border-radius:8px;background:#DCDCE2;overflow:hidden}.tr i{display:block;height:100%;border-radius:8px;background:#B5470C;transition:width .35s}
-.bar{position:sticky;bottom:0;margin:0 -16px;padding:12px 16px 18px;background:#fff;border-top:2px solid #E4E4E9}.bar.ok{background:#E7F5EE;color:#14563C}.bar.no{background:#FBE9E7;color:#8F1D14}.r{font-weight:600;white-space:pre-line}.r:not(:empty){margin-bottom:10px}
+.top{display:flex;gap:12px;align-items:center;padding:14px var(--x) 4px}.top button{border:0;background:none;font-size:22px;min-width:48px;padding:0}.tr{flex:1;height:16px;border-radius:8px;background:#DCDCE2;overflow:hidden}.tr i{display:block;height:100%;border-radius:8px;background:#B5470C;transition:width .35s}
+.bar{position:sticky;bottom:0;z-index:1;padding:12px var(--x) 18px;background:#fff;border-top:2px solid #E4E4E9}.bar.ok{background:#E7F5EE;color:#14563C}.bar.no{background:#FBE9E7;color:#8F1D14}.r{font-weight:600;white-space:pre-line}.r:not(:empty){margin-bottom:10px}
 pre,textarea{margin:12px 0;width:100%;background:#2B2F36;color:#fff;border:0;border-radius:16px;padding:16px;overflow:auto;font:15px/1.7 ui-monospace,Menlo,monospace}textarea{min-height:230px;font-size:16px;resize:vertical;display:block}textarea::placeholder{color:#C9CBCE}
 .gap{font:inherit;min-height:30px;min-width:70px;padding:0 8px;margin:2px 0;border:0;border-bottom:2px solid #FF9A5C;border-radius:6px;background:#454A53;color:#fff}.gap.bad{background:#8F1D14}.row{display:flex;flex-wrap:wrap;gap:10px}.bank button{font:15px ui-monospace,Menlo,monospace}.bank button:disabled{opacity:.3}.col{display:grid;gap:10px;margin-top:14px}.col button{text-align:left}
 .stats{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:700;margin:14px 0}.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -13,6 +13,12 @@ pre,textarea{margin:12px 0;width:100%;background:#2B2F36;color:#fff;border:0;bor
 .p{border-radius:16px;min-height:150px;display:flex;align-items:center;justify-content:center;padding:12px 0}.b{background:#EB7B3A;width:56px;height:56px;border-radius:10px;display:grid;place-items:center}
 .ph{width:230px;height:350px;background:#fff;border:6px solid #2B2F36;border-radius:34px;display:flex;flex-direction:column;overflow:hidden;font-size:16px}.pg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:12px;text-align:center;overflow:auto}
 .ph button{border:0;min-width:44px;min-height:44px;background:none;padding:4px}.ph .o{background:#EB7B3A;padding:8px 22px}.v{display:flex;gap:14px;align-items:center}.tb{display:flex;border-top:1px solid #D9D9DE}.tb button{flex:1;min-width:0;font-size:13px;border-radius:0}.tb button[aria-pressed=true]{background:none;color:#8A3208;font-weight:700}
+.cap{text-align:center;font-size:16px;color:#4A4E55;margin:0}.wide{display:none}.write .ph{height:290px}.node+div{min-width:0}.path li{margin-left:calc(var(--i)*1%)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.tools button:disabled{background:#E4E4E9;border-color:#C7C7CC;color:#6B6F77;cursor:not-allowed}.tools small{color:#4A4E55;font-size:15px}.hint{background:#fff;border:2px solid #E4E4E9;border-radius:16px;padding:12px 16px;margin:0 0 12px}.hint p{margin:2px 0}.hint pre{margin:10px 0 4px}
+@media(min-width:760px){main{padding-top:24px;padding-bottom:40px}h1{font-size:34px}.two{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto 1fr;column-gap:clamp(24px,5vw,64px);align-items:start}.two>.k,.two>.w{grid-column:1}.two>.s{grid-column:2;grid-row:1/span 2;position:sticky;top:20px}.two .k>:first-child,.two .w>:first-child{margin-top:0}.p{padding:0 0 12px}.ph,.write .ph{width:270px;height:440px}
+.idea .k{font-size:21px}textarea{min-height:300px}pre,textarea{font-size:16px}.col{grid-template-columns:1fr 1fr;max-width:860px}.col button{min-height:88px;font-size:19px}.bar{display:flex;align-items:center;gap:16px;padding-top:16px}.r{flex:1}.r:not(:empty){margin:0}.bar .big{width:auto;min-width:220px;flex:none}
+.map{display:grid;grid-template-columns:minmax(290px,360px) minmax(0,1fr);column-gap:clamp(24px,5vw,64px);align-items:start}.side{position:sticky;top:24px}.stats{font-size:15px;flex-wrap:nowrap;white-space:nowrap}.foot .ln{padding-left:0}.path{margin:0}.seg button{padding:10px}}
+@media(min-width:1080px){.map{grid-template-columns:320px minmax(0,1fr) 280px}.wide{display:block;position:sticky;top:24px}.path li{margin-left:calc(var(--i)*1.4%)}}
 @media(prefers-reduced-motion:no-preference){main{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateX(18px)}}.end .p{animation:pop .45s cubic-bezier(.3,1.5,.5,1)}@keyframes pop{from{transform:scale(.8)}}}
 </style></head><body><div id="app"></div><noscript>This tutorial needs JavaScript.</noscript>
 <script type="text/plain" id="final">import SwiftUI
@@ -201,16 +207,76 @@ el.innerHTML=`<div class="ph"><div class="pg">${P[tab]()}</div>${s>6?`<div class
 el.querySelectorAll('[data-x]').forEach(b=>{b.onclick=()=>{const x=b.dataset.x;x==='-'?laps=Math.max(1,laps-1):x==='+'?laps++:x==='log'?runs.push(laps):tab=x;draw(x)};if(b.dataset.x===f)b.focus()})};draw()}
 // Per step: pieces removed from the code (in order), then wrong pieces for the word bank
 const F=[[['VStack','HStack'],['ZStack']],[['.padding()','.background(.orange)'],['.bold()']],[['@State','laps > 1','+= 1'],['laps < 1','+= 2']],[['[Int]','append'],['[String]','remove']],[['isEmpty','ForEach','Rectangle()'],['isFull','TabView']],[['struct','body','some View'],['button','func']],[['TabView','"house"','TeamView()'],['"team"','VStack']],[['@State','$runs','@Binding','let'],['runs$','func']]],
+// Two hints per step: a nudge in words, then the code with blanks. Never the full answer.
+P=[['One VStack holds everything. Inside it go a Text, then an HStack, then another Text.',`VStack(spacing: 20) {
+    Text("___")
+    ___(spacing: 30) {
+        Text("-")
+        // two more Texts
+    }
+    // one more Text
+}`],['Start with Text("Log run"), then add three modifiers: space, colour, shape. Space goes first.',`Text("Log run")
+    .pad___()
+    .back___(.___)
+    .clip___(.___)`],['The @State line comes first, above the HStack. A button looks like Button("+") { what it does }, and += 1 adds one.',`@State private var laps = ___
+
+HStack(spacing: 30) {
+    Button("-") { if laps ___ { laps ___ } }
+    Text("\\(___)")
+    // the + button, with no if
+}`],['You need two parts: an @State line for the list, then a Button. The list type is [Int], and it starts empty.',`@State private var runs: ___ = ___
+
+Button("___") {
+    runs.___(___)
+}`],['Start with if … { } else { }. The text goes in the first part. The HStack, with a ForEach inside, goes in the else part.',`if runs.___ {
+    Text("___")
+} else {
+    HStack(alignment: .bottom) {
+        ForEach(runs.___, id: \\.self) { i in
+            ___()
+                .fill(.orange)
+                .frame(width: 12, height: CGFloat(___) * 8)
+        }
+    }
+}`],['Every page has two layers: a struct that is a View, and a body inside it. Your VStack goes in the body.',`struct ___: View {
+    var ___: some ___ {
+        VStack(spacing: 12) {
+            Text("___").font(.largeTitle).bold()
+            // the tire name
+        }
+    }
+}`],['Inside TabView, each tab is one line: its name, its icon, then its page in braces. Write four of them.',`TabView {
+    Tab("Home", systemImage: "house") { HomeView() }
+    Tab("Tires", systemImage: "___") { ___() }
+    // Events and Team follow the same pattern
+}`],['ContentView owns the list, so it uses @State. HomeView changes it, so it uses @Binding. TiresView only reads it, so it uses let.',`struct ContentView: View {
+    ___ private var runs: [Int] = []
+
+    var body: some View {
+        TabView {
+            Tab("Home", systemImage: "house") { HomeView(runs: ___) }
+            Tab("Tires", systemImage: "circle.circle") { TiresView(runs: ___) }
+        }
+    }
+}
+
+struct HomeView: View {
+    ___ var runs: [Int]
+}
+
+struct TiresView: View {
+    ___ runs: [Int]
+}`]],
 app=document.getElementById('app'),$=q=>app.querySelector(q),N=D.length,name=d=>d.t.slice(3),FIN=document.getElementById('final').textContent,
 day=n=>new Date(Date.now()-n*864e5).toLocaleDateString('en-CA'),json=(k,v)=>{try{return JSON.parse(store.get(k))||v}catch{return v}};
 let done=json('done',[]),xp=json('xp',0),write=store.get('mode')==='write';
 const open=i=>store.get('open')==='1'||i===0||done.includes(i-1),streak=()=>[day(0),day(1)].includes(store.get('day'))?json('streak',0):0,
 finOpen=()=>store.get('open')==='1'||D.every((_,i)=>done.includes(i)),focus=()=>{scrollTo(0,0);$('h1').focus()},
 add=(el,t,f,c)=>{const b=document.createElement('button');b.textContent=t;if(c)b.className=c;b.onclick=()=>f(b);el.append(b);return b};
-function map(){const now=D.findIndex((_,i)=>!done.includes(i)),node=(i,ic,h,sub,ok)=>`<li class="${i===now?'now':''}" style="margin-left:${Math.round(Math.sin(i*1.1)*9+9)}%"><button class="node ${done.includes(i)?'done':''}" data-go="${i<N?i+1:'app'}" ${ok?'':'disabled'} aria-label="${h}${ok?'':', locked'}">${ic}</button><div><strong>${h}</strong><small>${sub}</small></div></li>`;
-app.innerHTML=`<main><h1 tabindex="-1">Build your own GripLog</h1><p>Eight short lessons. At the end you have an app with four pages, a tab bar and laps you can log.</p><div class="stats"><span>🔥 ${streak()} day streak</span><span>⭐ ${xp} points</span><span>${done.length} of ${N} done</span></div>
-<div class="seg" role="group" aria-label="How you want to learn"><button data-m="0" aria-pressed="${!write}">Read the code</button><button data-m="1" aria-pressed="${write}">Write it first</button></div><p>${write?'You type the code yourself before you see it.':'You see the code, then fill in the missing pieces.'}</p>
-<ol class="path">${D.map((d,i)=>node(i,done.includes(i)?'✓':open(i)?i+1:'🔒',name(d),done.includes(i)?'Done. Tap to practise again':i===now?(i?'Up next':'Start here'):open(i)?'Open':'Finish the one before to unlock',open(i))).join('')}${node(N,finOpen()?'🏁':'🔒','The whole app','Copy it into Xcode',finOpen())}</ol><div class="foot"></div></main>`;
+function map(){const now=D.findIndex((_,i)=>!done.includes(i)),node=(i,ic,h,sub,ok)=>`<li class="${i===now?'now':''}" style="--i:${Math.round(Math.sin(i*1.1)*9+9)}"><button class="node ${done.includes(i)?'done':''}" data-go="${i<N?i+1:'app'}" ${ok?'':'disabled'} aria-label="${h}${ok?'':', locked'}">${ic}</button><div><strong>${h}</strong><small>${sub}</small></div></li>`;
+app.innerHTML=`<main class="map"><div class="side"><h1 tabindex="-1">Build your own GripLog</h1><p>Eight short lessons. At the end you have an app with four pages, a tab bar and laps you can log.</p><div class="stats"><span>🔥 ${streak()} day streak</span><span>⭐ ${xp} points</span><span>${done.length} of ${N} done</span></div>
+<div class="seg" role="group" aria-label="How you want to learn"><button data-m="0" aria-pressed="${!write}">Read the code</button><button data-m="1" aria-pressed="${write}">Write it first</button></div><p>${write?'You type the code yourself before you see it.':'You see the code, then fill in the missing pieces.'}</p></div>
+<ol class="path">${D.map((d,i)=>node(i,done.includes(i)?'✓':open(i)?i+1:'🔒',name(d),done.includes(i)?'Done. Practise again':i===now?(i?'Up next':'Start here'):open(i)?'Open':'Finish the one before to unlock',open(i))).join('')}${node(N,finOpen()?'🏁':'🔒','The whole app','Copy it into Xcode',finOpen())}</ol><div class="wide"><div class="p"></div><p class="cap">What you will build. Try it.</p></div><div class="foot"></div></main>`;phone($('.wide .p'),N);
 app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>location.hash=b.dataset.go);app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{write=b.dataset.m==='1';store.set('mode',write?'write':'read');map();$(`[data-m="${b.dataset.m}"]`).focus()});
 if(store.get('open')!=='1')add($('.foot'),'Teaching a class? Unlock every lesson',()=>{store.set('open','1');map()},'ln');
 if(done.length)add($('.foot'),'Start over',()=>{if(confirm('Clear your progress and points? Code you typed is kept.')){done=[];xp=0;['done','xp','streak','day','open'].forEach(k=>store.set(k,''));map()}},'ln')}
@@ -220,16 +286,19 @@ const draw=()=>{const s=S[x];if(s==='end')finish();
 app.innerHTML=`<div class="top"><button aria-label="Back to the map">✕</button><div class="tr" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="${S.length-1}" aria-valuenow="${x}"><i style="width:${x/(S.length-1)*100}%"></i></div></div><main class="${s}"><h1 tabindex="-1"></h1><div class="m"></div></main><div class="bar"><div class="r" role="status"></div></div>`;
 $('.top button').onclick=()=>location.hash='';const H=t=>$('h1').textContent=t,m=$('.m'),bar=$('.bar'),say=(c,t)=>{bar.className='bar '+c;$('.r').textContent=t},next=()=>{x++;draw()},go=add(bar,'Continue',next,'big'),
 pass=t=>{say('ok',t);go.textContent='Continue';go.onclick=next;go.disabled=false},fail=t=>{slips++;say('no',t)};
-({idea(){H(name(d));m.innerHTML=`<p>${d.w}</p><p><strong>${i>1&&i!==5?'Try it: this preview works.':'This is what you will make.'}</strong></p><div class="p"></div>`;phone($('.p'),i+1)},
-code(){H('Here is the code');m.innerHTML='<div class="row"></div><pre tabindex="0" aria-label="Code"></pre><div class="p"></div>';const o=[['GripLog',d.c],...(d.o||[])],show=j=>{bs.forEach((b,y)=>b.setAttribute('aria-pressed',y===j));$('pre').textContent=o[j][1];$('.p').innerHTML=j?o[j][2]:'';$('.p').hidden=!j},bs=o.map((q,j)=>add($('.row'),q[0],()=>show(j)));show(0);$('.row').hidden=!d.o;if(d.o)$('.row').insertAdjacentHTML('beforebegin','<p>Tap the other buttons to compare.</p>')},
-fill(){H('Fill in the gaps');m.innerHTML='<p>Tap the pieces in order. Tap a filled gap to empty it.</p><pre></pre><div class="row bank"></div>';const[A,W]=F[i],got=A.map(()=>null),pre=$('pre');let rest=d.c;const gaps=A.map((a,g)=>{const at=rest.indexOf(a);pre.append(rest.slice(0,at));rest=rest.slice(at+a.length);return add(pre,'',()=>{if(got[g]&&!ok){got[g].disabled=false;got[g]=null;up()}},'gap')});pre.append(rest);let ok=false;
+({idea(){H(name(d));m.className='m two';m.innerHTML=`<div class="k"><p>${d.w}</p><p><strong>${i>1&&i!==5?'Try the phone: its buttons work.':'The phone shows what you will make.'}</strong></p></div><div class="s"><div class="p"></div></div>`;phone($('.p'),i+1)},
+code(){H('Here is the code');m.className='m two';m.innerHTML='<div class="k"><div class="row"></div><pre tabindex="0" aria-label="Code"></pre></div><div class="s"><div class="p"></div></div>';const o=[['GripLog',d.c],...(d.o||[])],show=j=>{bs.forEach((b,y)=>b.setAttribute('aria-pressed',y===j));$('pre').textContent=o[j][1];j?$('.p').innerHTML=o[j][2]:phone($('.p'),i+1)},bs=o.map((q,j)=>add($('.row'),q[0],()=>show(j)));show(0);$('.row').hidden=!d.o;if(d.o)$('.row').insertAdjacentHTML('beforebegin','<p>Use the buttons to compare.</p>')},
+fill(){H('Fill in the gaps');m.className='m two';m.innerHTML='<div class="k"><p>Pick the pieces in order. Pick a filled gap to empty it.</p><pre></pre><div class="row bank"></div></div><div class="s"><div class="p"></div></div>';phone($('.p'),i+1);const[A,W]=F[i],got=A.map(()=>null),pre=$('pre');let rest=d.c;const gaps=A.map((a,g)=>{const at=rest.indexOf(a);pre.append(rest.slice(0,at));rest=rest.slice(at+a.length);return add(pre,'',()=>{if(got[g]&&!ok){got[g].disabled=false;got[g]=null;up()}},'gap')});pre.append(rest);let ok=false;
 const up=()=>{gaps.forEach((b,g)=>{b.textContent=got[g]?got[g].textContent:'';b.classList.remove('bad');b.setAttribute('aria-label',`Gap ${g+1}: ${got[g]?got[g].textContent:'empty'}`)});go.disabled=got.includes(null);say('','')};
-[...A,...W].sort().forEach(t=>add($('.bank'),t,b=>{const g=got.indexOf(null);if(g<0||ok)return;got[g]=b;b.disabled=true;up()}));go.textContent='Check';go.onclick=()=>{const bad=A.filter((a,g)=>{const w=got[g].textContent!==a;gaps[g].classList.toggle('bad',w);return w}).length;bad?fail(`Not quite. ${bad===1?'The red gap is':'The red gaps are'} wrong. Tap to empty and try again.`):(ok=true,pass('Correct. That is the real code.'))};up()},
-write(){H('Your turn');m.innerHTML='<p></p><textarea spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Type your SwiftUI here" aria-label="Your code"></textarea><pre hidden></pre>';$('.m p').textContent=d.k;$('pre').textContent=d.c;const T=$('textarea');T.value=store.get(i)||'';
-const chk=()=>{const l=missing(d,T.value);l.length?fail('Still missing:\n• '+l.join('\n• ')):pass('All the pieces are there. Only Xcode can fully test it.')};T.oninput=()=>{store.set(i,T.value);say('','');go.textContent='Check';go.onclick=chk};go.textContent='Check';go.onclick=chk;add(m,'Show the answer',b=>{if($('pre').hidden){slips++;$('pre').hidden=false;b.textContent='Continue without checking'}else next()},'ln')},
+[...A,...W].sort().forEach(t=>add($('.bank'),t,b=>{const g=got.indexOf(null);if(g<0||ok)return;got[g]=b;b.disabled=true;up()}));go.textContent='Check';go.onclick=()=>{const bad=A.filter((a,g)=>{const w=got[g].textContent!==a;gaps[g].classList.toggle('bad',w);return w}).length;bad?fail(`Not quite. ${bad===1?'The red gap is':'The red gaps are'} wrong. Pick it to empty it, then try again.`):(ok=true,pass('Correct. That is the real code.'))};up()},
+write(){H('Your turn');m.className='m two';m.innerHTML='<div class="k"><p></p></div><div class="s"><div class="p"></div></div><div class="w"><textarea spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Type your SwiftUI here" aria-label="Your code"></textarea><div class="hs" aria-live="polite"></div><pre class="full" hidden></pre><div class="tools"></div></div>';$('.k p').textContent=d.k;phone($('.p'),i+1);const full=$('.full');full.textContent=d.c;const T=$('textarea');T.value=store.get(i)||'';
+const chk=()=>{const l=missing(d,T.value);l.length?fail('Still missing:\n• '+l.join('\n• ')):pass('All the pieces are there. Only Xcode can fully test it.')};T.oninput=()=>{store.set(i,T.value);say('','');go.textContent='Check';go.onclick=chk};go.textContent='Check';go.onclick=chk;let peeks=0;const tools=$('.tools'),note=document.createElement('small'),
+peek=add(tools,'',()=>{const h=document.createElement('div');h.className='hint';h.innerHTML='<p><strong></strong></p>';h.querySelector('strong').textContent=`Peek ${peeks+1}`;const e=document.createElement(peeks?'pre':'p');e.textContent=P[i][peeks];h.append(e);$('.hs').append(h);peeks++;tl();if(peeks>1)ans.focus()}),
+ans=add(tools,'Show the answer',b=>{if(full.hidden){slips++;full.hidden=false;b.textContent='Continue without checking'}else next()}),
+tl=()=>{const n=2-peeks;peek.textContent=`Take a peek (${n} left)`;peek.hidden=!n;ans.disabled=n>0;note.textContent=n?`The answer unlocks after ${n} ${n>1?'peeks':'more peek'}.`:''};tools.append(note);tl()},
 quiz(){H(d.q);m.className='col';let pick=null;go.textContent='Check';go.disabled=true;const bs=(i%2?[1,0]:[0,1]).map(j=>add(m,d.a[j],b=>{pick=j;bs.forEach(y=>y.setAttribute('aria-pressed',y===b));go.disabled=false;say('','')}));go.onclick=()=>{if(pick)return fail('Not quite. Pick the other one.');bs.forEach(b=>b.onclick=null);pass('Correct. '+d.y)}},
 end(){H(i===N-1?'You built GripLog':'Lesson done');m.innerHTML=`<p>${gain?`+${gain} points${gain>10?' for a lesson with no mistakes':''}. `:'Good practice. '}Your app so far:</p><div class="p"></div>`;phone($('.p'),i+1);go.textContent=i===N-1?(finOpen()?'See the whole app':'Back to the map'):'Next lesson';go.onclick=()=>location.hash=i===N-1?(finOpen()?'app':''):i+2;if(i<N-1)add(bar,'Back to the map',()=>location.hash='','ln')}})[s]();focus()};draw()}
-function whole(){app.innerHTML=`<div class="top"><button aria-label="Back to the map">✕</button></div><main><h1 tabindex="-1">The whole app</h1><p>In Xcode 16 or later, make a new iOS App project, replace everything in ContentView.swift with this, and open the preview.</p><pre tabindex="0" aria-label="Code"></pre><p><strong>Try next:</strong> add an Undo button with <code>runs.removeLast()</code> (only when runs isn't empty), stop laps at 99, or list every run on the Tires page.</p><p>The real app's files are on <a href="https://github.com/Apoorvsm01/GripLog/tree/main/GripLog/GripLog/Features">GitHub</a>. They use these ideas plus many extras.</p></main><div class="bar"></div>`;
-$('pre').textContent=FIN;$('.top button').onclick=()=>location.hash='';add($('.bar'),'Copy code',b=>navigator.clipboard.writeText(FIN).then(()=>b.textContent='Copied',()=>b.textContent='Select the code and copy it'),'big');focus()}
+function whole(){app.innerHTML=`<div class="top"><button aria-label="Back to the map">✕</button></div><main><h1 tabindex="-1">The whole app</h1><div class="two"><div class="k"><p>In Xcode 16 or later, make a new iOS App project, replace everything in ContentView.swift with this, and open the preview.</p><pre tabindex="0" aria-label="Code"></pre><p><strong>Try next:</strong> add an Undo button with <code>runs.removeLast()</code> (only when runs isn't empty), stop laps at 99, or list every run on the Tires page.</p><p>The real app's files are on <a href="https://github.com/Apoorvsm01/GripLog/tree/main/GripLog/GripLog/Features">GitHub</a>. They use these ideas plus many extras.</p></div><div class="s"><div class="p"></div></div></div></main><div class="bar"></div>`;
+$('pre').textContent=FIN;phone($('.p'),N);$('.top button').onclick=()=>location.hash='';add($('.bar'),'Copy code',b=>navigator.clipboard.writeText(FIN).then(()=>b.textContent='Copied',()=>b.textContent='Select the code and copy it'),'big');focus()}
 const route=()=>{const h=location.hash.slice(1),n=+h;n>=1&&n<=N&&open(n-1)?lesson(n-1):h==='app'&&finOpen()?whole():map()};onhashchange=()=>{route();if(!$('.top'))focus()};route();
 </script></body></html>
